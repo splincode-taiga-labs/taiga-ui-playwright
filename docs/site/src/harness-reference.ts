@@ -299,7 +299,9 @@ export function getHarnessSourceFile(id: string): string {
 export function makeExample(entry: HarnessReference, version: 'v5' | 'v4' = 'v5'): string {
     const action = version === 'v4' && entry.api === 'tuiDialog'
         ? "await expect(harness.title).toHaveText('V4 confirmation');\nawait harness.close();"
-        : ACTIONS[entry.id] ?? 'await expect(harness.host).toBeVisible();';
+        : version === 'v4' && entry.id === 'mobile/bottom-sheet'
+            ? 'await harness.expectStops(2);'
+            : ACTIONS[entry.id] ?? 'await expect(harness.host).toBeVisible();';
     const fixture = entry.id === 'portals/dialog'
         ? "page.locator('tui-dialog')"
         : version === 'v4' && entry.api === 'tuiAvatar'

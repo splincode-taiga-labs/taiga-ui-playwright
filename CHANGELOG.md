@@ -1,6 +1,16 @@
 # Changelog
 
-This is an independently maintained Taiga UI v5 Playwright library. The `1.x` public API follows the [documented compatibility contract](docs/public-api.md) and SemVer.
+This is an independently maintained Taiga UI v4 and v5 Playwright library. The `1.x` public API follows the [documented compatibility contract](docs/public-api.md) and SemVer.
+
+## 1.2.0 — planned release
+
+- Complete browser scenario coverage for all 123 inventoried component directories on Taiga UI 4.106.0, including Core, Kit, Layout, Table, Mobile and Commerce.
+- Keep the root entrypoint for Taiga UI 5.28.0 and the `/v4` entrypoint for Taiga UI 4.106.0, with all 266 named exports preserved.
+- Add and refine version-aware locators for the real v4 components, including InputSearch and BottomSheet, without breaking existing v5 calls.
+- Synchronize the public documentation matrix with the CI fixture inventory and remove stale TODO counts.
+- Tested baseline: Angular 20.3.0, Playwright 1.64.1 and Node 24. Full v4 integration runs in Chromium; cross-browser smoke coverage is targeted. This release does not claim exhaustive behavior coverage or compatibility with every 4.x/5.x version.
+
+[Compare v1.1.0 with the release candidate](https://github.com/splincode-taiga-labs/taiga-ui-playwright/compare/v1.1.0...main).
 
 ## 1.0.0 — stable API
 

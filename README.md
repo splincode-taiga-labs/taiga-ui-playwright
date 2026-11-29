@@ -9,7 +9,7 @@
 - **Easy to read:** `selectOption('Estonia')`, `fill('Tall')`, `select('Details')`.
 - **Ready to explore:** [Browse the component harnesses and examples](https://splincode-taiga-labs.github.io/taiga-ui-playwright/).
 
-> Community-maintained and **unofficial**. The **1.0 public API** preserves 266 named exports. Tested with Angular 20.3 / Taiga UI 5.28; targeted tests for 123 controls also pass with Taiga UI 4.106.0. Other components and versions require validation.
+> Community-maintained and **unofficial**. The **1.0 public API** preserves 266 named exports. Tested with Angular 20.3 / Taiga UI 5.28; targeted tests for 123 controls also pass with Taiga UI 4.106.0. Other behaviors and versions require validation.
 
 ## Install
 
@@ -52,7 +52,7 @@ Provide the **component host** to the helper: for Select or ComboBox, pass the c
 
 ## Taiga UI v4 compatibility
 
-For **Taiga UI 4.x**, use the versioned secondary entrypoint **after installing a package version that includes it** (v1.0.1 does not):
+For **Taiga UI 4.x**, use the versioned secondary entrypoint (available since v1.1.0):
 
 ```ts
 import {tuiSelect, tuiComboBox} from '@taiga-ui-labs/playwright/v4';
