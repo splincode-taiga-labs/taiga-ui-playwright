@@ -16,6 +16,7 @@ import {V4PdfViewerFixture} from './pdf-viewer-fixture';
 import {V4LayoutFixture} from './layout-fixture';
 import {V4MobileFixture} from './mobile-fixture';
 import {V4RemainingMobileFixture} from './remaining-mobile-fixture';
+import {V4CommerceFixture} from './commerce-fixture';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {TuiDay, TuiDayRange, TuiItem, TuiMonth, TuiMonthRange, TuiTime, TuiYear} from '@taiga-ui/cdk';
 import {
@@ -132,6 +133,7 @@ import {
         V4LayoutFixture,
         V4MobileFixture,
         V4RemainingMobileFixture,
+        V4CommerceFixture,
         TuiRoot,
         TuiFullscreen,
         TuiTextfield,
@@ -753,6 +755,7 @@ import {
                 <app-v4-layout-fixture />
                 <app-v4-mobile-fixture />
                 <app-v4-remaining-mobile-fixture />
+                <app-v4-commerce-fixture />
                 <section>
                     <h2>Comment</h2>
                     <div tuiComment="top" data-testid="v4-comment">A note from the author</div>
