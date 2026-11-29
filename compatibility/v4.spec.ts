@@ -1328,10 +1328,10 @@ test('the same v4 demo documents its verified scope and versioned import', async
     // New fixture sections should not require editing a brittle exact count.
     expect(headings.length).toBeGreaterThanOrEqual(95);
     expect(new Set(headings).size).toBe(headings.length);
-    await expect(page.getByText('This demo exercises 111 real Taiga UI controls', {exact: false})).toBeVisible();
+    await expect(page.getByText('This demo exercises 118 real Taiga UI controls', {exact: false})).toBeVisible();
     await page.getByText('Browse the Taiga UI 4 component inventory').click();
     await expect(page.locator('[data-v4-component]')).toHaveCount(123);
-    await expect(page.locator('[data-verified="true"]')).toHaveCount(111);
+    await expect(page.locator('[data-verified="true"]')).toHaveCount(118);
     await expect(page.locator('[data-v4-component="Kit/checkbox"]')).toContainText('tuiCheckbox');
     await expect(page.locator('[data-v4-component="Kit/routable-dialog"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Kit/pdf-viewer"]')).toContainText('Verified');
@@ -1351,5 +1351,12 @@ test('the same v4 demo documents its verified scope and versioned import', async
     await expect(page.locator('[data-v4-component="Mobile/search-bar"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Mobile/tab-bar"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Mobile/pull-to-refresh"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/bottom-sheet"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/mobile-calendar"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/mobile-calendar-dropdown"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/mobile-calendar-sheet"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/mobile-dialog"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/sheet-dialog"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/swipe-action"]')).toContainText('Verified');
     await expect(page.getByRole('link', {name: /Back to Taiga UI 5 docs/})).toHaveAttribute('href', '../');
 });
