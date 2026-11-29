@@ -47,7 +47,7 @@ import {TuiInputDate} from '@taiga-ui/kit';
                 </div>
 
                 <tui-textfield tuiMobileCalendar data-testid="v4-mobile-date-field" [(open)]="calendarOpen">
-                    <input tuiInputDate aria-label="Mobile appointment date" [formControl]="date" />
+                    <input tuiInputDate aria-label="Mobile appointment date" [formControl]="date" [min]="minDate" [max]="maxDate" />
                     <tui-calendar *tuiTextfieldDropdown />
                 </tui-textfield>
                 <button type="button" (click)="calendarOpen.set(true)">Open v4 mobile calendar</button>
@@ -70,6 +70,8 @@ export class V4MobileFixture {
     protected readonly quantity = signal(4);
     protected readonly activeTab = signal(0);
     protected readonly calendarOpen = signal(false);
+    protected readonly minDate = new TuiDay(2026, 9, 1);
+    protected readonly maxDate = new TuiDay(2026, 9, 31);
     protected readonly date = new FormControl<TuiDay | null>(new TuiDay(2026, 9, 18));
     protected readonly sheetStatus = signal('closed');
 
