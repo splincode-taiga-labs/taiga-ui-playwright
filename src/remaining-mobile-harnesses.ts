@@ -2,8 +2,12 @@ import {expect, type Locator} from '@playwright/test';
 
 export class TuiBottomSheetHarness {
     public constructor(public readonly host: Locator) {}
-    public async expectStops(stops: number, bar: boolean): Promise<void> {
+    /** Omit bar for Taiga UI v4, which has no configurable drag bar. */
+    public async expectStops(stops: number, bar?: boolean): Promise<void> {
         await expect(this.host.locator('.t-stop')).toHaveCount(stops);
+        if (bar === undefined) {
+            return;
+        }
         if (bar) {
             await expect(this.host).toHaveClass(/(?:^|\s)_bar(?:\s|$)/);
         } else {
