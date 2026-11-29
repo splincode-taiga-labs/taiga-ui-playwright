@@ -43,6 +43,11 @@ The local v4 Angular fixture runs real Taiga UI v4 controls in CI, and `compatib
 | MobileDialog | `tuiDialog` | Verify action indices and portal dismissal (PR #153) |
 | SheetDialog | `tuiSheetDialog` | Verify real service portal opening and completion (PR #152) |
 | SwipeAction | `tuiSwipeActions` | Verify projected action via programmatic scroll in touch context, not physical swipe (PR #153) |
+| InputCard | `tuiInputCard` | Card mask and reactive model (PR #155) |
+| InputCardGroup | `tuiInputCardGroup` | Card number model and compact layout (PR #155) |
+| InputCvc | `tuiTextfield` | Three- and four-digit masks and reactive model (PR #155) |
+| InputExpire | `tuiTextfield` | MM/YY formatting and reactive model (PR #155) |
+| ThumbnailCard | `tuiThumbnailCard` | Size changes and projected content (PR #155) |
 | DynamicHeader | `tuiDynamicHeader` | Verify real v4 projected content and scroll direction (PR #149) |
 | InputSearch | `tuiInputSearch` | Verify real v4 popup lifecycle, input value, Escape and result selection (PR #149) |
 | Navigation | `tuiNavigation` | Verify real v4 aside expansion, restoration and projected navigation (PR #149) |
@@ -127,11 +132,11 @@ The local v4 Angular fixture runs real Taiga UI v4 controls in CI, and `compatib
 | Files | `tuiFiles` | Expand a collapsed group to show three projected file components |
 | Tree | `tuiTree` | Find nested tree nodes and verify a removed Angular node disappears |
 
-**Tested stack:** Angular 20.3.0, Taiga UI 4.106.0, Playwright 1.64.1, Node 24, Chromium. All other 28 v4 inventory components and earlier/later Taiga UI 4.x releases require separate browser verification. Some v5-only components may not exist in v4; the 133-item website catalog inventories **v5**, not v4.
+**Tested stack:** Angular 20.3.0, Taiga UI 4.106.0, Playwright 1.64.1, Node 24, Chromium. All 123 inventory components have a browser-verified scenario on this stack. Other behaviors and earlier/later Taiga UI 4.x releases require separate browser verification. Some v5-only components may not exist in v4; the 133-item website catalog inventories **v5**, not v4.
 
 ## v4 component inventory
 
-The [v4 source inventory](taiga-v4-inventory.md) lists 123 real Taiga UI v4 component directories (not directives or legacy controls). The [public documentation](https://splincode-taiga-labs.github.io/taiga-ui-playwright/) includes a separate v4 TODO matrix for this inventory. **A mapped helper does not mean its v4 behavior was verified.**
+The [v4 source inventory](taiga-v4-inventory.md) lists 123 real Taiga UI v4 component directories (not directives or legacy controls). The [public documentation](https://splincode-taiga-labs.github.io/taiga-ui-playwright/) includes a separate v4 coverage matrix for this inventory. **A mapped helper does not mean its v4 behavior was verified.**
 
 ## Consumer usage
 
