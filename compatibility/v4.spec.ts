@@ -41,6 +41,9 @@ const {
     tuiForm,
     tuiItemGroup,
     tuiProgressiveBlur,
+    tuiSearchBar,
+    tuiTabBar,
+    tuiPullToRefresh,
     tuiDynamicHeader,
     tuiInputSearch,
     tuiNavigation,
@@ -956,6 +959,43 @@ test('Search fills the real v4 search field and submits its query', async ({page
     await search.search('Account');
     await search.host.getByRole('button', {name: 'Search now'}).click();
     await expect(page.getByTestId('v4-search-model')).toHaveText('Account');
+});
+
+test('SearchBar updates real v4 appearance and retains its query', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
+
+    const bar = tuiSearchBar(page.getByTestId('v4-mobile-search'));
+    await bar.expectAppearance('neutral');
+    await bar.fill('Account');
+    await expect(page.getByTestId('v4-mobile-search-model')).toHaveText('Account');
+    await page.getByRole('button', {name: 'Floating v4 search'}).click();
+    await bar.expectAppearance('floating');
+    await expect(bar.host.getByRole('searchbox')).toHaveValue('Account');
+});
+
+test('TabBar selects real v4 tabs and changes its skeleton count', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
+
+    const bar = tuiTabBar(page.getByTestId('v4-tab-bar'));
+    await bar.expectSkeletons(4);
+    await bar.selectTab('Profile');
+    await expect(page.getByTestId('v4-active-tab')).toHaveText('1');
+    await bar.selectTab('Home');
+    await expect(page.getByTestId('v4-active-tab')).toHaveText('0');
+    await page.getByRole('button', {name: 'Use two v4 tabs'}).click();
+    await bar.expectSkeletons(2);
+});
+
+test('PullToRefresh projects content inside a real v4 scroll reference', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
+
+    const pull = tuiPullToRefresh(page.getByTestId('v4-pull-to-refresh'));
+    await pull.expectContent('Pullable scrolling content');
+    const scroll = page.getByTestId('v4-pull-scroll');
+    await scroll.evaluate((element) => {
+        element.scrollTop = 60;
+    });
+    await expect.poll(() => scroll.evaluate((element) => element.scrollTop)).toBe(60);
 });
 
 test('Preview rotates real v4 projected content through its toolbar action', async ({page}) => {
