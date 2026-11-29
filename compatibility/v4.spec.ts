@@ -41,6 +41,10 @@ const {
     tuiForm,
     tuiItemGroup,
     tuiProgressiveBlur,
+    tuiDynamicHeader,
+    tuiInputSearch,
+    tuiNavigation,
+    tuiSearch,
     tuiInternationalPhone,
     tuiDrawer, tuiPush,
     tuiItemsWithMore,
@@ -894,6 +898,64 @@ test('ProgressiveBlur renders twenty real v4 gradient steps', async ({page}) => 
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     await tuiProgressiveBlur(page.getByTestId('v4-progressive-blur')).expectGradientSteps();
+});
+
+test('DynamicHeader projects real v4 content and tracks scroll direction', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const header = tuiDynamicHeader(page.getByTestId('v4-dynamic-header'));
+    const container = page.getByTestId('v4-dynamic-header-container');
+    const scrollTo = (top: number): Promise<void> =>
+        container.evaluate((element, next) => new Promise<void>((resolve) => {
+            element.addEventListener('scroll', () => resolve(), {once: true});
+            (element as HTMLElement).scrollTop = next;
+        }), top);
+
+    await header.expectTitle('Account overview');
+    await scrollTo(20);
+    await scrollTo(70);
+    await header.expectDirection('-1');
+    await scrollTo(20);
+    await header.expectDirection('1');
+});
+
+test('InputSearch moves the real v4 textfield into a popup and restores it', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const field = tuiInputSearch(page.getByTestId('v4-input-search'));
+    await field.fill('Al');
+    await expect(page.getByTestId('v4-input-search-open')).toHaveText('true');
+    await expect(page.getByTestId('v4-input-search-value')).toHaveText('Al');
+    await field.close();
+    await expect(page.getByTestId('v4-input-search-open')).toHaveText('false');
+
+    await field.open();
+    await field.chooseResult('Alpha result');
+    await expect(page.getByTestId('v4-input-search-selection')).toHaveText('Alpha');
+    await expect(field.popup).toHaveCount(0);
+    await expect(page.getByTestId('v4-input-search-open')).toHaveText('false');
+});
+
+test('Navigation toggles the real v4 aside and retains projected navigation', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const nav = tuiNavigation(page.getByTestId('v4-navigation'));
+    const toggle = page.getByRole('button', {name: 'Toggle v4 navigation'});
+    await nav.expectExpanded(false);
+    await toggle.click();
+    await nav.expectExpanded(true);
+    await expect(nav.host.getByRole('link', {name: 'Navigation home'})).toBeVisible();
+    await toggle.click();
+    await nav.expectExpanded(false);
+});
+
+test('Search fills the real v4 search field and submits its query', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const search = tuiSearch(page.getByTestId('v4-search'));
+    await search.search('Account');
+    await search.host.getByRole('button', {name: 'Search now'}).click();
+    await expect(page.getByTestId('v4-search-model')).toHaveText('Account');
 });
 
 test('Preview rotates real v4 projected content through its toolbar action', async ({page}) => {
