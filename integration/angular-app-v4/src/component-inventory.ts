@@ -692,14 +692,14 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "pull-to-refresh",
         "path": "projects/addon-mobile/components/pull-to-refresh",
         "helper": "tuiPullToRefresh",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Mobile",
         "name": "search-bar",
         "path": "projects/addon-mobile/components/search-bar",
         "helper": "tuiSearchBar",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Mobile",
@@ -720,7 +720,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "tab-bar",
         "path": "projects/addon-mobile/components/tab-bar",
         "helper": "tuiTabBar",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
