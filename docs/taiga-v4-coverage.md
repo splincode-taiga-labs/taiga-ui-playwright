@@ -33,6 +33,10 @@ The local v4 Angular fixture runs real Taiga UI v4 controls in CI, and `compatib
 | Form | `tuiForm` | Verify real v4 size, inherited button defaults and submit events (PR #147) |
 | ItemGroup | `tuiItemGroup` | Verify real v4 autoscroll and orientation (PR #147) |
 | ProgressiveBlur | `tuiProgressiveBlur` | Verify twenty real v4 gradient steps (PR #147) |
+| DynamicHeader | `tuiDynamicHeader` | Verify real v4 projected content and scroll direction (PR #149) |
+| InputSearch | `tuiInputSearch` | Verify real v4 popup lifecycle, input value, Escape and result selection (PR #149) |
+| Navigation | `tuiNavigation` | Verify real v4 aside expansion, restoration and projected navigation (PR #149) |
+| Search | `tuiSearch` | Verify real v4 native search input and query submission (PR #149) |
 | Preview | `tuiPreview` | Mount a real v4 Preview with projected content and rotate it using the built-in action, checking computed transform (PR #137) |
 | RoutableDialog | `tuiRoutableDialog` | Open a routed v4 dialog using real Angular Router and TuiDialogService; dismiss with Escape and verify return URL (PR #139) |
 | Root | `tuiRoot` | Real v4 Angular fixture and Chromium browser behavior in PR #117 |

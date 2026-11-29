@@ -83,7 +83,10 @@ export class TuiInputSearchHarness {
     }
 
     public get popup(): Locator {
-        return this.host.locator('xpath=ancestor::tui-input-search-content');
+        // v4 moves the textfield into a div; v5 uses a dedicated popup component.
+        return this.host.locator(
+            'xpath=ancestor::tui-input-search-content | parent::div[contains(concat(" ", normalize-space(@class), " "), " t-container ")][div[contains(concat(" ", normalize-space(@class), " "), " t-content ")]]',
+        );
     }
 
     public async open(): Promise<void> {

@@ -41,6 +41,10 @@ const {
     tuiForm,
     tuiItemGroup,
     tuiProgressiveBlur,
+    tuiDynamicHeader,
+    tuiInputSearch,
+    tuiNavigation,
+    tuiSearch,
     tuiInternationalPhone,
     tuiDrawer, tuiPush,
     tuiItemsWithMore,
@@ -896,6 +900,64 @@ test('ProgressiveBlur renders twenty real v4 gradient steps', async ({page}) => 
     await tuiProgressiveBlur(page.getByTestId('v4-progressive-blur')).expectGradientSteps();
 });
 
+test('DynamicHeader projects real v4 content and tracks scroll direction', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const header = tuiDynamicHeader(page.getByTestId('v4-dynamic-header'));
+    const container = page.getByTestId('v4-dynamic-header-container');
+    const scrollTo = (top: number): Promise<void> =>
+        container.evaluate((element, next) => new Promise<void>((resolve) => {
+            element.addEventListener('scroll', () => resolve(), {once: true});
+            (element as HTMLElement).scrollTop = next;
+        }), top);
+
+    await header.expectTitle('Account overview');
+    await scrollTo(20);
+    await scrollTo(70);
+    await header.expectDirection('-1');
+    await scrollTo(20);
+    await header.expectDirection('1');
+});
+
+test('InputSearch moves the real v4 textfield into a popup and restores it', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const field = tuiInputSearch(page.getByTestId('v4-input-search'));
+    await field.fill('Al');
+    await expect(page.getByTestId('v4-input-search-open')).toHaveText('true');
+    await expect(page.getByTestId('v4-input-search-value')).toHaveText('Al');
+    await field.close();
+    await expect(page.getByTestId('v4-input-search-open')).toHaveText('false');
+
+    await field.open();
+    await field.chooseResult('Alpha result');
+    await expect(page.getByTestId('v4-input-search-selection')).toHaveText('Alpha');
+    await expect(field.popup).toHaveCount(0);
+    await expect(page.getByTestId('v4-input-search-open')).toHaveText('false');
+});
+
+test('Navigation toggles the real v4 aside and retains projected navigation', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const nav = tuiNavigation(page.getByTestId('v4-navigation'));
+    const toggle = page.getByRole('button', {name: 'Toggle v4 navigation'});
+    await nav.expectExpanded(false);
+    await toggle.click();
+    await nav.expectExpanded(true);
+    await expect(nav.host.getByRole('link', {name: 'Navigation home'})).toBeVisible();
+    await toggle.click();
+    await nav.expectExpanded(false);
+});
+
+test('Search fills the real v4 search field and submits its query', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+
+    const search = tuiSearch(page.getByTestId('v4-search'));
+    await search.search('Account');
+    await search.host.getByRole('button', {name: 'Search now'}).click();
+    await expect(page.getByTestId('v4-search-model')).toHaveText('Account');
+});
+
 test('Preview rotates real v4 projected content through its toolbar action', async ({page}) => {
     await page.getByRole('button', {name: 'Mount v4 preview', exact: true}).click();
     const preview = tuiPreview(page.getByTestId('v4-preview'));
@@ -1084,10 +1146,10 @@ test('the same v4 demo documents its verified scope and versioned import', async
     // New fixture sections should not require editing a brittle exact count.
     expect(headings.length).toBeGreaterThanOrEqual(95);
     expect(new Set(headings).size).toBe(headings.length);
-    await expect(page.getByText('This demo exercises 104 real Taiga UI controls', {exact: false})).toBeVisible();
+    await expect(page.getByText('This demo exercises 108 real Taiga UI controls', {exact: false})).toBeVisible();
     await page.getByText('Browse the Taiga UI 4 component inventory').click();
     await expect(page.locator('[data-v4-component]')).toHaveCount(123);
-    await expect(page.locator('[data-verified="true"]')).toHaveCount(104);
+    await expect(page.locator('[data-verified="true"]')).toHaveCount(108);
     await expect(page.locator('[data-v4-component="Kit/checkbox"]')).toContainText('tuiCheckbox');
     await expect(page.locator('[data-v4-component="Kit/routable-dialog"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Kit/pdf-viewer"]')).toContainText('Verified');
@@ -1100,5 +1162,9 @@ test('the same v4 demo documents its verified scope and versioned import', async
     await expect(page.locator('[data-v4-component="Layout/form"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Layout/item-group"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Layout/progressive-blur"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/dynamic-header"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/input-search"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/navigation"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/search"]')).toContainText('Verified');
     await expect(page.getByRole('link', {name: /Back to Taiga UI 5 docs/})).toHaveAttribute('href', '../');
 });

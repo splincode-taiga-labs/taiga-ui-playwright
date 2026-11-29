@@ -2,7 +2,7 @@
 
 Derived from the [upstream `v4.x` branch](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects), not from the current v5 catalog. This is a snapshot of **123 component directories** in Core, Kit, Mobile, Layout, Table and Commerce. It excludes standalone directives, pipes, legacy and experimental packages. Source directory availability may differ between early and late 4.x releases.
 
-Only **104 components are browser-verified** on **Taiga UI 4.106.0**, Angular 20.3.0 and Chromium. The other **19** source directories are not verified by this v4 browser suite. See [tested behaviors](taiga-v4-coverage.md) and the [versioned documentation matrix](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). The real v4 fixture remains in CI only.
+Only **108 components are browser-verified** on **Taiga UI 4.106.0**, Angular 20.3.0 and Chromium. The other **15** source directories are not verified by this v4 browser suite. See [tested behaviors](taiga-v4-coverage.md) and the [versioned documentation matrix](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). The real v4 fixture remains in CI only.
 
 A mapped harness indicates a name-based link to the package's public API, **not** that the corresponding v4 DOM contract works. A dash means no unambiguous direct mapping was found.
 
@@ -115,14 +115,14 @@ A mapped harness indicates a name-based link to the package's public API, **not*
 | Layout | [`block-status`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/block-status) | `tuiBlockStatus` | Verified on 4.106 |
 | Layout | [`card`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/card) | `tuiCard` | Verified on 4.106 |
 | Layout | [`cell`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/cell) | `tuiCell` | Verified on 4.106 |
-| Layout | [`dynamic-header`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/dynamic-header) | `tuiDynamicHeader` | Not verified |
+| Layout | [`dynamic-header`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/dynamic-header) | `tuiDynamicHeader` | Verified on 4.106 |
 | Layout | [`form`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/form) | `tuiForm` | Verified on 4.106 |
 | Layout | [`header`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/header) | `tuiHeader` | Verified on 4.106 |
-| Layout | [`input-search`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/input-search) | `tuiInputSearch` | Not verified |
+| Layout | [`input-search`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/input-search) | `tuiInputSearch` | Verified on 4.106 |
 | Layout | [`item-group`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/item-group) | `tuiItemGroup` | Verified on 4.106 |
-| Layout | [`navigation`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/navigation) | `tuiNavigation` | Not verified |
+| Layout | [`navigation`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/navigation) | `tuiNavigation` | Verified on 4.106 |
 | Layout | [`progressive-blur`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/progressive-blur) | `tuiProgressiveBlur` | Verified on 4.106 |
-| Layout | [`search`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/search) | `tuiSearch` | Not verified |
+| Layout | [`search`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/search) | `tuiSearch` | Verified on 4.106 |
 | Table | [`reorder`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-table/components/reorder) | `tuiReorder` | Verified on 4.106 |
 | Table | [`table`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-table/components/table) | `tuiTable` | Verified on 4.106 |
 | Table | [`table-pagination`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-table/components/table-pagination) | `tuiTablePagination` | Verified on 4.106 |

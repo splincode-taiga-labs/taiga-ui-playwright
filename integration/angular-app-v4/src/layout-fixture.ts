@@ -1,8 +1,10 @@
 import {Component, signal} from '@angular/core';
-import {TuiButton} from '@taiga-ui/core';
+import {FormControl, ReactiveFormsModule} from '@angular/forms';
+import {TuiButton, TuiTextfield} from '@taiga-ui/core';
 import {
     TuiAppBar, TuiBlockDetails, TuiBlockStatus, TuiCard, TuiCell, TuiForm,
-    TuiHeader, TuiItemGroup, TuiProgressiveBlur,
+    TuiHeader, TuiItemGroup, TuiProgressiveBlur, TuiDynamicHeader, TuiInputSearch,
+    TuiNavigation, TuiSearch,
 } from '@taiga-ui/layout';
 
 @Component({
@@ -10,6 +12,7 @@ import {
     imports: [
         TuiButton, TuiAppBar, TuiBlockDetails, TuiBlockStatus, TuiCard, TuiCell,
         TuiForm, TuiHeader, TuiItemGroup, TuiProgressiveBlur,
+        ReactiveFormsModule, TuiTextfield, TuiDynamicHeader, TuiInputSearch, TuiNavigation, TuiSearch,
     ],
     template: `
         <section>
@@ -22,6 +25,10 @@ import {
             <h2>Form</h2>
             <h2>ItemGroup</h2>
             <h2>ProgressiveBlur</h2>
+            <h2>DynamicHeader</h2>
+            <h2>InputSearch</h2>
+            <h2>Navigation</h2>
+            <h2>Search</h2>
             <button type="button" (click)="mounted.set(true)">Mount v4 layout fixtures</button>
             @if (mounted()) {
                 <tui-block-status data-testid="v4-block-status" [card]="blockCard()" [size]="blockSize()">
@@ -93,6 +100,47 @@ import {
                 <div style="position:relative;height:48px;width:180px">
                     <tui-progressive-blur data-testid="v4-progressive-blur" />
                 </div>
+
+                <div data-testid="v4-dynamic-header-container" tuiDynamicHeaderContainer
+                    style="height:110px;overflow:auto">
+                    <div data-testid="v4-dynamic-header" tuiDynamicHeader>
+                        Account overview
+                    </div>
+                    <div style="height:300px">Long scrollable region</div>
+                </div>
+
+                <tui-textfield data-testid="v4-input-search">
+                    <input tuiInputSearch [tuiInputSearch]="results"
+                        placeholder="Search" aria-label="Global search"
+                        [formControl]="search" [(tuiInputSearchOpen)]="searchOpen" />
+                    <ng-template #results>
+                        <button tuiButton type="button" (click)="selectSearchResult('Alpha')">
+                            Alpha result
+                        </button>
+                    </ng-template>
+                </tui-textfield>
+                <output data-testid="v4-input-search-value">{{ search.value }}</output>
+                <output data-testid="v4-input-search-open">{{ searchOpen() }}</output>
+                <output data-testid="v4-input-search-selection">{{ selectedResult() }}</output>
+
+                <div style="position:relative;display:flex;gap:16px;min-height:160px">
+                    <aside data-testid="v4-navigation" [tuiNavigationAside]="navigationExpanded()">
+                        <nav tuiNavigationNav>
+                            <a href="#home">Navigation home</a>
+                        </nav>
+                    </aside>
+                    <button type="button" (click)="navigationExpanded.set(!navigationExpanded())">
+                        Toggle v4 navigation
+                    </button>
+                </div>
+
+                <search data-testid="v4-search" tuiSearch>
+                    <input type="search" aria-label="Layout search" #query />
+                    <button tuiButton type="button" (click)="submittedQuery.set(query.value)">
+                        Search now
+                    </button>
+                </search>
+                <output data-testid="v4-search-model">{{ submittedQuery() }}</output>
             }
         </section>
     `,
@@ -116,6 +164,16 @@ export class V4LayoutFixture {
     protected readonly submissions = signal(0);
     protected readonly horizontal = signal(true);
     protected readonly lastClicked = signal(false);
+    protected readonly navigationExpanded = signal(false);
+    protected readonly submittedQuery = signal('');
+    protected readonly search = new FormControl('', {nonNullable: true});
+    protected readonly searchOpen = signal(false);
+    protected readonly selectedResult = signal('');
+
+    protected selectSearchResult(value: string): void {
+        this.selectedResult.set(value);
+        this.searchOpen.set(false);
+    }
 
     protected recordAppAction(): void {
         this.appActions.update((count) => count + 1);

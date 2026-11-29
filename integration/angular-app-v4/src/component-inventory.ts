@@ -762,7 +762,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "dynamic-header",
         "path": "projects/layout/components/dynamic-header",
         "helper": "tuiDynamicHeader",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -783,7 +783,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "input-search",
         "path": "projects/layout/components/input-search",
         "helper": "tuiInputSearch",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -797,7 +797,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "navigation",
         "path": "projects/layout/components/navigation",
         "helper": "tuiNavigation",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -811,7 +811,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "search",
         "path": "projects/layout/components/search",
         "helper": "tuiSearch",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Table",
