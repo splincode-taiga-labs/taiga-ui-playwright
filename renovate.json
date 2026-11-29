@@ -1,0 +1,71 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "npm"
+  ],
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": "Only update the Taiga UI release family automatically",
+      "matchPackageNames": [
+        "*"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Keep the v4 compatibility workspace on Taiga UI 4.x",
+      "matchFileNames": [
+        "integration/angular-app-v4/package.json"
+      ],
+      "matchPackageNames": [
+        "@taiga-ui/addon-commerce",
+        "@taiga-ui/addon-doc",
+        "@taiga-ui/addon-mobile",
+        "@taiga-ui/addon-table",
+        "@taiga-ui/cdk",
+        "@taiga-ui/core",
+        "@taiga-ui/i18n",
+        "@taiga-ui/icons",
+        "@taiga-ui/kit",
+        "@taiga-ui/layout",
+        "@taiga-ui/legacy",
+        "@taiga-ui/styles"
+      ],
+      "matchCurrentVersion": "4.x",
+      "allowedVersions": "4.x",
+      "groupName": "Taiga UI v4",
+      "groupSlug": "taiga-ui-v4",
+      "enabled": true,
+      "rangeStrategy": "pin"
+    },
+    {
+      "description": "Keep the root and v5 fixture on Taiga UI 5.x",
+      "matchFileNames": [
+        "package.json"
+      ],
+      "matchPackageNames": [
+        "@taiga-ui/addon-commerce",
+        "@taiga-ui/addon-doc",
+        "@taiga-ui/addon-mobile",
+        "@taiga-ui/addon-table",
+        "@taiga-ui/cdk",
+        "@taiga-ui/core",
+        "@taiga-ui/i18n",
+        "@taiga-ui/icons",
+        "@taiga-ui/kit",
+        "@taiga-ui/layout",
+        "@taiga-ui/legacy",
+        "@taiga-ui/styles"
+      ],
+      "matchCurrentVersion": "5.x",
+      "allowedVersions": "5.x",
+      "groupName": "Taiga UI v5",
+      "groupSlug": "taiga-ui-v5",
+      "enabled": true,
+      "rangeStrategy": "pin"
+    }
+  ]
+}
