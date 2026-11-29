@@ -33,6 +33,9 @@ The local v4 Angular fixture runs real Taiga UI v4 controls in CI, and `compatib
 | Form | `tuiForm` | Verify real v4 size, inherited button defaults and submit events (PR #147) |
 | ItemGroup | `tuiItemGroup` | Verify real v4 autoscroll and orientation (PR #147) |
 | ProgressiveBlur | `tuiProgressiveBlur` | Verify twenty real v4 gradient steps (PR #147) |
+| SearchBar | `tuiSearchBar` | Verify real v4 search input, appearance transition and retained query (PR #150) |
+| TabBar | `tuiTabBar` | Verify real v4 tab selection and skeleton count changes (PR #150) |
+| PullToRefresh | `tuiPullToRefresh` | Verify real v4 projected content and scroll reference integration, not touch gesture triggering (PR #150) |
 | DynamicHeader | `tuiDynamicHeader` | Verify real v4 projected content and scroll direction (PR #149) |
 | InputSearch | `tuiInputSearch` | Verify real v4 popup lifecycle, input value, Escape and result selection (PR #149) |
 | Navigation | `tuiNavigation` | Verify real v4 aside expansion, restoration and projected navigation (PR #149) |
