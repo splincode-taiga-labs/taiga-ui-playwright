@@ -36,6 +36,13 @@ The local v4 Angular fixture runs real Taiga UI v4 controls in CI, and `compatib
 | SearchBar | `tuiSearchBar` | Verify real v4 search input, appearance transition and retained query (PR #150) |
 | TabBar | `tuiTabBar` | Verify real v4 tab selection and skeleton count changes (PR #150) |
 | PullToRefresh | `tuiPullToRefresh` | Verify real v4 projected content and scroll reference integration, not touch gesture triggering (PR #150) |
+| BottomSheet | `tuiBottomSheet` | Verify snap stop changes and projected content (PR #153) |
+| MobileCalendar | `tuiMobileCalendar` | Verify initialization and day selection (PR #152) |
+| MobileCalendarDropdown | `tuiMobileCalendarDropdown` | Verify real popup confirmation, dismissal and date model (PR #152) |
+| MobileCalendarSheet | `tuiMobileCalendarSheet` | Verify days and selected day update (PR #152) |
+| MobileDialog | `tuiDialog` | Verify action indices and portal dismissal (PR #153) |
+| SheetDialog | `tuiSheetDialog` | Verify real service portal opening and completion (PR #152) |
+| SwipeAction | `tuiSwipeActions` | Verify projected action via programmatic scroll in touch context, not physical swipe (PR #153) |
 | DynamicHeader | `tuiDynamicHeader` | Verify real v4 projected content and scroll direction (PR #149) |
 | InputSearch | `tuiInputSearch` | Verify real v4 popup lifecycle, input value, Escape and result selection (PR #149) |
 | Navigation | `tuiNavigation` | Verify real v4 aside expansion, restoration and projected navigation (PR #149) |

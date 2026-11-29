@@ -657,35 +657,35 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "bottom-sheet",
         "path": "projects/addon-mobile/components/bottom-sheet",
         "helper": "tuiBottomSheet",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Mobile",
         "name": "mobile-calendar",
         "path": "projects/addon-mobile/components/mobile-calendar",
         "helper": "tuiMobileCalendar",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Mobile",
         "name": "mobile-calendar-dropdown",
         "path": "projects/addon-mobile/components/mobile-calendar-dropdown",
         "helper": "tuiMobileCalendarDropdown",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Mobile",
         "name": "mobile-calendar-sheet",
         "path": "projects/addon-mobile/components/mobile-calendar-sheet",
         "helper": "tuiMobileCalendarSheet",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Mobile",
         "name": "mobile-dialog",
         "path": "projects/addon-mobile/components/mobile-dialog",
-        "helper": null,
-        "verified": false
+        "helper": "tuiDialog",
+        "verified": true
     },
     {
         "group": "Mobile",
@@ -706,14 +706,14 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "sheet-dialog",
         "path": "projects/addon-mobile/components/sheet-dialog",
         "helper": "tuiSheetDialog",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Mobile",
         "name": "swipe-action",
         "path": "projects/addon-mobile/components/swipe-action",
-        "helper": null,
-        "verified": false
+        "helper": "tuiSwipeActions",
+        "verified": true
     },
     {
         "group": "Mobile",

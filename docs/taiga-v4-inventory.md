@@ -2,7 +2,7 @@
 
 Derived from the [upstream `v4.x` branch](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects), not from the current v5 catalog. This is a snapshot of **123 component directories** in Core, Kit, Mobile, Layout, Table and Commerce. It excludes standalone directives, pipes, legacy and experimental packages. Source directory availability may differ between early and late 4.x releases.
 
-Only **111 components are browser-verified** on **Taiga UI 4.106.0**, Angular 20.3.0 and Chromium. The other **12** source directories are not verified by this v4 browser suite. See [tested behaviors](taiga-v4-coverage.md) and the [versioned documentation matrix](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). The real v4 fixture remains in CI only.
+Only **118 components are browser-verified** on **Taiga UI 4.106.0**, Angular 20.3.0 and Chromium. The other **5** source directories are not verified by this v4 browser suite. See [tested behaviors](taiga-v4-coverage.md) and the [versioned documentation matrix](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). The real v4 fixture remains in CI only.
 
 A mapped harness indicates a name-based link to the package's public API, **not** that the corresponding v4 DOM contract works. A dash means no unambiguous direct mapping was found.
 
@@ -100,15 +100,15 @@ A mapped harness indicates a name-based link to the package's public API, **not*
 | Kit | [`tiles`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/tiles) | `tuiTiles` | Verified on 4.106 |
 | Kit | [`toast`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/toast) | `tuiToast` | Verified on 4.106 |
 | Kit | [`tree`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/tree) | `tuiTree` | Verified on 4.106 |
-| Mobile | [`bottom-sheet`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/bottom-sheet) | `tuiBottomSheet` | Not verified |
-| Mobile | [`mobile-calendar`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-calendar) | `tuiMobileCalendar` | Not verified |
-| Mobile | [`mobile-calendar-dropdown`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-calendar-dropdown) | `tuiMobileCalendarDropdown` | Not verified |
-| Mobile | [`mobile-calendar-sheet`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-calendar-sheet) | `tuiMobileCalendarSheet` | Not verified |
-| Mobile | [`mobile-dialog`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-dialog) | — | Not verified |
+| Mobile | [`bottom-sheet`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/bottom-sheet) | `tuiBottomSheet` | Verified on 4.106 |
+| Mobile | [`mobile-calendar`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-calendar) | `tuiMobileCalendar` | Verified on 4.106 |
+| Mobile | [`mobile-calendar-dropdown`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-calendar-dropdown) | `tuiMobileCalendarDropdown` | Verified on 4.106 |
+| Mobile | [`mobile-calendar-sheet`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-calendar-sheet) | `tuiMobileCalendarSheet` | Verified on 4.106 |
+| Mobile | [`mobile-dialog`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/mobile-dialog) | `tuiDialog` | Verified on 4.106 |
 | Mobile | [`pull-to-refresh`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/pull-to-refresh) | `tuiPullToRefresh` | Verified on 4.106 |
 | Mobile | [`search-bar`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/search-bar) | `tuiSearchBar` | Verified on 4.106 |
-| Mobile | [`sheet-dialog`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/sheet-dialog) | `tuiSheetDialog` | Not verified |
-| Mobile | [`swipe-action`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/swipe-action) | — | Not verified |
+| Mobile | [`sheet-dialog`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/sheet-dialog) | `tuiSheetDialog` | Verified on 4.106 |
+| Mobile | [`swipe-action`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/swipe-action) | `tuiSwipeActions` | Verified on 4.106 |
 | Mobile | [`tab-bar`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-mobile/components/tab-bar) | `tuiTabBar` | Verified on 4.106 |
 | Layout | [`app-bar`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/app-bar) | `tuiAppBar` | Verified on 4.106 |
 | Layout | [`block-details`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/layout/components/block-details) | `tuiBlockDetails` | Verified on 4.106 |
