@@ -1084,10 +1084,10 @@ test('the same v4 demo documents its verified scope and versioned import', async
     // New fixture sections should not require editing a brittle exact count.
     expect(headings.length).toBeGreaterThanOrEqual(95);
     expect(new Set(headings).size).toBe(headings.length);
-    await expect(page.getByText('This demo exercises 99 real Taiga UI controls', {exact: false})).toBeVisible();
+    await expect(page.getByText('This demo exercises 104 real Taiga UI controls', {exact: false})).toBeVisible();
     await page.getByText('Browse the Taiga UI 4 component inventory').click();
     await expect(page.locator('[data-v4-component]')).toHaveCount(123);
-    await expect(page.locator('[data-verified="true"]')).toHaveCount(99);
+    await expect(page.locator('[data-verified="true"]')).toHaveCount(104);
     await expect(page.locator('[data-v4-component="Kit/checkbox"]')).toContainText('tuiCheckbox');
     await expect(page.locator('[data-v4-component="Kit/routable-dialog"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Kit/pdf-viewer"]')).toContainText('Verified');
@@ -1095,5 +1095,10 @@ test('the same v4 demo documents its verified scope and versioned import', async
     await expect(page.locator('[data-v4-component="Layout/card"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Layout/cell"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Layout/header"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/app-bar"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/block-details"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/form"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/item-group"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/progressive-blur"]')).toContainText('Verified');
     await expect(page.getByRole('link', {name: /Back to Taiga UI 5 docs/})).toHaveAttribute('href', '../');
 });

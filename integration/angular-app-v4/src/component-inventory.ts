@@ -727,14 +727,14 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "app-bar",
         "path": "projects/layout/components/app-bar",
         "helper": "tuiAppBar",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
         "name": "block-details",
         "path": "projects/layout/components/block-details",
         "helper": "tuiBlockDetails",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -769,7 +769,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "form",
         "path": "projects/layout/components/form",
         "helper": "tuiForm",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -790,7 +790,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "item-group",
         "path": "projects/layout/components/item-group",
         "helper": "tuiItemGroup",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -804,7 +804,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "progressive-blur",
         "path": "projects/layout/components/progressive-blur",
         "helper": "tuiProgressiveBlur",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
