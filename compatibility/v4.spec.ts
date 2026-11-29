@@ -42,6 +42,8 @@ const {
     tuiItemGroup,
     tuiProgressiveBlur,
     tuiSearchBar,
+    tuiBottomSheet,
+    tuiSwipeActions,
     tuiTabBar,
     tuiPullToRefresh,
     tuiMobileCalendar,
@@ -1050,6 +1052,50 @@ test('Preview rotates real v4 projected content through its toolbar action', asy
     await expect(preview.viewport).toContainText('Preview v4 document');
     await preview.rotate();
     await expect(preview.viewport).toHaveCSS('transform', /matrix/);
+});
+
+test('BottomSheet changes real v4 snap stops and retains projected content', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount remaining v4 mobile fixtures'}).click();
+
+    const sheet = tuiBottomSheet(page.getByTestId('v4-bottom-sheet'));
+    await sheet.expectStops(2);
+    await expect(sheet.host).toHaveCSS('--t-initial', '80px');
+    await expect(sheet.host).toContainText('Bottom sheet content');
+
+    await page.getByRole('button', {name: 'Expand v4 sheet stops'}).click();
+    await sheet.expectStops(3);
+    await expect(sheet.host).toHaveCSS('--t-initial', '120px');
+});
+
+test('MobileDialog returns the selected action index and closes the real v4 portal', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount remaining v4 mobile fixtures'}).click();
+
+    const open = page.getByRole('button', {name: 'Open v4 mobile dialog'});
+    const dialog = tuiDialog(page.locator('tui-mobile-dialog'));
+    await open.click();
+    await expect(dialog.host.getByRole('heading', {name: 'Mobile confirmation'})).toBeVisible();
+    await expect(dialog.host).toContainText('Choose an action');
+    await dialog.clickButton('Continue');
+    await expect(dialog.host).toBeHidden();
+    await expect(page.getByTestId('v4-mobile-dialog-result')).toHaveText('1');
+
+    await open.click();
+    await dialog.clickButton('Cancel');
+    await expect(dialog.host).toBeHidden();
+    await expect(page.getByTestId('v4-mobile-dialog-result')).toHaveText('0');
+});
+
+test.describe('v4 SwipeActions on touch devices', () => {
+    test.use({hasTouch: true, isMobile: true});
+
+    test('reveals a projected action and updates the Angular model', async ({page}) => {
+        await page.getByRole('button', {name: 'Mount remaining v4 mobile fixtures'}).click();
+
+        const swipe = tuiSwipeActions(page.getByTestId('v4-swipe-actions'));
+        await swipe.expectProjectedAction('Archive');
+        await swipe.clickAction('Archive');
+        await expect(page.getByTestId('v4-archive-count')).toHaveText('1');
+    });
 });
 
 test('Comment renders its default direction on the real v4 directive', async ({page}) => {
