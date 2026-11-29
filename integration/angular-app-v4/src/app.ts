@@ -14,6 +14,7 @@ import {V4PreviewFixture} from './preview-fixture';
 import {V4RoutableDialogFixture} from './routable-dialog-fixture';
 import {V4PdfViewerFixture} from './pdf-viewer-fixture';
 import {V4LayoutFixture} from './layout-fixture';
+import {V4MobileFixture} from './mobile-fixture';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {TuiDay, TuiDayRange, TuiItem, TuiMonth, TuiMonthRange, TuiTime, TuiYear} from '@taiga-ui/cdk';
 import {
@@ -128,6 +129,7 @@ import {
         V4RoutableDialogFixture,
         V4PdfViewerFixture,
         V4LayoutFixture,
+        V4MobileFixture,
         TuiRoot,
         TuiFullscreen,
         TuiTextfield,
@@ -747,6 +749,7 @@ import {
                 <app-v4-routable-dialog-fixture />
                 <app-v4-pdf-viewer-fixture />
                 <app-v4-layout-fixture />
+                <app-v4-mobile-fixture />
                 <section>
                     <h2>Comment</h2>
                     <div tuiComment="top" data-testid="v4-comment">A note from the author</div>
