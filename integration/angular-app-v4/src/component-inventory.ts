@@ -727,14 +727,14 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "app-bar",
         "path": "projects/layout/components/app-bar",
         "helper": "tuiAppBar",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
         "name": "block-details",
         "path": "projects/layout/components/block-details",
         "helper": "tuiBlockDetails",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -762,14 +762,14 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "dynamic-header",
         "path": "projects/layout/components/dynamic-header",
         "helper": "tuiDynamicHeader",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
         "name": "form",
         "path": "projects/layout/components/form",
         "helper": "tuiForm",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
@@ -783,35 +783,35 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "input-search",
         "path": "projects/layout/components/input-search",
         "helper": "tuiInputSearch",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
         "name": "item-group",
         "path": "projects/layout/components/item-group",
         "helper": "tuiItemGroup",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
         "name": "navigation",
         "path": "projects/layout/components/navigation",
         "helper": "tuiNavigation",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
         "name": "progressive-blur",
         "path": "projects/layout/components/progressive-blur",
         "helper": "tuiProgressiveBlur",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Layout",
         "name": "search",
         "path": "projects/layout/components/search",
         "helper": "tuiSearch",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Table",
