@@ -46,6 +46,9 @@ const {
     tuiSwipeActions,
     tuiTabBar,
     tuiPullToRefresh,
+    tuiInputCard,
+    tuiInputCardGroup,
+    tuiThumbnailCard,
     tuiMobileCalendar,
     tuiMobileCalendarDropdown,
     tuiMobileCalendarSheet,
@@ -1096,6 +1099,54 @@ test.describe('v4 SwipeActions on touch devices', () => {
         await swipe.clickAction('Archive');
         await expect(page.getByTestId('v4-archive-count')).toHaveText('1');
     });
+});
+
+test('InputCard masks a real v4 card number and updates its model', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 commerce fixtures'}).click();
+    const card = tuiInputCard(page.getByTestId('v4-input-card'));
+    await card.fillCard('4111111111111111');
+    await expect(card.input).toHaveValue(/^4111\s1111\s1111\s1111$/);
+    await expect(page.getByTestId('v4-card-number-model')).toHaveText('4111111111111111');
+});
+
+test('InputCardGroup updates the real v4 card model and compact layout', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 commerce fixtures'}).click();
+    const group = tuiInputCardGroup(page.getByTestId('v4-card-group'));
+    await group.fillNumber('4111111111111111');
+    await expect(page.getByTestId('v4-card-group-model')).toHaveText('4111111111111111');
+    await page.getByRole('button', {name: 'Compact v4 payment input'}).click();
+    await expect(group.host).toHaveClass(/(?:^|\s)_compact(?:\s|$)/);
+});
+
+test('InputCvc enforces the real v4 three- and four-digit masks', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 commerce fixtures'}).click();
+    const field = tuiTextfield(page.getByTestId('v4-input-cvc'));
+    await field.input.fill('1234');
+    await expect(field.input).toHaveValue('123');
+    await expect(page.getByTestId('v4-cvc-model')).toHaveText('123');
+    await page.getByRole('button', {name: 'Four digit v4 CVC'}).click();
+    await expect(field.input).toHaveAttribute('placeholder', '0000');
+    await field.input.fill('1234');
+    await expect(field.input).toHaveValue('1234');
+    await expect(page.getByTestId('v4-cvc-model')).toHaveText('1234');
+});
+
+test('InputExpire inserts the real v4 month/year separator', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 commerce fixtures'}).click();
+    const field = tuiTextfield(page.getByTestId('v4-input-expire'));
+    await field.input.fill('1230');
+    await expect(field.input).toHaveValue('12/30');
+    await expect(page.getByTestId('v4-expire-model')).toHaveText('12/30');
+});
+
+test('ThumbnailCard updates real v4 size and retains its contents', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 commerce fixtures'}).click();
+    const card = tuiThumbnailCard(page.getByTestId('v4-thumbnail-card'));
+    await card.expectSize('s');
+    await expect(card.host).toContainText('Card thumbnail');
+    await page.getByRole('button', {name: 'Large v4 thumbnail'}).click();
+    await card.expectSize('l');
+    await expect(card.host).toContainText('Card thumbnail');
 });
 
 test('Comment renders its default direction on the real v4 directive', async ({page}) => {
