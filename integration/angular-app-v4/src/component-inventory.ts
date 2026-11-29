@@ -1,6 +1,6 @@
 /** Source snapshot: Taiga UI v4.x component directories; not a browser support claim. */
 export interface V4Component {
-    readonly group: string;
+    readonly group: 'Core' | 'Kit' | 'Mobile' | 'Layout' | 'Table' | 'Commerce';
     readonly name: string;
     readonly path: string;
     readonly helper: string | null;
@@ -376,7 +376,7 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "group": "Kit",
         "name": "input-password",
         "path": "projects/kit/components/input-password",
-        "helper": null,
+        "helper": "tuiTextfield",
         "verified": true
     },
     {
@@ -839,34 +839,34 @@ export const V4_COMPONENTS: readonly V4Component[] = [
         "name": "input-card",
         "path": "projects/addon-commerce/components/input-card",
         "helper": "tuiInputCard",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Commerce",
         "name": "input-card-group",
         "path": "projects/addon-commerce/components/input-card-group",
         "helper": "tuiInputCardGroup",
-        "verified": false
+        "verified": true
     },
     {
         "group": "Commerce",
         "name": "input-cvc",
         "path": "projects/addon-commerce/components/input-cvc",
-        "helper": null,
-        "verified": false
+        "helper": "tuiTextfield",
+        "verified": true
     },
     {
         "group": "Commerce",
         "name": "input-expire",
         "path": "projects/addon-commerce/components/input-expire",
-        "helper": null,
-        "verified": false
+        "helper": "tuiTextfield",
+        "verified": true
     },
     {
         "group": "Commerce",
         "name": "thumbnail-card",
         "path": "projects/addon-commerce/components/thumbnail-card",
         "helper": "tuiThumbnailCard",
-        "verified": false
+        "verified": true
     }
 ];

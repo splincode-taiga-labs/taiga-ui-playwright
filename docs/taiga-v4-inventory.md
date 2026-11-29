@@ -2,7 +2,7 @@
 
 Derived from the [upstream `v4.x` branch](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects), not from the current v5 catalog. This is a snapshot of **123 component directories** in Core, Kit, Mobile, Layout, Table and Commerce. It excludes standalone directives, pipes, legacy and experimental packages. Source directory availability may differ between early and late 4.x releases.
 
-Only **118 components are browser-verified** on **Taiga UI 4.106.0**, Angular 20.3.0 and Chromium. The other **5** source directories are not verified by this v4 browser suite. See [tested behaviors](taiga-v4-coverage.md) and the [versioned documentation matrix](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). The real v4 fixture remains in CI only.
+All **123 components are browser-verified** on **Taiga UI 4.106.0**, Angular 20.3.0 and Chromium. All 123 source directories have at least one verified scenario; other behaviors and versions require separate testing. See [tested behaviors](taiga-v4-coverage.md) and the [versioned documentation matrix](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). The real v4 fixture remains in CI only.
 
 A mapped harness indicates a name-based link to the package's public API, **not** that the corresponding v4 DOM contract works. A dash means no unambiguous direct mapping was found.
 
@@ -60,7 +60,7 @@ A mapped harness indicates a name-based link to the package's public API, **not*
 | Kit | [`input-month`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-month) | `tuiInputMonth` | Verified on 4.106 |
 | Kit | [`input-month-range`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-month-range) | `tuiInputMonthRange` | Verified on 4.106 |
 | Kit | [`input-number`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-number) | `tuiInputNumber` | Verified on 4.106 |
-| Kit | [`input-password`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-password) | — | Verified on 4.106 |
+| Kit | [`input-password`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-password) | `tuiTextfield` | Verified on 4.106 |
 | Kit | [`input-phone`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-phone) | `tuiInputPhone` | Verified on 4.106 |
 | Kit | [`input-phone-international`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-phone-international) | `tuiInternationalPhone` | Verified on 4.106 |
 | Kit | [`input-pin`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/kit/components/input-pin) | `tuiInputPin` | Verified on 4.106 |
@@ -126,10 +126,10 @@ A mapped harness indicates a name-based link to the package's public API, **not*
 | Table | [`reorder`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-table/components/reorder) | `tuiReorder` | Verified on 4.106 |
 | Table | [`table`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-table/components/table) | `tuiTable` | Verified on 4.106 |
 | Table | [`table-pagination`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-table/components/table-pagination) | `tuiTablePagination` | Verified on 4.106 |
-| Commerce | [`input-card`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-card) | `tuiInputCard` | Not verified |
-| Commerce | [`input-card-group`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-card-group) | `tuiInputCardGroup` | Not verified |
-| Commerce | [`input-cvc`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-cvc) | — | Not verified |
-| Commerce | [`input-expire`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-expire) | — | Not verified |
-| Commerce | [`thumbnail-card`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/thumbnail-card) | `tuiThumbnailCard` | Not verified |
+| Commerce | [`input-card`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-card) | `tuiInputCard` | Verified on 4.106 |
+| Commerce | [`input-card-group`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-card-group) | `tuiInputCardGroup` | Verified on 4.106 |
+| Commerce | [`input-cvc`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-cvc) | `tuiTextfield` | Verified on 4.106 |
+| Commerce | [`input-expire`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/input-expire) | `tuiTextfield` | Verified on 4.106 |
+| Commerce | [`thumbnail-card`](https://github.com/taiga-family/taiga-ui/tree/v4.x/projects/addon-commerce/components/thumbnail-card) | `tuiThumbnailCard` | Verified on 4.106 |
 
 The separate 133-item website matrix represents Taiga UI **v5**, not this v4 source inventory.

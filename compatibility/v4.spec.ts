@@ -1312,8 +1312,8 @@ test('v4 source inventory and docs matrices agree on browser-verified coverage',
     expect(total).toBe(123);
     expect(inventoryVerified).toBe(verified);
     expect(documentedBehaviors).toBe(verified);
-    expect(inventory).toContain(`Only **${verified} components are browser-verified**`);
-    expect(inventory).toContain(`The other **${total - verified}** source directories`);
+    expect(verified).toBe(total);
+    expect(inventory).toContain(`All **${verified} components are browser-verified**`);
     expect(readme).toContain(`targeted tests for ${verified} controls`);
     expect(readme).toContain(`workspace tests ${verified} controls`);
     expect(compatibility).toContain(`${verified} real v4 controls are browser-tested`);
@@ -1328,10 +1328,10 @@ test('the same v4 demo documents its verified scope and versioned import', async
     // New fixture sections should not require editing a brittle exact count.
     expect(headings.length).toBeGreaterThanOrEqual(95);
     expect(new Set(headings).size).toBe(headings.length);
-    await expect(page.getByText('This demo exercises 118 real Taiga UI controls', {exact: false})).toBeVisible();
+    await expect(page.getByText('This demo exercises 123 real Taiga UI controls', {exact: false})).toBeVisible();
     await page.getByText('Browse the Taiga UI 4 component inventory').click();
     await expect(page.locator('[data-v4-component]')).toHaveCount(123);
-    await expect(page.locator('[data-verified="true"]')).toHaveCount(118);
+    await expect(page.locator('[data-verified="true"]')).toHaveCount(123);
     await expect(page.locator('[data-v4-component="Kit/checkbox"]')).toContainText('tuiCheckbox');
     await expect(page.locator('[data-v4-component="Kit/routable-dialog"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Kit/pdf-viewer"]')).toContainText('Verified');
@@ -1358,5 +1358,10 @@ test('the same v4 demo documents its verified scope and versioned import', async
     await expect(page.locator('[data-v4-component="Mobile/mobile-dialog"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Mobile/sheet-dialog"]')).toContainText('Verified');
     await expect(page.locator('[data-v4-component="Mobile/swipe-action"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Commerce/input-card"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Commerce/input-card-group"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Commerce/input-cvc"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Commerce/input-expire"]')).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Commerce/thumbnail-card"]')).toContainText('Verified');
     await expect(page.getByRole('link', {name: /Back to Taiga UI 5 docs/})).toHaveAttribute('href', '../');
 });
