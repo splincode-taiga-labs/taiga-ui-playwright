@@ -44,6 +44,10 @@ const {
     tuiSearchBar,
     tuiTabBar,
     tuiPullToRefresh,
+    tuiMobileCalendar,
+    tuiMobileCalendarDropdown,
+    tuiMobileCalendarSheet,
+    tuiSheetDialog,
     tuiDynamicHeader,
     tuiInputSearch,
     tuiNavigation,
@@ -996,6 +1000,47 @@ test('PullToRefresh projects content inside a real v4 scroll reference', async (
         element.scrollTop = 60;
     });
     await expect.poll(() => scroll.evaluate((element) => element.scrollTop)).toBe(60);
+});
+
+test('MobileCalendarDropdown opens a real v4 calendar and confirms a day from its sheet', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
+    await page.getByRole('button', {name: 'Open v4 mobile calendar'}).click();
+
+    const dropdown = tuiMobileCalendarDropdown(page.locator('tui-mobile-calendar-dropdown'));
+    await dropdown.expectCalendar();
+
+    const calendar = tuiMobileCalendar(dropdown.host.locator('tui-mobile-calendar'));
+    await calendar.expectInitialized();
+    const sheet = tuiMobileCalendarSheet(calendar.calendarSheets.filter({
+        has: page.locator('.t-cell[data-range="active"]'),
+    }));
+    await expect(sheet.host).toHaveCount(1);
+    await sheet.expectDays();
+    await expect(sheet.host.locator('.t-cell[data-range="active"]')).toHaveText('18');
+
+    const day = sheet.host.locator('[automation-id="tui-primitive-calendar-mobile__cell"]')
+        .filter({hasText: /^\s*19\s*$/});
+    await expect(day).toHaveCount(1);
+    await expect(day).not.toHaveClass(/t-cell_disabled/);
+    await day.click();
+    await expect(sheet.host.locator('.t-cell[data-range="active"]')).toHaveText('19');
+    await calendar.host.locator('[automation-id="tui-mobile-calendar__confirm"]').click();
+    await expect(dropdown.host).toBeHidden();
+    await expect(page.getByTestId('v4-mobile-date-model')).toHaveText('2026-9-19');
+});
+
+test('SheetDialog opens and completes through a real v4 service portal', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
+    const open = page.getByRole('button', {name: 'Open v4 sheet dialog'});
+    await open.click();
+
+    const sheet = tuiSheetDialog(page.locator('tui-sheet-dialog'));
+    await sheet.expectSheet('Mobile sheet content');
+    await expect(sheet.host.getByRole('heading', {name: 'Mobile sheet', exact: true})).toBeVisible();
+    await expect(page.getByTestId('v4-sheet-status')).toHaveText('open');
+    await sheet.host.getByRole('button', {name: 'Close sheet', exact: true}).click();
+    await expect(sheet.host).toBeHidden();
+    await expect(page.getByTestId('v4-sheet-status')).toHaveText('closed');
 });
 
 test('Preview rotates real v4 projected content through its toolbar action', async ({page}) => {
