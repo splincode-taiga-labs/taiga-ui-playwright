@@ -72,3 +72,7 @@ If troubleshooting or extending this library itself, read its [contributing guid
 - [GitHub source and TypeScript exports](https://github.com/splincode-taiga-labs/taiga-ui-playwright/blob/main/src/index.ts)
 - [npm package](https://www.npmjs.com/package/@taiga-ui-labs/playwright)
 - [1.x API contract](https://github.com/splincode-taiga-labs/taiga-ui-playwright/blob/main/docs/public-api.md)
+
+## MultiSelect bulk selection (Taiga UI 5.36+)
+
+For a single unlabeled group with the built-in checkbox, use `await multi.selectAll()` to select all without toggling an already selected group off. Inspect `await multi.getSelectAllOption()` with Playwright's `toHaveAttribute('aria-checked', 'true')` (or `'mixed'` / `'false'`). To clear a fully selected group, click that locator. Do not select the bulk action by its translated label. These methods require the new checkbox markup; use the existing item-selection API for older versions and labeled groups.

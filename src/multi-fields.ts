@@ -1,6 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
-const OPTION_SELECTOR = 'tui-data-list [tuiOption]';
+const SELECT_ALL_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup] > button[tuiOption][aria-checked]';
+const OPTION_SELECTOR = `tui-data-list [tuiOption]:not(${SELECT_ALL_SELECTOR})`;
 const DAY_SELECTOR = 'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
 function exactText(label: string): RegExp {
@@ -64,6 +65,25 @@ export class TuiMultiSelectHarness {
     public async selectOption(label: string): Promise<void> {
         await clickOwnedOption(this.input, OPTION_SELECTOR, label);
         await expect(this.chips.filter({hasText: exactText(label)})).toHaveCount(1);
+    }
+
+    /** The unlabeled group's select-all checkbox (Taiga UI 5.36+). */
+    public async getSelectAllOption(): Promise<Locator> {
+        const {portal} = await ownedPortal(this.input);
+        const option = portal.locator(SELECT_ALL_SELECTOR).filter({visible: true});
+
+        await expect(option, 'Expected exactly one select-all option in the owned dropdown').toHaveCount(1);
+        await expect(option).toBeVisible();
+        return option;
+    }
+
+    /** Select all options without clearing an already fully selected group. */
+    public async selectAll(): Promise<void> {
+        const option = await this.getSelectAllOption();
+
+        if (await option.getAttribute('aria-checked') !== 'true') {
+            await option.click();
+        }
     }
 
     public async selectedLabels(): Promise<string[]> {

@@ -81,7 +81,8 @@ npm run test:compat
 ```
 
 Both demos are version-pinned **npm workspaces**: `integration/angular-app`
-(Taiga UI 5.28) and `integration/angular-app-v4` (Taiga UI 4.106).
+(Taiga UI 5.36, updated from the verified 5.28 baseline) and `integration/angular-app-v4` (Taiga UI 4.106).
+The 5.36 support claim is pending the workspace browser run.
 Playwright runs against both independent Angular apps and imports built APF
 root and `/v4` JavaScript, rather than temporary generated consumers.
 

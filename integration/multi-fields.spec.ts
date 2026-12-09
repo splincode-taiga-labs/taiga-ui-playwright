@@ -120,3 +120,46 @@ test('InputRange edits both numeric bounds and synchronizes its slider', async (
     await expect(range.range).toBeVisible();
     await expect(range.setStart(Number.NaN)).rejects.toThrow(/finite number/);
 });
+
+
+test('MultiSelect selects all from a mixed group and preserves an already selected group', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-all-field'));
+    const model = page.getByTestId('multi-select-all-model');
+
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'false');
+    await multi.selectOption('Estonia');
+    await expect(model).toHaveText('Estonia');
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'mixed');
+
+    await page.evaluate(() => {
+        const decoy = document.createElement('tui-dropdown');
+        decoy.dataset.testid = 'unrelated-select-all';
+        decoy.style.cssText = 'position:fixed;right:0;bottom:0;z-index:0;display:block';
+        decoy.innerHTML = '<tui-opt-group tuiMultiSelectGroup><button tuiOption aria-checked="mixed">Select all</button></tui-opt-group>';
+        decoy.querySelector('button')?.addEventListener('click', () => {
+            decoy.dataset.selected = 'true';
+        });
+        document.body.appendChild(decoy);
+    });
+    const unrelated = page.getByTestId('unrelated-select-all');
+    await expect(unrelated).toBeVisible();
+
+    await multi.selectAll();
+    await expect(unrelated).not.toHaveAttribute('data-selected', 'true');
+    await expect(multi.chips).toHaveCount(3);
+    expect((await multi.selectedLabels()).map(label => label.trim()).sort())
+        .toEqual(['Austria', 'Estonia', 'Latvia']);
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'true');
+
+    await multi.selectAll();
+    await expect(multi.chips).toHaveCount(3);
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'true');
+
+    await (await multi.getSelectAllOption()).click();
+    await expect(model).toHaveText('');
+    await expect(multi.chips).toHaveCount(0);
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'false');
+
+    await multi.selectAll();
+    await expect(model).toHaveText('Austria,Estonia,Latvia');
+});

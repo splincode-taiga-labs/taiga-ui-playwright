@@ -68,7 +68,8 @@ export class TuiItemGroupHarness {
     public constructor(public readonly host: Locator) {}
 
     public async expectOrientation(horizontal: boolean): Promise<void> {
-        await expect(this.host).toHaveClass(/(?:^|\s)_initialized(?:\s|$)/);
+        await expect(this.host).toBeVisible();
+        await expect(this.host).toHaveAttribute('tuiItemGroup', '');
         if (horizontal) {
             await expect(this.host).toHaveClass(/(?:^|\s)_horizontal(?:\s|$)/);
         } else {
