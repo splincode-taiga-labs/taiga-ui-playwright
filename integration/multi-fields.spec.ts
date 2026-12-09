@@ -120,3 +120,32 @@ test('InputRange edits both numeric bounds and synchronizes its slider', async (
     await expect(range.range).toBeVisible();
     await expect(range.setStart(Number.NaN)).rejects.toThrow(/finite number/);
 });
+
+
+test('MultiSelect selects all from a mixed group and preserves an already selected group', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-all-field'));
+    const model = page.getByTestId('multi-select-all-model');
+
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'false');
+    await multi.selectOption('Estonia');
+    await expect(model).toHaveText('Estonia');
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'mixed');
+
+    await multi.selectAll();
+    await expect(multi.chips).toHaveCount(3);
+    expect((await multi.selectedLabels()).map(label => label.trim()).sort())
+        .toEqual(['Austria', 'Estonia', 'Latvia']);
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'true');
+
+    await multi.selectAll();
+    await expect(multi.chips).toHaveCount(3);
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'true');
+
+    await (await multi.getSelectAllOption()).click();
+    await expect(model).toHaveText('');
+    await expect(multi.chips).toHaveCount(0);
+    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'false');
+
+    await multi.selectAll();
+    await expect(model).toHaveText('Austria,Estonia,Latvia');
+});

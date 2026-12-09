@@ -2,6 +2,12 @@
 
 This is an independently maintained Taiga UI v4 and v5 Playwright library. The `1.x` public API follows the [documented compatibility contract](docs/public-api.md) and SemVer.
 
+## Unreleased
+
+- Target Taiga UI 5.36.0 in the v5 fixture; keep the v4 workspace pinned.
+- Add MultiSelect bulk selection via `selectAll()` and `getSelectAllOption()` for a single unlabeled group in Taiga UI 5.36+, without adding named exports.
+- Add browser scenarios for unchecked, mixed, checked and cleared selection states.
+
 ## 1.2.0 — planned release
 
 - Complete browser scenario coverage for all 123 inventoried component directories on Taiga UI 4.106.0, including Core, Kit, Layout, Table, Mobile and Commerce.

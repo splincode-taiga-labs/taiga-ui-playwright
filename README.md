@@ -50,6 +50,22 @@ test('edit a Taiga UI form', async ({page}) => {
 
 Provide the **component host** to the helper: for Select or ComboBox, pass the containing `tui-textfield`, not an unscoped overlay or input. Adapt test IDs to your application. All helpers use native Playwright APIs and auto-waiting.
 
+### MultiSelect bulk selection (Taiga UI 5.36+)
+
+For a single unlabeled group with the upstream select-all checkbox:
+
+```ts
+const multi = tuiMultiSelect(page.getByTestId('countries'));
+await multi.selectAll();
+await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'true');
+
+// Click the checkbox to clear the fully selected group.
+await (await multi.getSelectAllOption()).click();
+```
+
+The methods resolve the field-owned dropdown and do not depend on the translated
+"Select all" label. The earlier v4 and v5 baselines do not provide this checkbox.
+
 ## Taiga UI v4 compatibility
 
 For **Taiga UI 4.x**, use the versioned secondary entrypoint (available since v1.1.0):
