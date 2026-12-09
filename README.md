@@ -97,7 +97,7 @@ The distributable npm package is **`dist/package/`**, not the repository root.
 The release workflow publishes `./dist/package` using the GitHub Release tag.
 
 The `integration/angular-app` and `integration/angular-app-v4` npm workspaces contain
-permanent Taiga UI **5.28** and **4.106** demos. Run `npm run test:compat` to
+permanent Taiga UI **5.36** and **4.106** demos (5.36 validation pending). Run `npm run test:compat` to
 start both and exercise the real built APF root and `/v4` entrypoints.
 
 The **v4 workspace** is test-only. `npm run test:compat` runs both real Angular

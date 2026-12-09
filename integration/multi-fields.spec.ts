@@ -131,7 +131,21 @@ test('MultiSelect selects all from a mixed group and preserves an already select
     await expect(model).toHaveText('Estonia');
     await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'mixed');
 
+    await page.evaluate(() => {
+        const decoy = document.createElement('tui-dropdown');
+        decoy.dataset.testid = 'unrelated-select-all';
+        decoy.style.cssText = 'position:fixed;right:0;bottom:0;z-index:0;display:block';
+        decoy.innerHTML = '<tui-opt-group tuiMultiSelectGroup><button tuiOption aria-checked="mixed">Select all</button></tui-opt-group>';
+        decoy.querySelector('button')?.addEventListener('click', () => {
+            decoy.dataset.selected = 'true';
+        });
+        document.body.appendChild(decoy);
+    });
+    const unrelated = page.getByTestId('unrelated-select-all');
+    await expect(unrelated).toBeVisible();
+
     await multi.selectAll();
+    await expect(unrelated).not.toHaveAttribute('data-selected', 'true');
     await expect(multi.chips).toHaveCount(3);
     expect((await multi.selectedLabels()).map(label => label.trim()).sort())
         .toEqual(['Austria', 'Estonia', 'Latvia']);
