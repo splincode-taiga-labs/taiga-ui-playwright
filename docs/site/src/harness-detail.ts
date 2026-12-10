@@ -7,6 +7,7 @@ import {TuiLink} from '@taiga-ui/core';
 import {DocsCopyButton} from './copy-button';
 import {HARNESS_REFERENCES, makeExample} from './harness-reference';
 import {V4_CATALOG} from './v4-catalog';
+import {TAIGA_V4} from './taiga-versions';
 
 @Component({
     selector: 'harness-detail',
@@ -22,7 +23,7 @@ import {V4_CATALOG} from './v4-catalog';
       <p class="page-lead">Locator-first Playwright helper for the Taiga UI {{ item.name }} component.</p>
       @if (version() === 'v4') {
         @if (v4Coverage() === 'verified') {
-          <p class="compatibility-note">Browser-verified with Taiga UI 4.106.0 using the /v4 npm entrypoint.</p>
+          <p class="compatibility-note">Browser-verified with Taiga UI {{ v4Baseline }} using the /v4 npm entrypoint.</p>
         } @else if (v4Coverage() === 'todo') {
           <p class="compatibility-note">TODO: v4 DOM behavior has not been browser-verified. The /v4 import exists, but this example needs a real v4 integration test.</p>
         } @else {
@@ -78,6 +79,7 @@ export class HarnessDetailPage {
     });
     protected readonly version = computed<'v5' | 'v4'>(() =>
         this.queryParams().get('version') === 'v4' ? 'v4' : 'v5');
+    protected readonly v4Baseline = TAIGA_V4;
     protected readonly v4Entry = computed(() =>
         V4_CATALOG.find((item) => item.api === this.reference()?.api));
     protected readonly v4Coverage = computed(() =>
