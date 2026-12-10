@@ -1,6 +1,10 @@
 import {expect, test} from '@playwright/test';
+import {readFileSync} from 'node:fs';
 
 import {HARNESS_CATALOG} from '../src/harness-catalog';
+
+const v5Baseline = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')).devDependencies['@taiga-ui/core'];
+const v4Baseline = JSON.parse(readFileSync(new URL('../../../integration/angular-app-v4/package.json', import.meta.url), 'utf8')).dependencies['@taiga-ui/core'];
 
 test('renders the real addon-doc shell and the upstream coverage inventory', async ({page}) => {
     await page.goto('/');
@@ -341,8 +345,9 @@ test('final platform and mobile portal pages map to real source', async ({page})
 test('landing separates v5 and v4 coverage without a demo link', async ({page}) => {
     await page.goto('/');
     const versions = page.getByRole('region', {name: 'Supported Taiga UI versions'});
-    await expect(versions.getByRole('heading', {name: /Taiga UI 5/})).toBeVisible();
-    await expect(versions.getByRole('heading', {name: /Taiga UI 4/})).toBeVisible();
+    await expect(versions.getByRole('heading', {name: /Taiga UI 5/})).toHaveText(`Taiga UI 5 v${v5Baseline}`);
+    await expect(versions.getByRole('heading', {name: /Taiga UI 4/})).toHaveText(`Taiga UI 4 v${v4Baseline}`);
+    await expect(page.locator('.summary')).toContainText(`Taiga UI ${v5Baseline}`);
     await expect(page.getByTestId('v5-todo')).toHaveText('0 TODO');
     await expect(page.getByTestId('v4-todo')).toHaveText('0 TODO');
     await expect(page.getByTestId('coverage-total')).toHaveText('133');
@@ -394,7 +399,7 @@ test('harness pages switch the import and describe v4 DOM adapters', async ({pag
     await expect(page.getByRole('link', {name: /View v4 adapter/})).toHaveAttribute('href', /v4\/src\/accordion.ts/);
 
     await page.goto('/#/harness/kit/compass?version=v4');
-    await expect(page.locator('harness-detail')).toContainText('Browser-verified with Taiga UI 4.106.0');
+    await expect(page.locator('harness-detail')).toContainText(`Browser-verified with Taiga UI ${v4Baseline}`);
     await page.getByRole('button', {name: 'Taiga UI 5'}).click();
     await expect(page.locator('harness-detail tui-doc-code').first()).not.toContainText('@taiga-ui-labs/playwright/v4');
 });

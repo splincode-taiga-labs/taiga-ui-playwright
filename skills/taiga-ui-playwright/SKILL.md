@@ -5,13 +5,13 @@ description: Write, debug, and review reliable Playwright tests for Angular appl
 
 # Taiga UI Playwright
 
-Use `@taiga-ui-labs/playwright` to test **real Taiga UI behavior** with Playwright locators. This is an independent library, not an official Taiga UI package or a replacement for `@playwright/test`. The 1.x API contract is stable once the final release is published; always check the installed package version and its exported declarations before generating code.
+Use `@taiga-ui-labs/playwright` to test **real Taiga UI behavior** with Playwright locators. This is an independent library, not an official Taiga UI package or a replacement for `@playwright/test`. The 1.x API contract is stable; always check the installed package version and its exported declarations before generating code.
 
 ## Before writing a test
 
 1. Identify the Taiga UI component, the enclosing DOM host, and the expected application state. Inspect the Angular template or existing E2E selectors. Do not invent test IDs or assume that an overlay belongs to a field.
 2. Check that `@playwright/test` is installed and that `@taiga-ui-labs/playwright` is in the project's dev dependencies. If not, suggest or run `npm install --save-dev @taiga-ui-labs/playwright` with the user's consent.
-3. For Taiga UI 4.x, import from `@taiga-ui-labs/playwright/v4`. For Taiga UI 5.x, continue using `@taiga-ui-labs/playwright`. The v4 compatibility consumer currently covers Select and ComboBox on 4.106.0 only.
+3. For Taiga UI 4.x, import from `@taiga-ui-labs/playwright/v4`. For Taiga UI 5.x, continue using `@taiga-ui-labs/playwright`. All 123 inventoried v4 component directories have a browser-verified scenario on 4.106.0; other behaviors and versions need validation.
 4. Discover available helpers through installed package declarations or the [harness catalog](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). Import only names actually exported by the installed version; don't invent methods or selectors.
 
 ## Preferred usage
@@ -54,7 +54,7 @@ These test IDs, URL and labels are **examples**, not selectors that can be copie
 - Verify observable user-visible state **and**, when available, Angular form state. Check disabled, asynchronous and ambiguous-option cases.
 - Avoid `waitForTimeout`, `force: true`, brittle CSS internals and unscoped `.first()` workarounds. Use auto-waiting and explicit, meaningful assertions.
 - If options are virtualized, only DOM-mounted options can be selected; scroll or search using the app's real UI.
-- Do not imply that 133 catalog mappings mean complete behavior coverage. The tested baseline is Angular 20.3 / Taiga UI 5.28, Playwright **1.51.0 and 1.64.1**; the broader declared peer range `>=1.51 <2` is not fully tested. Validate other versions in the target project.
+- Do not imply that 133 catalog mappings mean complete behavior coverage. The current main CI baseline is Angular 20.3 / Taiga UI 5.36 and 4.106, Playwright **1.64.1**. Playwright 1.51.0 was tested historically; the broader declared peer range `>=1.51 <2` is not fully tested. Validate other versions in the target project.
 
 ## Verify
 
@@ -75,4 +75,4 @@ If troubleshooting or extending this library itself, read its [contributing guid
 
 ## MultiSelect bulk selection (Taiga UI 5.36+)
 
-For a single unlabeled group with the built-in checkbox, use `await multi.selectAll()` to select all without toggling an already selected group off. Inspect `await multi.getSelectAllOption()` with Playwright's `toHaveAttribute('aria-checked', 'true')` (or `'mixed'` / `'false'`). To clear a fully selected group, click that locator. Do not select the bulk action by its translated label. These methods require the new checkbox markup; use the existing item-selection API for older versions and labeled groups.
+For a single unlabeled group with the built-in checkbox, use `await multi.selectAll()` to select all without toggling an already selected group off. Inspect `await multi.getSelectAllOption()` with Playwright's `toHaveAttribute('aria-checked', 'true')` (or `'mixed'` / `'false'`). To clear a fully selected group, click that locator. Do not select the bulk action by its translated label. These methods require both an installed helper version that exports them and the new checkbox markup; use the existing item-selection API for older versions and labeled groups.

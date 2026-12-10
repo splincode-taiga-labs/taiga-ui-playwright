@@ -7,6 +7,7 @@ import {TuiBadge, TuiSegmented} from '@taiga-ui/kit';
 import {HARNESS_CATALOG, type HarnessCategory, type HarnessEntry, type HarnessStatus} from './harness-catalog';
 import {HARNESS_REFERENCES} from './harness-reference';
 import {V4_CATALOG} from './v4-catalog';
+import {TAIGA_V4, TAIGA_V5} from './taiga-versions';
 
 type StatusFilter = 'all' | HarnessStatus;
 type GroupFilter = 'All' | HarnessCategory;
@@ -22,12 +23,12 @@ type GroupFilter = 'All' | HarnessCategory;
                     <h2>Reliable tests, one component at a time.</h2>
                     <p>
                         Locator-first Playwright helpers for Taiga UI. The matrix inventories
-                        component inventories for both major versions. <strong>Done</strong>
+                        components for both major versions. <strong>Done</strong>
                         in v5 means an exported and tested helper. <strong>Verified</strong> in v4
                         requires a real v4 browser test; untested behaviors remain TODO.
                     </p>
                     <div class="intro-links">
-                        <a tuiLink href="https://github.com/splincode-taiga-labs/taiga-ui-playwright/issues/10" target="_blank" rel="noopener noreferrer">Development roadmap ↗</a>
+                        <a tuiLink href="https://github.com/splincode-taiga-labs/taiga-ui-playwright/issues/159" target="_blank" rel="noopener noreferrer">Development roadmap ↗</a>
                         <a tuiLink href="https://github.com/splincode-taiga-labs/taiga-ui-playwright/issues/new" target="_blank" rel="noopener noreferrer">Request a harness ↗</a>
                     </div>
                 </div>
@@ -35,13 +36,13 @@ type GroupFilter = 'All' | HarnessCategory;
                 <div class="version-choices" role="region" aria-label="Supported Taiga UI versions">
                     <div class="version-choice" [class.version-choice--current]="version() === 'v5'">
                         <span class="version-choice__eyebrow">COMPONENT CATALOG</span>
-                        <h3>Taiga UI 5 <small>v5.28.0</small></h3>
+                        <h3>Taiga UI 5 <small>v{{ v5Baseline }}</small></h3>
                         <p>{{ v5Total }} catalog helpers · {{ v5Done }} implemented · <strong data-testid="v5-todo">{{ v5Todo }} TODO</strong>. Individual behavior coverage varies.</p>
                         <button type="button" class="version-choice__action" [attr.aria-pressed]="version() === 'v5'" (click)="selectVersion('v5')">View v5 matrix</button>
                     </div>
                     <div class="version-choice" [class.version-choice--current]="version() === 'v4'">
                         <span class="version-choice__eyebrow">COMPATIBILITY</span>
-                        <h3>Taiga UI 4 <small>v4.106.0</small></h3>
+                        <h3>Taiga UI 4 <small>v{{ v4Baseline }}</small></h3>
                         <p>{{ v4Total }} upstream components · {{ v4Verified }} browser-verified · <strong data-testid="v4-todo">{{ v4Todo }} TODO</strong>. The v4 Angular app runs in CI only.</p>
                         <button type="button" class="version-choice__action" [attr.aria-pressed]="version() === 'v4'" (click)="selectVersion('v4')">View v4 matrix</button>
                     </div>
@@ -56,7 +57,7 @@ type GroupFilter = 'All' | HarnessCategory;
                 <div class="progress" role="progressbar" aria-label="Harness coverage" [attr.aria-valuenow]="done()" [attr.aria-valuemax]="total()" aria-valuemin="0">
                     <div [style.width.%]="total() ? done() / total() * 100 : 0"></div>
                 </div>
-                <div class="summary">{{ (total() ? done() / total() * 100 : 0).toFixed(1) }}% {{ version() === 'v4' ? 'browser-verified · v4 source inventory · Taiga UI 4.106.0' : 'implemented · v5 catalog snapshot · Taiga UI 5.28.0' }}</div>
+                <div class="summary">{{ (total() ? done() / total() * 100 : 0).toFixed(1) }}% {{ version() === 'v4' ? 'browser-verified · v4 source inventory · Taiga UI ' + v4Baseline : 'implemented · v5 catalog snapshot · Taiga UI ' + v5Baseline }}</div>
 
                 <section aria-labelledby="coverage-heading">
                     <div class="section-heading">
@@ -131,6 +132,8 @@ export class HarnessMatrixPage {
     protected readonly statusIndex = signal(0);
 
     protected readonly version = signal<'v5' | 'v4'>('v5');
+    protected readonly v5Baseline = TAIGA_V5;
+    protected readonly v4Baseline = TAIGA_V4;
     protected readonly v5Total = HARNESS_CATALOG.length;
     protected readonly v5Done = HARNESS_CATALOG.filter((item) => item.status === 'done').length;
     protected readonly v5Todo = HARNESS_CATALOG.filter((item) => item.status === 'todo').length;

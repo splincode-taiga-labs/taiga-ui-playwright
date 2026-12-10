@@ -1,10 +1,10 @@
 # API, compatibility, and upstream review
 
-Initial compatibility review: 2026-10-19. 1.0 release candidate preparation: 2026-10-30. This is an **independently maintained package**, not an official Taiga UI distribution. The frozen 1.x API contract is documented in [public-api.md](public-api.md); final publication remains gated on verified release artifacts.
+Initial compatibility review: 2026-10-19. 1.0 release candidate preparation: 2026-10-30. This is an **independently maintained package**, not an official Taiga UI distribution. The frozen 1.x API contract is documented in [public-api.md](public-api.md); new releases remain gated on verified release artifacts.
 
 ## Upstream comparison
 
-- [Taiga UI PR #14584](https://github.com/taiga-family/taiga-ui/pull/14584) remains **open and unmerged as of 2026-10-30**; its API has not been released through that PR. Recheck before a final 1.0 decision.
+- [Taiga UI PR #14584](https://github.com/taiga-family/taiga-ui/pull/14584) remains **open and unmerged as of 2026-12-10**; its API has not been released through that PR. Recheck before adopting upstream APIs.
 - The upstream proposal introduces testing locator constants (for example, `TUI_SELECT_LOCATORS`) and `@taiga-ui/testing/playwright` element objects such as `TuiBaseEO`, `TuiSelectEO`, and `TuiDropdownEO`.
 - Upstream `TuiBaseEO` accepts `Page`, a selector string and an optional index; `TuiSelectEO` uses a shared `TuiDropdownEO`, with `selectByText` and `selectByIndex`.
 - This project's `tuiSelect(host: Locator)` accepts an already-scoped Locator and resolves the owned portal via the **input's `aria-controls`**. It explicitly rejects ambiguous or unrelated overlays, supports an explicit overlay override, and waits for async options. `tuiComboBox` and `tuiDialog` follow the same Locator-first convention.
@@ -44,16 +44,16 @@ test('update country and city', async ({page}) => {
 
 | Dimension | Status |
 | --- | --- |
-| Taiga UI | Root: **5.28.0**; `/v4`: **4.106.0**. Permanent demo workspaces exercise the package's built API in Chromium. 123 real v4 controls are browser-tested; other behaviors and versions remain unverified |
+| Taiga UI | Root on main: **5.36.0**; `/v4`: **4.106.0**. Permanent demo workspaces exercise the package's built API in Chromium. 123 real v4 controls are browser-tested; other behaviors and versions remain unverified |
 | Angular | Fixture tested with **20.3.0** only |
 | Playwright | Peer range **>=1.51 <2** is declared; the current v4/v5 compatibility suite runs on **1.64.1**, not the entire peer range |
-| Node | Package declares **>=20**; current workspace/browser CI runs on **24**. Node 20 verification was performed in the earlier consumer pipeline but is no longer rerun by this PR |
+| Node | Package declares **>=20**; current workspace/browser CI runs on **24**. Node 20 verification was performed in the earlier consumer pipeline but is not rerun by the current workspace pipeline |
 | Browsers | Chromium full integration/docs; Chromium, Firefox and WebKit targeted smoke; Pixel 7 emulated mobile Chromium |
 | WebKit async ComboBox | Tested with real delayed options; dropdown reopens if its owned portal closes during loading. [Five no-retry repeats](https://github.com/splincode-taiga-labs/taiga-ui-playwright/actions/runs/39223806979) passed. This is targeted coverage, not a guarantee for all upstream versions |
 | Module format | `ng-packagr` APF ESM bundles and generated TypeScript declarations for root and `/v4` exports |
 | Package delivery | **0.1.2** published through npm OIDC with signed provenance; **123 files / 47,760 packed bytes**, with no Angular fixture/docs bundles. The actual npm 0.1.2 was installed and tested in a clean Angular consumer in PR #90; See the historical verification below and the current [release workflow](npm-release.md). |
 
-The historical Node 20.19.0 consumer check does not imply that Angular or the browser test suite supports Node 20. The `engines.node: >=20` and Playwright `>=1.51 <2` peer range are **declarations**, not evidence that entire ranges are verified. Current workspace compatibility CI uses Angular 20.3.0, Taiga UI 4.106.0/5.28.0, Playwright 1.64.1 and Node 24. The package includes internal Taiga UI markup selectors, so helpers can be affected by minor Taiga UI DOM changes. Other versions need explicit validation before being called supported.
+The historical Node 20.19.0 consumer check does not imply that Angular or the browser test suite supports Node 20. The `engines.node: >=20` and Playwright `>=1.51 <2` peer range are **declarations**, not evidence that entire ranges are verified. Current workspace compatibility CI uses Angular 20.3.0, Taiga UI 4.106.0/5.36.0, Playwright 1.64.1 and Node 24. The package includes internal Taiga UI markup selectors, so helpers can be affected by minor Taiga UI DOM changes. Other versions need explicit validation before being called supported.
 
 ## Taiga UI v4 secondary entrypoint
 
@@ -81,8 +81,8 @@ npm run test:compat
 ```
 
 Both demos are version-pinned **npm workspaces**: `integration/angular-app`
-(Taiga UI 5.36, updated from the verified 5.28 baseline) and `integration/angular-app-v4` (Taiga UI 4.106).
-The 5.36 support claim is pending the workspace browser run.
+(Taiga UI 5.36) and `integration/angular-app-v4` (Taiga UI 4.106).
+The updated 5.36 fixture passed the [main CI on 2026-12-09](https://github.com/splincode-taiga-labs/taiga-ui-playwright/actions/runs/48376696730). This verifies the source build, not a new npm release.
 Playwright runs against both independent Angular apps and imports built APF
 root and `/v4` JavaScript, rather than temporary generated consumers.
 

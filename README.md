@@ -9,7 +9,7 @@
 - **Easy to read:** `selectOption('Estonia')`, `fill('Tall')`, `select('Details')`.
 - **Ready to explore:** [Browse the component harnesses and examples](https://splincode-taiga-labs.github.io/taiga-ui-playwright/).
 
-> Community-maintained and **unofficial**. The **1.0 public API** preserves 266 named exports. Tested with Angular 20.3 / Taiga UI 5.28; targeted tests for 123 controls also pass with Taiga UI 4.106.0. Other behaviors and versions require validation.
+> Community-maintained and **unofficial**. The **1.0 public API** preserves 266 named exports. Tested on main with Angular 20.3 / Taiga UI 5.36; targeted tests for 123 controls also pass with Taiga UI 4.106.0. Other behaviors and versions require validation.
 
 ## Install
 
@@ -63,7 +63,7 @@ await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', '
 await (await multi.getSelectAllOption()).click();
 ```
 
-The methods resolve the field-owned dropdown and do not depend on the translated
+These methods are available on main for the next release; check the installed package version before using them. The methods resolve the field-owned dropdown and do not depend on the translated
 "Select all" label. The earlier v4 and v5 baselines do not provide this checkbox.
 
 ## Taiga UI v4 compatibility
@@ -97,7 +97,7 @@ The distributable npm package is **`dist/package/`**, not the repository root.
 The release workflow publishes `./dist/package` using the GitHub Release tag.
 
 The `integration/angular-app` and `integration/angular-app-v4` npm workspaces contain
-permanent Taiga UI **5.36** and **4.106** demos (5.36 validation pending). Run `npm run test:compat` to
+permanent Taiga UI **5.36** and **4.106** demos. Run `npm run test:compat` to
 start both and exercise the real built APF root and `/v4` entrypoints.
 
 The **v4 workspace** is test-only. `npm run test:compat` runs both real Angular
