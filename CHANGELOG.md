@@ -2,11 +2,15 @@
 
 This is an independently maintained Taiga UI v4 and v5 Playwright library. The `1.x` public API follows the [documented compatibility contract](docs/public-api.md) and SemVer.
 
-## Unreleased
+## 1.3.0
 
-- Verify Taiga UI 5.36.0 in the v5 fixture; keep the v4 workspace pinned ([main CI](https://github.com/splincode-taiga-labs/taiga-ui-playwright/actions/runs/48376696730)).
-- Add MultiSelect bulk selection via `selectAll()` and `getSelectAllOption()` for a single unlabeled group in Taiga UI 5.36+, without adding named exports.
-- Add browser scenarios for unchecked, mixed, checked and cleared selection states.
+- Add `selectOptions()`, `deselectOption()` and `clear()` for MultiSelect. Repeating a selection or deselection leaves the selected values intact.
+- Add `selectGroup()` for named groups and `selectAll()` / `getSelectAllOption()` for the unlabeled checkbox on Taiga UI 5.36+. Named-group selection skips disabled options.
+- Check both declaration entrypoints against npm 1.2.0 and verify the exact published package in an isolated browser consumer.
+- Expand compatibility checks with Angular 21.2.27 / Taiga UI 4.106.0 and Angular 22.2.7 / Taiga UI 5.36.0 smoke cases. The full fixtures remain on Angular 20.3.0.
+- Expose harness metadata in the documentation and run generated Select and ComboBox examples against both Angular fixtures through the built package entrypoints.
+
+[Compare v1.2.0 with v1.3.0](https://github.com/splincode-taiga-labs/taiga-ui-playwright/compare/v1.2.0...v1.3.0).
 
 ## 1.2.0 — 2026-11-29
 
