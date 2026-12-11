@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {tuiInputDateMulti, tuiInputRange, tuiMultiSelect} from '../src/index.js';
+import {tuiDialog, tuiInputDateMulti, tuiInputRange, tuiMultiSelect} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
@@ -203,4 +203,30 @@ test('MultiSelect waits for asynchronously loaded options from its own dropdown'
 
     await multi.selectOptions(['Estonia', 'Latvia']);
     await expect(page.getByTestId('multi-select-async-model')).toHaveText('Estonia,Latvia');
+});
+
+test('MultiSelect in a nested dialog preserves the parent dialog and restores focus', async ({page}) => {
+    const trigger = page.getByRole('button', {name: 'Open countries dialog'});
+    const nestedTrigger = page.getByRole('button', {name: 'Open nested dialog'});
+    await trigger.click();
+    await nestedTrigger.click();
+
+    const child = tuiDialog(page.locator('tui-dialog').filter({has: page.getByTestId('multi-select-dialog-field')}));
+    const multi = tuiMultiSelect(child.host.getByTestId('multi-select-dialog-field'));
+    await expect(child.title).toHaveText('Edit countries');
+    await multi.selectOption('Latvia');
+    await expect(page.getByTestId('multi-select-dialog-model')).toHaveText('Latvia');
+
+    await multi.input.press('Escape');
+    await expect(multi.input).toHaveAttribute('aria-expanded', 'false');
+    await expect(child.host).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(child.host).toBeHidden();
+    await expect(nestedTrigger).toBeFocused();
+    await expect(nestedTrigger).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(page.getByTestId('multi-select-dialog-model')).toHaveText('Latvia');
 });

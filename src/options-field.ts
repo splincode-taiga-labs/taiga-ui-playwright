@@ -1,5 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
+import {exactText} from './locator-text';
+
 /**
  * Taiga UI renders dropdowns in a portal, outside the field's DOM subtree.
  * Prefer the real input's aria-controls association over a page-wide search.
@@ -24,11 +26,6 @@ const AMBIGUOUS_OVERLAY =
 const UNOWNED_OVERLAY =
     'Cannot associate the visible Taiga UI dropdown with this field (missing aria-controls). ' +
     'Pass {overlay: page.locator(...)} to scope the interaction.';
-
-function exactText(text: string): RegExp {
-    const escaped = text.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
-    return new RegExp('^\\s*' + escaped + '\\s*$');
-}
 
 /** Restrict id lookups to exact attribute matches, not CSS id parsing. */
 function idSelector(id: string): string {

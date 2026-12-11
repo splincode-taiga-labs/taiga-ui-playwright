@@ -60,6 +60,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Smoke test Angular fixture bootstrap
         run: npx playwright test integration/bootstrap.spec.ts --project=integration --reporter=list
+      - name: Stress nested MultiSelect overlays and focus restoration without retries
+        run: npm run test:integration -- integration/multi-fields.spec.ts --grep "nested dialog" --retries=0 --repeat-each=3
       - run: npm run test:docs
       - run: npm test
       - uses: actions/upload-artifact@v4

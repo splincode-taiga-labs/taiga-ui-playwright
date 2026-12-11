@@ -1,14 +1,12 @@
 import {expect, type Locator} from '@playwright/test';
 
+import {exactText} from './locator-text';
+
 const GROUP_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup]';
 const SELECT_ALL_SELECTOR = `${GROUP_SELECTOR} > button[tuiOption][aria-checked]`;
 const ITEM_SELECTOR = `[tuiOption]:not(.t-empty, ${SELECT_ALL_SELECTOR})`;
 const OPTION_SELECTOR = `tui-data-list ${ITEM_SELECTOR}`;
 const DAY_SELECTOR = 'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
-
-function exactText(label: string): RegExp {
-    return new RegExp('^\\s*' + label.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&') + '\\s*$');
-}
 
 async function ownedPortal(input: Locator): Promise<{readonly id: string; readonly portal: Locator}> {
     if ((await input.getAttribute('aria-expanded')) !== 'true') {

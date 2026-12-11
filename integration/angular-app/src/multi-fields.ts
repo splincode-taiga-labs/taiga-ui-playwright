@@ -1,7 +1,7 @@
 import {Component, signal} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {TuiDay} from '@taiga-ui/cdk';
-import {TuiSelectLike, TuiTextfield, tuiItemsHandlersProvider} from '@taiga-ui/core';
+import {TuiDialog, TuiSelectLike, TuiTextfield, tuiItemsHandlersProvider} from '@taiga-ui/core';
 import {
     TuiChevron,
     TuiDataListWrapper,
@@ -16,6 +16,7 @@ import {
     imports: [
         ReactiveFormsModule,
         TuiTextfield,
+        TuiDialog,
         TuiChevron,
         TuiSelectLike,
         TuiDataListWrapper,
@@ -59,6 +60,18 @@ import {
             </tui-textfield>
             <output data-testid="multi-select-async-model">{{ asyncCountries.value.join(',') }}</output>
 
+            <button type="button" (click)="dialogOpen.set(true)">Open countries dialog</button>
+            <ng-template [(tuiDialog)]="dialogOpen" [tuiDialogOptions]="{label: 'Countries'}">
+                <button type="button" (click)="nestedOpen.set(true)">Open nested dialog</button>
+                <ng-template [(tuiDialog)]="nestedOpen" [tuiDialogOptions]="{label: 'Edit countries'}">
+                    <tui-textfield multi tuiChevron data-testid="multi-select-dialog-field">
+                        <input tuiInputChip tuiSelectLike aria-label="Countries in dialog" [formControl]="dialogCountries" />
+                        <tui-data-list-wrapper *tuiDropdown tuiMultiSelectGroup [items]="countryOptions" />
+                    </tui-textfield>
+                </ng-template>
+            </ng-template>
+            <output data-testid="multi-select-dialog-model">{{ dialogCountries.value.join(',') }}</output>
+
             <tui-textfield multi data-testid="date-multi-field">
                 <input tuiInputDateMulti aria-label="Multi date" [formControl]="dates" />
                 <tui-calendar *tuiDropdown />
@@ -80,6 +93,9 @@ export class MultiFields {
     protected readonly namedCountries = new FormControl<string[]>([], {nonNullable: true});
     protected readonly asyncOptions = signal<string[] | null>(null);
     protected readonly asyncCountries = new FormControl<string[]>([], {nonNullable: true});
+    protected readonly dialogOpen = signal(false);
+    protected readonly nestedOpen = signal(false);
+    protected readonly dialogCountries = new FormControl<string[]>([], {nonNullable: true});
     protected readonly countries = new FormControl<string[]>([], {nonNullable: true});
     protected readonly groupedCountries = new FormControl<string[]>([], {nonNullable: true});
     protected readonly dates = new FormControl<TuiDay[]>([new TuiDay(2026, 0, 15)], {nonNullable: true});
