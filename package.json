@@ -21,6 +21,7 @@
   },
   "scripts": {
     "build": "ng-packagr -p ng-package.json",
+    "build:metadata": "node scripts/generate-harness-metadata.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:pack": "node scripts/verify-packlist.mjs",
     "test:api": "node scripts/verify-public-api.mjs",
@@ -35,7 +36,8 @@
     "build:docs": "ng build docs --configuration production",
     "build:docs:pages": "ng build docs --configuration production --base-href=/taiga-ui-playwright/",
     "test:docs": "playwright test --config playwright.docs.config.ts",
-    "test:compat": "playwright test --config playwright.compat.config.ts"
+    "test:compat": "playwright test --config playwright.compat.config.ts",
+    "test:examples": "npm run build:metadata && node scripts/verify-harness-examples.mjs"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.51.0 <2"

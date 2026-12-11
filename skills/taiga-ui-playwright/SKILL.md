@@ -12,7 +12,7 @@ Use `@taiga-ui-labs/playwright` to test **real Taiga UI behavior** with Playwrig
 1. Identify the Taiga UI component, the enclosing DOM host, and the expected application state. Inspect the Angular template or existing E2E selectors. Do not invent test IDs or assume that an overlay belongs to a field.
 2. Check that `@playwright/test` is installed and that `@taiga-ui-labs/playwright` is in the project's dev dependencies. If not, suggest or run `npm install --save-dev @taiga-ui-labs/playwright` with the user's consent.
 3. For Taiga UI 4.x, import from `@taiga-ui-labs/playwright/v4`. For Taiga UI 5.x, continue using `@taiga-ui-labs/playwright`. All 123 inventoried v4 component directories have a browser-verified scenario on 4.106.0; other behaviors and versions need validation.
-4. Discover available helpers through installed package declarations or the [harness catalog](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). Import only names actually exported by the installed version; don't invent methods or selectors.
+4. Resolve the installed package's `exports` for the chosen entrypoint and open its `types` file. Check the factory, its returned class, and the method signature there. Use catalog metadata to find candidates and check the package version in the metadata before reusing examples. See the [harness catalog](https://splincode-taiga-labs.github.io/taiga-ui-playwright/). Use the Angular template to confirm the host and the browser to inspect the rendered control. Copy fixture labels and test IDs only when they exist in the application.
 
 ## Preferred usage
 
@@ -58,10 +58,11 @@ These test IDs, URL and labels are **examples**, not selectors that can be copie
 
 ## Verify
 
-Run the relevant test and report both outcomes and limitations:
+Use Playwright test discovery to check that imports resolve, then run the test in the target browser. Report the package versions and the form behavior the test verified:
 
 ```bash
-npx playwright test path/to/test.spec.ts
+npx playwright test path/to/test.spec.ts --list
+npx playwright test path/to/test.spec.ts --retries=0
 ```
 
 If troubleshooting or extending this library itself, read its [contributing guide](https://github.com/splincode-taiga-labs/taiga-ui-playwright/blob/main/CONTRIBUTING.md) and use `npm run typecheck`, `npm run build`, and the relevant browser integration tests.

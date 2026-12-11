@@ -114,6 +114,8 @@ jobs:
         run: npm run test:pack
       - name: Run Playwright against Taiga UI 4 and Taiga UI 5 workspaces
         run: npm run test:compat
+      - name: Run generated Select and ComboBox examples against both Angular fixtures
+        run: npm run test:examples
       - name: Stress v4 ComboBox filtered selection without retries
         run: npm run test:compat -- --project=taiga-v4 --grep "ComboBox updates FormControl" --repeat-each=8 --retries=0
       - name: Stress v4 MultiSelect portal animations without retries
