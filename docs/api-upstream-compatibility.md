@@ -51,7 +51,7 @@ test('update country and city', async ({page}) => {
 | Browsers | Chromium full integration/docs; Chromium, Firefox and WebKit targeted smoke; Pixel 7 emulated mobile Chromium |
 | WebKit async ComboBox | Tested with real delayed options; dropdown reopens if its owned portal closes during loading. [Five no-retry repeats](https://github.com/splincode-taiga-labs/taiga-ui-playwright/actions/runs/39223806979) passed. This is targeted coverage, not a guarantee for all upstream versions |
 | Module format | `ng-packagr` APF ESM bundles and generated TypeScript declarations for root and `/v4` exports |
-| Package delivery | **0.1.2** published through npm OIDC with signed provenance; **123 files / 47,760 packed bytes**, with no Angular fixture/docs bundles. The actual npm 0.1.2 was installed and tested in a clean Angular consumer in PR #90; See the historical verification below and the current [release workflow](npm-release.md). |
+| Package delivery | Stable npm version **1.2.0** includes root and `/v4` entrypoints and signed npm provenance. The registry consumer installs an exact version in a temporary project and exercises both entrypoints. See the [release workflow](npm-release.md). |
 
 The historical Node 20.19.0 consumer check does not imply that Angular or the browser test suite supports Node 20. The `engines.node: >=20` and Playwright `>=1.51 <2` peer range are **declarations**, not evidence that entire ranges are verified. Current workspace compatibility CI uses Angular 20.3.0, Taiga UI 4.106.0/5.36.0, Playwright 1.64.1 and Node 24. The package includes internal Taiga UI markup selectors, so helpers can be affected by minor Taiga UI DOM changes. Other versions need explicit validation before being called supported.
 
@@ -96,4 +96,4 @@ The npm package output is `dist/package`, separate from fixture/docs build outpu
 
 The **1.0 contract** retains the existing 266 named package-root exports and is checked by the public API inventory, APF packlist and workspace browser tests. See [the frozen 1.0 API contract](public-api.md). This is a SemVer commitment to the 1.x API, not an assertion that every behavior of 133 mapped components has exhaustive browser coverage.
 
-For new releases, follow [the npm release process](npm-release.md): require green CI on main, publish a new GitHub Release tag, then verify the npm version, provenance and packed entrypoints. Workspace CI tests locally built APF output; it does not independently exercise the newly published registry artifact. Upstream PR #14584 is not an interchangeable published API.
+For new releases, follow [the npm release process](npm-release.md): require green CI on main, publish a new GitHub Release tag, then verify the npm version, provenance and packed entrypoints. Workspace CI tests locally built APF output. The release workflow separately verifies the exact newly published artifact from npm. Upstream PR #14584 is not an interchangeable published API.
