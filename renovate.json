@@ -4,12 +4,13 @@
     "config:recommended"
   ],
   "enabledManagers": [
-    "npm"
+    "npm",
+    "github-actions"
   ],
   "automerge": false,
   "packageRules": [
     {
-      "description": "Only update the Taiga UI release family automatically",
+      "description": "Enable updates only for the dependency groups below",
       "matchPackageNames": [
         "*"
       ],
@@ -66,6 +67,46 @@
       "groupSlug": "taiga-ui-v5",
       "enabled": true,
       "rangeStrategy": "pin"
+    },
+    {
+      "matchPackageNames": [
+        "@playwright/test",
+        "mcr.microsoft.com/playwright"
+      ],
+      "groupName": "Playwright and browser image",
+      "enabled": true,
+      "rangeStrategy": "pin"
+    },
+    {
+      "matchPackageNames": [
+        "/^@angular\\//",
+        "ng-packagr"
+      ],
+      "allowedVersions": "20.x",
+      "groupName": "Angular 20 fixture tooling",
+      "enabled": true,
+      "rangeStrategy": "pin"
+    },
+    {
+      "matchPackageNames": [
+        "@types/node"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Node test tooling",
+      "enabled": true
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "action"
+      ],
+      "groupName": "GitHub Actions",
+      "enabled": true
     }
   ]
 }

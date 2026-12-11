@@ -46,6 +46,6 @@ Third-party dependencies, upstream code, trademarks, and any earlier releases co
 
 ## Taiga UI dependency updates
 
-[Renovate](https://github.com/apps/renovate) is configured in [`renovate.json`](renovate.json) to open independent PRs for Taiga UI 4.x and 5.x. Each group updates the release-family packages together, including the shared npm lockfile; major-version upgrades are intentionally excluded. Independently versioned Taiga UI packages and other dependencies are outside this automation's scope.
+[Renovate](https://github.com/apps/renovate) is configured in [`renovate.json`](renovate.json) to open independent PRs for Taiga UI 4.x and 5.x. Each group updates the release-family packages together, including the shared npm lockfile; major-version upgrades are intentionally excluded. Separate groups cover Playwright with its browser image, Angular 20 fixture tooling, Node typings and GitHub Actions. Independently versioned Taiga UI packages stay outside the release-family groups.
 
 Enable the Renovate GitHub App for this repository if it is not already installed. Review each update PR and require the existing CI checks (API, package contents, docs, both real Angular workspaces and cross-browser smoke) before merging. Automerge is disabled. If the tested baseline changes, synchronize the version references in the README, compatibility policy, coverage matrix and documentation site in the update PR; do not describe untested versions as verified.
