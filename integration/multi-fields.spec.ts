@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {tuiInputDateMulti, tuiInputRange, tuiMultiSelect} from '../src/index.js';
+import {tuiDialog, tuiInputDateMulti, tuiInputRange, tuiMultiSelect} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
@@ -162,4 +162,71 @@ test('MultiSelect selects all from a mixed group and preserves an already select
 
     await multi.selectAll();
     await expect(model).toHaveText('Austria,Estonia,Latvia');
+});
+
+test('MultiSelect can add several values, remove one and clear after the portal remounts', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-field'));
+    const model = page.getByTestId('multi-select-model');
+
+    await multi.selectOptions(['Austria', 'Estonia', 'Austria']);
+    await expect(model).toHaveText('Austria,Estonia');
+
+    await multi.input.press('Escape');
+    await expect(multi.input).toBeFocused();
+    await expect(multi.input).toHaveAttribute('aria-expanded', 'false');
+
+    await multi.deselectOption('Estonia');
+    await multi.deselectOption('Estonia');
+    await expect(model).toHaveText('Austria');
+    await multi.clear();
+    await expect(model).toBeEmpty();
+});
+
+test('MultiSelect selects one named group and skips its disabled options', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-named-field'));
+    const model = page.getByTestId('multi-select-named-model');
+
+    await multi.selectOption('Latvia');
+    await multi.selectGroup('Other EU states');
+    await expect(model).toHaveText('Latvia,Austria');
+    await multi.selectGroup('Other EU states');
+    await expect(model).toHaveText('Latvia,Austria');
+    await multi.selectGroup('Baltic states');
+    await expect(model).toHaveText('Latvia,Austria,Estonia');
+
+    await expect(multi.selectOption('Italy')).rejects.toThrow();
+    await expect(model).toHaveText('Latvia,Austria,Estonia');
+});
+
+test('MultiSelect waits for asynchronously loaded options from its own dropdown', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-async-field'));
+
+    await multi.selectOptions(['Estonia', 'Latvia']);
+    await expect(page.getByTestId('multi-select-async-model')).toHaveText('Estonia,Latvia');
+});
+
+test('MultiSelect in a nested dialog preserves the parent dialog and restores focus', async ({page}) => {
+    const trigger = page.getByRole('button', {name: 'Open countries dialog'});
+    const nestedTrigger = page.getByRole('button', {name: 'Open nested dialog'});
+    await trigger.click();
+    await nestedTrigger.click();
+
+    const child = tuiDialog(page.locator('tui-dialog').filter({has: page.getByTestId('multi-select-dialog-field')}));
+    const multi = tuiMultiSelect(child.host.getByTestId('multi-select-dialog-field'));
+    await expect(child.title).toHaveText('Edit countries');
+    await multi.selectOption('Latvia');
+    await expect(page.getByTestId('multi-select-dialog-model')).toHaveText('Latvia');
+
+    await multi.input.press('Escape');
+    await expect(multi.input).toHaveAttribute('aria-expanded', 'false');
+    await expect(child.host).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(child.host).toBeHidden();
+    await expect(nestedTrigger).toBeFocused();
+    await expect(nestedTrigger).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(page.getByTestId('multi-select-dialog-model')).toHaveText('Latvia');
 });

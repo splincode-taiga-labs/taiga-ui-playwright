@@ -51,3 +51,20 @@ Do not use deep `dist/` imports. There is no compatibility facade for the propos
 ## Final-release gate
 
 The maintainer approved final `1.0.0` on 2026-11-01. Before tagging the final release, the published `1.0.0-rc.2` must pass an independent npm **registry** Angular consumer, with signed provenance and verified archive contents, and the final release commit must pass CI. The protected OIDC workflow publishes final `1.0.0` to `latest`; verify the **published final** package through the registry consumer before closing [#86](https://github.com/splincode-taiga-labs/taiga-ui-playwright/issues/86).
+
+### MultiSelect interactions
+
+Use `selectOptions(labels)` to select exact labels in sequence, `deselectOption(label)`
+to remove a selection, and `clear()` to deselect values through the current dropdown.
+Selection and deselection are idempotent for uniquely labeled options and chips.
+These operations require the corresponding options to be available in the dropdown.
+
+For the Taiga UI 5.36 grouped data-list markup, `selectGroup(label)` selects the
+enabled rendered options in one uniquely named group. It leaves other groups
+and disabled choices alone. `selectAll()` continues to use the built-in checkbox
+of a single unlabeled group.
+
+Select, ComboBox and MultiSelect resolve rendered options. For a virtualized
+list, use the app's search control or scroll a caller-provided list Locator with
+an explicit bound on attempts, then use the harness or click a scoped Locator.
+The correct scroll container, direction and termination condition depend on the app.
