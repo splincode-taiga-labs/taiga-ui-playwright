@@ -1,0 +1,91 @@
+name: Extended compatibility
+
+on:
+  schedule:
+    - cron: '30 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  angular:
+    name: Angular ${{ matrix.angular }} / ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - angular: '21.2.27'
+            cdk: '21.2.14'
+            packagr: '21.2.7'
+            typescript: '5.9.3'
+            project: taiga-v4
+            scenarios: Select updates FormControl|ComboBox updates FormControl|MultiSelect selects two options
+          - angular: '22.2.7'
+            cdk: '22.2.7'
+            packagr: '22.2.6'
+            typescript: '6.0.3'
+            project: taiga-v5
+            scenarios: Select|ComboBox|Dialog
+    env:
+      TAIGA_COMPAT_PROJECT: ${{ matrix.project }}
+      SCENARIOS: ${{ matrix.scenarios }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install alternate Angular and compiler versions
+        env:
+          ANGULAR: ${{ matrix.angular }}
+          CDK: ${{ matrix.cdk }}
+          PACKAGR: ${{ matrix.packagr }}
+          TYPESCRIPT: ${{ matrix.typescript }}
+        run: |
+          node scripts/configure-angular-compat.mjs "$ANGULAR" "$CDK" "$PACKAGR" "$TYPESCRIPT"
+          npm install --package-lock=false --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:compat -- --grep "$SCENARIOS" --workers=2
+
+  consumer:
+    name: npm consumer / Node ${{ matrix.node }} / Playwright ${{ matrix.playwright }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: '20.19.0'
+            playwright: '1.51.0'
+          - node: '24'
+            playwright: current
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Test the exact current stable package from npm
+        env:
+          PLAYWRIGHT_VERSION: ${{ matrix.playwright }}
+        run: |
+          version="$(npm view @taiga-ui-labs/playwright@latest version --registry=https://registry.npmjs.org/)"
+          playwright="$PLAYWRIGHT_VERSION"
+          if [[ "$playwright" == current ]]; then
+            playwright="$(node -p 'require("./package-lock.json").packages["node_modules/@playwright/test"].version')"
+          fi
+          node scripts/verify-registry-consumer.mjs "$version" "$playwright"
+
+  upstream:
+    name: Upstream inventory changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/report-upstream-inventory.mjs >> "$GITHUB_STEP_SUMMARY"

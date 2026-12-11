@@ -83,7 +83,7 @@ test('Async ComboBox reopens after Escape and ignores an unrelated matching port
     await expect(unrelated).toBeVisible();
 });
 
-test('Dialog can close and reopen without using a stale portal', async ({page}) => {
+test('Dialog can close and reopen without using a stale portal', async ({page, isMobile}) => {
     await page.goto('/?fixture=smoke-options');
     const trigger = page.getByRole('button', {name: 'Open dialog'});
     const dialog = tuiDialog(page.locator('tui-dialog'));
@@ -98,6 +98,10 @@ test('Dialog can close and reopen without using a stale portal', async ({page}) 
     await page.keyboard.press('Escape');
     await expect(dialog.host).toBeHidden();
     await expect(page.getByTestId('dialog-model')).toHaveText('closed');
+
+    if (!isMobile) {
+        await expect(trigger).toBeFocused();
+    }
 });
 
 test('InputDate selects from an already-open owned calendar on desktop engines', async ({page, isMobile}) => {
@@ -277,7 +281,7 @@ test('Mobile sheet dialog uses the Taiga UI service and overlay', async ({page, 
     test.skip(!isMobile, 'Mobile sheet portal is tested with touch/mobile emulation');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
-    await page.getByRole('button', {name: 'Open sheet dialog'}).click();
+    await page.getByRole('button', {name: 'Open sheet dialog'}).tap();
 
     await tuiSheetDialog(page.locator('tui-sheet-dialog')).expectSheet('Mobile sheet content');
     await expect(page.getByTestId('sheet-status')).toHaveText('open');

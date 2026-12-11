@@ -1,5 +1,15 @@
 import {defineConfig, devices} from '@playwright/test';
 
+const target = process.env.TAIGA_COMPAT_PROJECT;
+const scenarios = [
+    {name: 'taiga-v4', version: 'v4', url: 'http://127.0.0.1:4204'},
+    {name: 'taiga-v5', version: 'v5', url: 'http://127.0.0.1:4201'},
+].filter(({name}) => !target || name === target);
+
+if (!scenarios.length) {
+    throw new Error('Unknown compatibility project: ' + target);
+}
+
 export default defineConfig({
     testDir: './compatibility',
     fullyParallel: true,
@@ -7,30 +17,15 @@ export default defineConfig({
     retries: 0,
     reporter: 'list',
     use: {...devices['Desktop Chrome'], trace: 'retain-on-failure', screenshot: 'only-on-failure'},
-    projects: [
-        {
-            name: 'taiga-v4',
-            testMatch: '**/v4.spec.ts',
-            use: {baseURL: 'http://127.0.0.1:4204'},
-        },
-        {
-            name: 'taiga-v5',
-            testMatch: '**/v5.spec.ts',
-            use: {baseURL: 'http://127.0.0.1:4201'},
-        },
-    ],
-    webServer: [
-        {
-            command: 'npm run start -w @taiga-ui-labs/demo-v4',
-            url: 'http://127.0.0.1:4204',
-            reuseExistingServer: !process.env.CI,
-            timeout: 120_000,
-        },
-        {
-            command: 'npm run start -w @taiga-ui-labs/demo-v5',
-            url: 'http://127.0.0.1:4201',
-            reuseExistingServer: !process.env.CI,
-            timeout: 120_000,
-        },
-    ],
+    projects: scenarios.map(({name, version, url}) => ({
+        name,
+        testMatch: '**/' + version + '.spec.ts',
+        use: {baseURL: url},
+    })),
+    webServer: scenarios.map(({version, url}) => ({
+        command: 'npm run start -w @taiga-ui-labs/demo-' + version,
+        url,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+    })),
 });
