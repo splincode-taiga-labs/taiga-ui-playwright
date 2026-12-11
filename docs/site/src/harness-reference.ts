@@ -297,12 +297,19 @@ export function getHarnessSourceFile(id: string): string {
 }
 
 export function makeExample(entry: HarnessReference, version: 'v5' | 'v4' = 'v5'): string {
-    const action = version === 'v4' && entry.api === 'tuiDialog'
+    const form = entry.api === 'tuiSelect' ? {
+        host: 'country-field',
+        actions: ["await harness.selectOption('Estonia');", "await expect(page.getByTestId('country-model')).toHaveText('Estonia');"],
+    } : entry.api === 'tuiComboBox' ? {
+        host: 'city-field',
+        actions: ["await harness.fill('Tall');", "await harness.selectOption('Tallinn');", "await expect(page.getByTestId('city-model')).toHaveText('Tallinn');"],
+    } : undefined;
+    const action = form ? form.actions.join('\n') : version === 'v4' && entry.api === 'tuiDialog'
         ? "await expect(harness.title).toHaveText('V4 confirmation');\nawait harness.close();"
         : version === 'v4' && entry.id === 'mobile/bottom-sheet'
             ? 'await harness.expectStops(2);'
             : ACTIONS[entry.id] ?? 'await expect(harness.host).toBeVisible();';
-    const fixture = entry.id === 'portals/dialog'
+    const fixture = form ? "page.getByTestId('" + form.host + "')" : entry.id === 'portals/dialog'
         ? "page.locator('tui-dialog')"
         : version === 'v4' && entry.api === 'tuiAvatar'
             ? "page.getByTestId('avatar-round')"
@@ -313,7 +320,7 @@ export function makeExample(entry: HarnessReference, version: 'v5' | 'v4' = 'v5'
         '',
         "test('" + entry.name + "', async ({page}) => {",
         "    await page.goto('/');",
-            '    const harness = ' + entry.api + '(' + fixture + ');',
+        '    const harness = ' + entry.api + '(' + fixture + ');',
         ...action.split('\n').map((line) => '    ' + line),
         '});',
     ].join('\n');
