@@ -74,6 +74,8 @@ If troubleshooting or extending this library itself, read its [contributing guid
 - [npm package](https://www.npmjs.com/package/@taiga-ui-labs/playwright)
 - [1.x API contract](https://github.com/splincode-taiga-labs/taiga-ui-playwright/blob/main/docs/public-api.md)
 
-## MultiSelect bulk selection (Taiga UI 5.36+)
+## MultiSelect (Playwright helpers 1.3.0+)
 
-For a single unlabeled group with the built-in checkbox, use `await multi.selectAll()` to select all without toggling an already selected group off. Inspect `await multi.getSelectAllOption()` with Playwright's `toHaveAttribute('aria-checked', 'true')` (or `'mixed'` / `'false'`). To clear a fully selected group, click that locator. Do not select the bulk action by its translated label. These methods require both an installed helper version that exports them and the new checkbox markup; use the existing item-selection API for older versions and labeled groups.
+Use `selectOptions(labels)`, `deselectOption(label)` and `clear()` when the selected values have corresponding options in the field's dropdown. For Taiga UI 5.36+, `selectGroup(label)` selects enabled options in one named group.
+
+For a single unlabeled group with the built-in checkbox, use `selectAll()`. Inspect `getSelectAllOption()` with `toHaveAttribute('aria-checked', 'true')`, or expect `'mixed'` or `'false'` when appropriate. For older packages, inspect the installed declarations and use the methods available there.

@@ -50,9 +50,14 @@ test('edit a Taiga UI form', async ({page}) => {
 
 Provide the **component host** to the helper: for Select or ComboBox, pass the containing `tui-textfield`, not an unscoped overlay or input. Adapt test IDs to your application. All helpers use native Playwright APIs and auto-waiting.
 
-### MultiSelect bulk selection (Taiga UI 5.36+)
+### MultiSelect (Playwright helpers 1.3.0+)
 
-For a single unlabeled group with the upstream select-all checkbox:
+Use `selectOptions(['Estonia', 'Latvia'])`, `deselectOption('Estonia')` and
+`clear()` for item selection. Options must be available in the field's
+dropdown. With Taiga UI 5.36+, `selectGroup('Baltic states')` selects
+enabled options in a named group and keeps selections in other groups.
+
+For a single unlabeled group with the Taiga UI 5.36+ select-all checkbox:
 
 ```ts
 const multi = tuiMultiSelect(page.getByTestId('countries'));
@@ -63,8 +68,7 @@ await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', '
 await (await multi.getSelectAllOption()).click();
 ```
 
-These methods are available on main for the next release; check the installed package version before using them. The methods resolve the field-owned dropdown and do not depend on the translated
-"Select all" label. The earlier v4 and v5 baselines do not provide this checkbox.
+The bulk-selection methods use the field-owned dropdown and work independently of the translated "Select all" label. See the [MultiSelect contract](docs/public-api.md#multiselect-interactions) for option and group requirements.
 
 ## Taiga UI v4 compatibility
 
