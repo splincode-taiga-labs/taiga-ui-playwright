@@ -163,3 +163,44 @@ test('MultiSelect selects all from a mixed group and preserves an already select
     await multi.selectAll();
     await expect(model).toHaveText('Austria,Estonia,Latvia');
 });
+
+test('MultiSelect can add several values, remove one and clear after the portal remounts', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-field'));
+    const model = page.getByTestId('multi-select-model');
+
+    await multi.selectOptions(['Austria', 'Estonia', 'Austria']);
+    await expect(model).toHaveText('Austria,Estonia');
+
+    await multi.input.press('Escape');
+    await expect(multi.input).toBeFocused();
+    await expect(multi.input).toHaveAttribute('aria-expanded', 'false');
+
+    await multi.deselectOption('Estonia');
+    await multi.deselectOption('Estonia');
+    await expect(model).toHaveText('Austria');
+    await multi.clear();
+    await expect(model).toBeEmpty();
+});
+
+test('MultiSelect selects one named group and skips its disabled options', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-named-field'));
+    const model = page.getByTestId('multi-select-named-model');
+
+    await multi.selectOption('Latvia');
+    await multi.selectGroup('Other EU states');
+    await expect(model).toHaveText('Latvia,Austria');
+    await multi.selectGroup('Other EU states');
+    await expect(model).toHaveText('Latvia,Austria');
+    await multi.selectGroup('Baltic states');
+    await expect(model).toHaveText('Latvia,Austria,Estonia');
+
+    await expect(multi.selectOption('Italy')).rejects.toThrow();
+    await expect(model).toHaveText('Latvia,Austria,Estonia');
+});
+
+test('MultiSelect waits for asynchronously loaded options from its own dropdown', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-async-field'));
+
+    await multi.selectOptions(['Estonia', 'Latvia']);
+    await expect(page.getByTestId('multi-select-async-model')).toHaveText('Estonia,Latvia');
+});

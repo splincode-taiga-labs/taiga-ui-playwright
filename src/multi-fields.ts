@@ -1,7 +1,9 @@
 import {expect, type Locator} from '@playwright/test';
 
-const SELECT_ALL_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup] > button[tuiOption][aria-checked]';
-const OPTION_SELECTOR = `tui-data-list [tuiOption]:not(${SELECT_ALL_SELECTOR})`;
+const GROUP_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup]';
+const SELECT_ALL_SELECTOR = `${GROUP_SELECTOR} > button[tuiOption][aria-checked]`;
+const ITEM_SELECTOR = `[tuiOption]:not(.t-empty, ${SELECT_ALL_SELECTOR})`;
+const OPTION_SELECTOR = `tui-data-list ${ITEM_SELECTOR}`;
 const DAY_SELECTOR = 'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
 function exactText(label: string): RegExp {
@@ -29,8 +31,17 @@ async function ownedPortal(input: Locator): Promise<{readonly id: string; readon
 }
 
 /** Recover only when the owning input points to a newly mounted portal. */
-async function clickOwnedOption(input: Locator, selector: string, label: string): Promise<void> {
+async function clickOwnedOption(
+    input: Locator,
+    selector: string,
+    label: string,
+    alreadyApplied?: () => Promise<boolean>,
+): Promise<void> {
     for (let attempt = 0; attempt < 3; attempt++) {
+        if (await alreadyApplied?.()) {
+            return;
+        }
+
         const {id, portal} = await ownedPortal(input);
         const option = portal.locator(selector)
             .filter({hasText: exactText(label)})
@@ -63,8 +74,60 @@ export class TuiMultiSelectHarness {
     }
 
     public async selectOption(label: string): Promise<void> {
-        await clickOwnedOption(this.input, OPTION_SELECTOR, label);
-        await expect(this.chips.filter({hasText: exactText(label)})).toHaveCount(1);
+        await this.setOptionSelected(label, true);
+    }
+
+    /** Select options in order, waiting for each selection to reach the field. */
+    public async selectOptions(labels: readonly string[]): Promise<void> {
+        for (const label of labels) {
+            await this.selectOption(label);
+        }
+    }
+
+    public async deselectOption(label: string): Promise<void> {
+        await this.setOptionSelected(label, false);
+    }
+
+    /** Deselect the current selections using the options in this field's dropdown. */
+    public async clear(): Promise<void> {
+        for (const label of await this.selectedLabels()) {
+            await this.deselectOption(label.trim());
+        }
+    }
+
+    /** Select the enabled options in an exact, uniquely named group (Taiga UI 5.36+). */
+    public async selectGroup(label: string): Promise<void> {
+        const {portal} = await ownedPortal(this.input);
+        const header = '.t-label:text-is(' + JSON.stringify(label) + ')';
+        const group = portal.locator(GROUP_SELECTOR).filter({has: this.host.page().locator(header)});
+        const options = group.locator(ITEM_SELECTOR).filter({visible: true});
+
+        await expect(group, `Expected exactly one MultiSelect group named "${label}"`).toHaveCount(1);
+        await expect(options.first()).toBeVisible();
+
+        const names = (await options.allInnerTexts()).map((name) => name.trim());
+
+        if (new Set(names).size !== names.length) {
+            throw new Error(`MultiSelect group "${label}" contains duplicate option labels. Use scoped Locators.`);
+        }
+
+        for (const name of names) {
+            const option = options.filter({hasText: exactText(name)});
+            await expect(option).toHaveCount(1);
+
+            if (await option.isEnabled() && await option.getAttribute('aria-selected') !== 'true') {
+                await option.click();
+                await expect(option).toHaveAttribute('aria-selected', 'true');
+            }
+        }
+    }
+
+    private async setOptionSelected(label: string, selected: boolean): Promise<void> {
+        const chip = this.chips.filter({hasText: exactText(label)});
+        const count = selected ? 1 : 0;
+
+        await clickOwnedOption(this.input, OPTION_SELECTOR, label, async () => await chip.count() === count);
+        await expect(chip).toHaveCount(count);
     }
 
     /** The unlabeled group's select-all checkbox (Taiga UI 5.36+). */
