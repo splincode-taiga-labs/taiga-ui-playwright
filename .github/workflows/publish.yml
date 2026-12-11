@@ -31,10 +31,6 @@ jobs:
       - name: Validate the release tag and commit
         shell: bash
         run: |
-          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || {
-            echo "Expected a SemVer tag like v1.0.1, got: $RELEASE_TAG" >&2
-            exit 1
-          }
           git fetch --no-tags origin main:refs/remotes/origin/main
           git merge-base --is-ancestor HEAD origin/main
       - uses: actions/setup-node@v6
@@ -43,17 +39,36 @@ jobs:
           package-manager-cache: false
       - run: npm install --global npm@^11.15.0
       - run: npm ci --no-audit --no-fund
-      - name: Use release tag as package version
-        shell: bash
-        run: |
-          npm version "${RELEASE_TAG#v}" --no-git-tag-version --ignore-scripts --allow-same-version
-          if [[ "$RELEASE_TAG" == *-* ]]; then
-            echo 'DIST_TAG=next' >> "$GITHUB_ENV"
-          else
-            echo 'DIST_TAG=latest' >> "$GITHUB_ENV"
-          fi
+      - name: Require the release tag to match the committed package version
+        id: release
+        run: node scripts/release-info.mjs
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run test:api
+      - run: npm run test:api:published -- 1.2.0
       - run: npm run test:pack
+      - run: node scripts/release-info.mjs --built
       - name: Publish with npm Trusted Publishing (OIDC)
+        env:
+          DIST_TAG: ${{ steps.release.outputs.dist_tag }}
         run: npm publish ./dist/package --access public --tag "$DIST_TAG" --provenance
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      dist_tag: ${{ steps.release.outputs.dist_tag }}
+
+  verify-registry:
+    name: Verify the npm release
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.publish.outputs.version }}
+      DIST_TAG: ${{ needs.publish.outputs.dist_tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node scripts/verify-registry-consumer.mjs "$VERSION" 1.64.1 "$DIST_TAG"

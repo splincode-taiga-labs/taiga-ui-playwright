@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       npm_version:
-        description: 'Exact published version to test from npm (including a 1.0.0 prerelease)'
+        description: 'Exact published version to test from npm'
         required: true
         type: string
-        default: '0.1.2'
+        default: '1.2.0'
 
 permissions:
   contents: read
@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
       - name: Verify public API export inventory
         run: npm run test:api
+      - name: Compare both declaration entrypoints to the previous npm release
+        run: npm run test:api:published -- 1.2.0
       - name: Assert packaged APF entrypoints and package contents
         run: npm run test:pack
       - run: npm run build:fixture
@@ -41,21 +43,20 @@ jobs:
         run: |
           test -f dist/docs/browser/index.html
           test ! -e dist/docs/browser/v4/index.html
-      - name: Exercise npm prepublish for stable and prerelease versions
+      - name: Read and verify the release candidate version
+        id: candidate
+        run: node scripts/release-info.mjs --built
+      - name: Exercise npm prepublish for the candidate version
         shell: bash
+        env:
+          CANDIDATE_VERSION: ${{ steps.candidate.outputs.version }}
+          DIST_TAG: ${{ steps.candidate.outputs.dist_tag }}
         run: |
-          version="$(node -p 'require("./package.json").version')"
-          dist_tag=latest
-          if [[ "$version" == *-* ]]; then
-            dist_tag=next
-          fi
-          # npm refuses --dry-run for versions already published to the registry.
-          # The packlist has already been verified in the step above.
-          published="$(npm view "@taiga-ui-labs/playwright@$version" version --registry=https://registry.npmjs.org/ 2>/dev/null || true)"
-          if [[ "$published" == "$version" ]]; then
-            echo "Version $version is already published; skipping immutable npm publish --dry-run."
+          npm view @taiga-ui-labs/playwright versions --json --registry=https://registry.npmjs.org/ > "$RUNNER_TEMP/taiga-versions.json"
+          if node -e 'process.exit(require(process.argv[1]).includes(process.env.CANDIDATE_VERSION) ? 0 : 1)' "$RUNNER_TEMP/taiga-versions.json"; then
+            echo "Version $CANDIDATE_VERSION is already published; the package was verified above."
           else
-            npm publish ./dist/package --dry-run --ignore-scripts --access public --tag "$dist_tag"
+            npm publish ./dist/package --dry-run --ignore-scripts --access public --tag "$DIST_TAG"
           fi
       - run: npx playwright install --with-deps chromium
       - name: Smoke test Angular fixture bootstrap
@@ -124,3 +125,17 @@ jobs:
           name: compatibility-results
           path: test-results/
           retention-days: 7
+
+  registry-consumer:
+    name: Published npm consumer
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NPM_VERSION: ${{ inputs.npm_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/verify-registry-consumer.mjs "$NPM_VERSION" 1.64.1

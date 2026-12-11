@@ -1,23 +1,21 @@
 # Publish a release to npm
 
-Releases are manual; npm publishing is automatic. There is no Release Please,
-generated changelog, release PR, or committed version bump.
+1. Commit the intended version in `package.json` and `package-lock.json` using
+   `npm version <version> --no-git-tag-version --ignore-scripts`. Update the changelog and
+   the previous stable npm baseline in the CI and publishing workflows for the release.
+2. Merge through a reviewed PR and confirm the candidate commit has a green CI run on `main`.
+   CI builds the committed version, compares both declaration entrypoints against the
+   previous stable npm package and checks the packed contents and npm publish dry-run.
+3. Open [GitHub Releases](https://github.com/splincode-taiga-labs/taiga-ui-playwright/releases/new)
+   and publish a release with a new tag matching that commit's version (for example
+   `v1.3.0` for `1.3.0`).
+4. [Publish to npm](../.github/workflows/publish.yml) checks that the tag points to a commit on
+   `main` and matches the committed version. It builds and validates the package before
+   publishing via npm Trusted Publishing (OIDC). Stable releases use `latest` and
+   prereleases use `next`.
+5. Check the workflow's **Verify the npm release** job. It installs the exact published
+   version in a temporary project, verifies the expected dist-tag and provenance, and
+   exercises root and `/v4` imports in Chromium. To recheck an existing npm version
+   without expecting it to own a dist-tag, use CI's manual `npm_version` input.
 
-1. Merge your changes to `main` after CI passes.
-2. Open [GitHub Releases](https://github.com/splincode-taiga-labs/taiga-ui-playwright/releases/new).
-3. Choose a **new tag** (for example `v1.0.1`) targeting `main`, then click **Publish release**.
-4. The [Publish to npm workflow](../.github/workflows/publish.yml) runs on `release.published`,
-   checks out that tag, verifies its commit is part of `main`, and runs `npm ci`,
-   typecheck, build and packlist checks before publishing.
-5. GitHub Actions uses the tag as the npm package version, for example
-   `v1.0.1` becomes `@taiga-ui-labs/playwright@1.0.1`. It changes
-   `package.json` and `package-lock.json` **only inside the runner**;
-   no commits or new Git tags are created.
-
-Publishing uses the existing GitHub `npm` environment and npm OIDC Trusted Publisher
-bound to `.github/workflows/publish.yml`; no `NPM_TOKEN` is needed.
-Stable releases use npm dist-tag `latest`; prereleases such as `v1.0.2-rc.1` use `next`.
-
-Do not reuse an already published version. npm packages are immutable.
-Publishing a Git tag alone does **not** trigger this workflow; you must publish
-a GitHub Release associated with that tag.
+npm versions are immutable. Publish a GitHub Release to trigger the workflow.

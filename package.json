@@ -1,6 +1,6 @@
 {
   "name": "@taiga-ui-labs/playwright",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "description": "Playwright-native element objects for Taiga UI",
   "license": "MIT",
   "type": "module",
@@ -35,7 +35,9 @@
     "build:docs": "ng build docs --configuration production",
     "build:docs:pages": "ng build docs --configuration production --base-href=/taiga-ui-playwright/",
     "test:docs": "playwright test --config playwright.docs.config.ts",
-    "test:compat": "playwright test --config playwright.compat.config.ts"
+    "test:compat": "playwright test --config playwright.compat.config.ts",
+    "test:api:published": "node scripts/verify-published-api.mjs",
+    "test:registry": "node scripts/verify-registry-consumer.mjs"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.51.0 <2"
