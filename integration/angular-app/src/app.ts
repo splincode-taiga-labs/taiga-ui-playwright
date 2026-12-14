@@ -216,7 +216,7 @@ export class FixtureApp {
     protected readonly fixtureGroup = new URLSearchParams(inject(DOCUMENT).location.search).get('fixture');
     private readonly dialogs = inject(TuiDialogService);
 
-    protected readonly countries = ['Austria', 'Estonia', 'United Arab Emirates', 'C++'];
+    protected readonly countries = ['Austria', 'Estonia', 'United  Arab Emirates', 'C++'];
     protected readonly cities = ['Tallinn', 'Tartu', 'Vienna'];
 
     protected readonly country = new FormControl<string | null>(null);
