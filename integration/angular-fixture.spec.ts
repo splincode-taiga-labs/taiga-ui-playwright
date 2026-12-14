@@ -111,6 +111,19 @@ test('Select handles exact labels with regexp characters in a real Taiga UI data
     await expect(page.getByTestId('country-model')).toHaveText('C++');
 });
 
+test('Select matches the rendered label when the option has extra whitespace', async ({page}) => {
+    const select = tuiSelect(page.getByTestId('country-field'));
+
+    await select.open();
+    await expect(select.option('United Arab Emirates')).toBeVisible({timeout: 1500});
+    await expect(select.option('united arab emirates')).toHaveCount(0);
+    await expect(select.option('Arab Emirates')).toHaveCount(0);
+    await select.selectOption('United Arab Emirates');
+
+    await expect(select.input).toHaveValue('United  Arab Emirates');
+    await expect(page.getByTestId('country-model')).toHaveText('United Arab Emirates');
+});
+
 test('Select refuses a disabled option and preserves Angular FormControl', async ({page}) => {
     const select = tuiSelect(page.getByTestId('disabled-country-field'));
 

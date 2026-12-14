@@ -1,5 +1,5 @@
 export function exactText(label: string): RegExp {
-    const escaped = label.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
+    const escaped = label.trim().replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
 
-    return new RegExp('^\\s*' + escaped + '\\s*$');
+    return new RegExp('^\\s*' + escaped.replace(/\s+/g, '\\s+') + '\\s*$');
 }

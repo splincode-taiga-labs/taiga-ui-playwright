@@ -65,7 +65,7 @@ export abstract class TuiOptionsField {
         return this.overlay.locator(this.config.optionSelector ?? DEFAULT_OPTION_SELECTOR);
     }
 
-    /** Exact case-sensitive visible option, with regexp metacharacters escaped. */
+    /** Find a visible option by its full, case-sensitive label, ignoring whitespace differences. */
     public option(label: string): Locator {
         return this.options.filter({hasText: exactText(label)}).filter({visible: true});
     }
