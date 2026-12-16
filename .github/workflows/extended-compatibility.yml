@@ -53,15 +53,18 @@ jobs:
 
   consumer:
     name: npm consumer / Node ${{ matrix.node }} / Playwright ${{ matrix.playwright }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
-          - node: '20.19.0'
+          # Playwright 1.51 does not support Ubuntu 26.04.
+          - os: ubuntu-24.04
+            node: '20.19.0'
             playwright: '1.51.0'
-          - node: '24'
+          - os: ubuntu-latest
+            node: '24'
             playwright: current
     steps:
       - uses: actions/checkout@v4
