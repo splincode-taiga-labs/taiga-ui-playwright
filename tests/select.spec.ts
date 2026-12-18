@@ -90,6 +90,7 @@ test('hidden duplicates are ignored when choosing a visible option', async ({pag
         }
     });
 
+    expect(await select.getOptionLabels()).toEqual(['Austria', 'Australia', 'C++']);
     await select.selectOption('Austria');
     await expect(select.input).toHaveValue('Austria');
 });

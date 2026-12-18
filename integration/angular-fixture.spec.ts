@@ -136,6 +136,33 @@ test('Select refuses a disabled option and preserves Angular FormControl', async
     await expect(page.getByTestId('disabled-country-model')).toHaveText('Estonia');
 });
 
+test('Select lists visible option labels, including disabled options, in a real data list', async ({page}) => {
+    const select = tuiSelect(page.getByTestId('disabled-country-field'));
+
+    await select.open();
+    await expect(select.option('Austria')).toBeDisabled();
+    const hidden = select.option('Estonia');
+
+    await expect(hidden).toBeVisible();
+    await hidden.evaluate((element) => {
+        (element as HTMLElement).style.display = 'none';
+    });
+    await expect(select.option('Estonia')).toHaveCount(0);
+
+    const labels = await select.getOptionLabels();
+
+    expect(labels.map((label) => label.replace(/\s+/g, ' '))).toEqual([
+        'Austria',
+        'United Arab Emirates',
+        'C++',
+    ]);
+    await expect(select.options).toHaveCount(4);
+    await expect(page.getByTestId('disabled-country-model')).toHaveText('null');
+
+    await select.selectOption('C++');
+    await expect(page.getByTestId('disabled-country-model')).toHaveText('C++');
+});
+
 test('Select keyboard navigation can select an option via native Playwright keys', async ({page}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
 
