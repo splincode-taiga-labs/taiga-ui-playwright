@@ -233,9 +233,10 @@ export abstract class TuiOptionsField {
         throw new Error(`Expected a single visible option named "${label}"`);
     }
 
+    /** List visible, mounted option labels, including disabled options. */
     public async getOptionLabels(): Promise<string[]> {
         await this.open();
-        return (await this.options.allInnerTexts()).map((label) => label.trim());
+        return (await this.options.filter({visible: true}).allInnerTexts()).map((label) => label.trim());
     }
 
     public async getValue(): Promise<string> {

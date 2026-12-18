@@ -86,6 +86,24 @@ test('Select updates FormControl via a v4 dropdown', async ({page}) => {
     await expect(page.getByTestId('country-model')).toHaveText('Estonia');
 });
 
+test('Select lists visible labels through the packed v4 entrypoint', async ({page}) => {
+    const select = tuiSelect(page.getByTestId('country-field'));
+
+    await select.open();
+    const hidden = select.option('Estonia');
+    await expect(hidden).toBeVisible();
+    await hidden.evaluate((element) => {
+        (element as HTMLElement).style.display = 'none';
+    });
+
+    await expect(select.option('Estonia')).toHaveCount(0);
+    expect(await select.getOptionLabels()).toEqual(['Austria']);
+    await expect(select.options).toHaveCount(2);
+
+    await select.selectOption('Austria');
+    await expect(page.getByTestId('country-model')).toHaveText('Austria');
+});
+
 test('Select can change the selected option without retaining stale v4 form state', async ({page}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
 
