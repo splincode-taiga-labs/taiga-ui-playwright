@@ -1,32 +1,9 @@
 import {expect, type Locator} from '@playwright/test';
 
-interface OwnedCalendarPortal {
-    readonly id: string;
-    readonly portal: Locator;
-}
+import {hasReplacementDropdown, openOwnedDropdown} from './owned-dropdown';
 
-export async function ownedCalendarPortal(input: Locator, field: string): Promise<OwnedCalendarPortal> {
-    if ((await input.getAttribute('aria-expanded')) !== 'true') {
-        await input.click();
-    }
-
-    const id = (await input.getAttribute('aria-controls'))?.trim();
-
-    if (!id || id.split(/\s+/).length !== 1) {
-        throw new Error(`${field} requires a single aria-controls ID to identify its calendar portal.`);
-    }
-
-    const page = input.page();
-    // Dropdown animations can briefly leave the outgoing and incoming portals
-    // mounted under the same aria-controls ID. Target only the active one.
-    const portal = page.locator('tui-dropdown:visible:not(.tui-leave)')
-        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
-
-    await expect(portal).toHaveCount(1);
-    await expect(portal).toBeVisible();
-    await expect(portal).not.toHaveClass(/(?:^|\s)tui-enter(?:\s|$)/);
-
-    return {id, portal};
+export function ownedCalendarPortal(input: Locator, field: string): ReturnType<typeof openOwnedDropdown> {
+    return openOwnedDropdown(input, `${field} requires a single aria-controls ID to identify its calendar portal.`);
 }
 
 export async function clickOwnedCalendarCell(
@@ -46,9 +23,7 @@ export async function clickOwnedCalendarCell(
 
             return;
         } catch (error) {
-            const currentId = (await input.getAttribute('aria-controls'))?.trim();
-
-            if (currentId === id || attempt === 2) {
+            if (attempt === 2 || !(await hasReplacementDropdown(input, id))) {
                 throw error;
             }
         }

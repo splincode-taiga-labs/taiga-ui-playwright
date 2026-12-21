@@ -1,5 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
+import {exactText} from './locator-text';
+
 const ACTIVE_DAY = '.t-cell[data-range="active"], .t-cell[data-range="start"]';
 const DAY_CELL = '[automation-id="tui-primitive-calendar-mobile__cell"]';
 
@@ -80,7 +82,7 @@ export class TuiMobileDateCalendarHarness {
         const selectedMonth = await this.selectedMonth(portal);
         const cell = selectedMonth.locator(
             'tui-mobile-calendar-sheet ' + DAY_CELL,
-        ).filter({hasText: new RegExp('^\\s*' + day + '\\s*$')});
+        ).filter({hasText: exactText(String(day))});
 
         await expect(cell).toHaveCount(1);
         await expect(cell).toBeVisible();
@@ -110,7 +112,7 @@ export class TuiMobileDateCalendarHarness {
         await adjacent.scrollIntoViewIfNeeded();
 
         const cell = adjacent.locator('tui-mobile-calendar-sheet ' + DAY_CELL)
-            .filter({hasText: new RegExp('^\\s*' + day + '\\s*$')});
+            .filter({hasText: exactText(String(day))});
 
         await expect(cell).toHaveCount(1);
         await expect(cell).toBeVisible();

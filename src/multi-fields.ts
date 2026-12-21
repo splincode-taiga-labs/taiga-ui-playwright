@@ -1,6 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
 import {exactText, normalizeLabel} from './locator-text';
+import {hasReplacementDropdown, openOwnedDropdown} from './owned-dropdown';
 
 const GROUP_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup]';
 const SELECT_ALL_SELECTOR = `${GROUP_SELECTOR} > button[tuiOption][aria-checked]`;
@@ -8,24 +9,8 @@ const ITEM_SELECTOR = `[tuiOption]:not(.t-empty, ${SELECT_ALL_SELECTOR})`;
 const OPTION_SELECTOR = `tui-data-list ${ITEM_SELECTOR}`;
 const DAY_SELECTOR = 'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
-async function ownedPortal(input: Locator): Promise<{readonly id: string; readonly portal: Locator}> {
-    if ((await input.getAttribute('aria-expanded')) !== 'true') {
-        await input.click();
-    }
-    const id = (await input.getAttribute('aria-controls'))?.trim();
-    if (!id || id.trim().split(/\s+/).length !== 1) {
-        throw new Error('Input has no unambiguous aria-controls relationship with its popup.');
-    }
-    const page = input.page();
-    // The outgoing portal can retain the same id while Taiga UI animates the replacement.
-    // Only interact with the new portal once its enter animation has completed.
-    const portal = page.locator('tui-dropdown:visible:not(.tui-leave)')
-        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
-
-    await expect(portal).toHaveCount(1);
-    await expect(portal).toBeVisible();
-    await expect(portal).not.toHaveClass(/(?:^|\s)tui-enter(?:\s|$)/);
-    return {id, portal};
+function ownedPortal(input: Locator) {
+    return openOwnedDropdown(input, 'Input has no unambiguous aria-controls relationship with its popup.');
 }
 
 /** Recover only when the owning input points to a newly mounted portal. */
@@ -51,9 +36,7 @@ async function clickOwnedOption(
             await option.click({timeout: 3000});
             return;
         } catch (error) {
-            const currentId = (await input.getAttribute('aria-controls'))?.trim();
-
-            if (currentId === id || attempt === 2) {
+            if (attempt === 2 || !(await hasReplacementDropdown(input, id))) {
                 throw error;
             }
         }
