@@ -1,6 +1,6 @@
 import {expect, type Locator} from '@playwright/test';
 
-interface OwnedDropdown {
+export interface OwnedDropdown {
     readonly id: string;
     readonly portal: Locator;
 }
@@ -22,6 +22,10 @@ export async function openOwnedDropdown(input: Locator, ownershipError: string):
         throw new Error(ownershipError);
     }
 
+    return waitForOwnedDropdown(input, id);
+}
+
+async function waitForOwnedDropdown(input: Locator, id: string): Promise<OwnedDropdown> {
     const page = input.page();
     // Exit animations can briefly leave two portals under the same ID.
     const portal = page.locator('tui-dropdown:visible:not(.tui-leave)')
@@ -34,10 +38,13 @@ export async function openOwnedDropdown(input: Locator, ownershipError: string):
     return {id, portal};
 }
 
-export async function hasReplacementDropdown(input: Locator, previousId: string): Promise<boolean> {
+export async function getReplacementDropdown(input: Locator, previousId: string): Promise<OwnedDropdown | null> {
     const id = await getOwnerId(input);
 
-    // Losing the association does not identify a replacement: the field may
-    // have closed. Do not silently open it again after a failing click.
-    return Boolean(id && id !== previousId && await input.getAttribute('aria-expanded') === 'true');
+    if (!id || id === previousId || await input.getAttribute('aria-expanded') !== 'true') {
+        return null;
+    }
+
+    // Recovery may wait for a new owner, but must never click the input again.
+    return waitForOwnedDropdown(input, id);
 }

@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-import {tuiInputDate, tuiInputDateMulti} from '../src/index.js';
+import {tuiInputDate, tuiInputDateMulti, TuiInputDateMultiHarness} from '../src/index.js';
 
 test.describe.configure({retries: 0});
 
@@ -54,3 +54,59 @@ for (const scenario of [
         await expect(page.locator('#reopened')).toHaveCount(0);
     });
 }
+
+test('InputDateMulti never reopens a replacement that closes after its ownership was observed', async ({page}) => {
+    await page.setContent(`
+        <tui-textfield>
+            <input tuiInputDateMulti aria-expanded="true" aria-controls="original">
+        </tui-textfield>
+        <tui-dropdown id="original">${day}</tui-dropdown>
+    `);
+
+    const input = page.locator('tui-textfield input');
+
+    await input.evaluate((element) => {
+        const original = document.querySelector('#original')!;
+
+        original.querySelector('button')!.addEventListener('pointerover', () => {
+            const replacement = original.cloneNode(true) as HTMLElement;
+
+            original.remove();
+            replacement.id = 'replacement';
+            document.body.append(replacement);
+            element.setAttribute('aria-controls', 'replacement');
+        }, {once: true});
+
+        element.addEventListener('click', () => {
+            element.dataset.reopened = 'true';
+        });
+    });
+
+    const read = input.getAttribute.bind(input);
+
+    // Input ownership changes between two Playwright calls. Observe a real
+    // attribute first, then close the replacement before returning its value.
+    input.getAttribute = async (name, options) => {
+        const value = await read(name, options);
+
+        if (name === 'aria-expanded' && value === 'true' && await read('aria-controls') === 'replacement') {
+            await input.evaluate((element) => {
+                document.querySelector('#replacement')!.remove();
+                element.setAttribute('aria-expanded', 'false');
+                element.removeAttribute('aria-controls');
+            });
+        }
+
+        return value;
+    };
+
+    class FixtureHarness extends TuiInputDateMultiHarness {
+        public override get input() {
+            return input;
+        }
+    }
+
+    await expect(new FixtureHarness(page.locator('tui-textfield')).toggleDay(17)).rejects.toThrow();
+    await expect(input).not.toHaveAttribute('data-reopened', 'true');
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+});

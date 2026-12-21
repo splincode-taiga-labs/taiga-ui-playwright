@@ -10,7 +10,8 @@ This audit changes no public imports, signatures or supported-version claims.
   implementations.
 - **Retries and timeouts:** Calendar and multi-value clicks recover only when the still-expanded
   input names a different, unambiguous owner. Clearing ownership or closing the input no longer
-  causes a new click on the input. Preserve the existing three-attempt maximum and 3-second
+  causes a new click on the input; recovery can wait for a replacement but never opens it.
+  Preserve the existing three-attempt maximum and 3-second
   failed-action budget for the remount path. Select/ComboBox's separate 2.5-second assertion and
   action budgets and the v4 carousel wheel throttle stay unchanged; neither can be removed as
   a cleanup without covering the asynchronous field and carousel behaviors separately.
@@ -25,5 +26,6 @@ This audit changes no public imports, signatures or supported-version claims.
 
 The targeted DOM cases exercise both desktop helper families against a portal that disappears
 during pointer movement. The previous behavior reopened the dropdown and selected the date;
-the regression checks both the propagated click failure and unchanged application state. Existing
+the regressions check both the propagated click failure and unchanged application state. A third
+case closes the replacement immediately after ownership is observed. Existing
 remount cases cover a positive, uniquely identified replacement and a neighboring distractor.

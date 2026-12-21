@@ -1,7 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
 import {exactText, normalizeLabel} from './locator-text';
-import {hasReplacementDropdown, openOwnedDropdown} from './owned-dropdown';
+import {getReplacementDropdown, openOwnedDropdown, type OwnedDropdown} from './owned-dropdown';
 
 const GROUP_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup]';
 const SELECT_ALL_SELECTOR = `${GROUP_SELECTOR} > button[tuiOption][aria-checked]`;
@@ -20,12 +20,14 @@ async function clickOwnedOption(
     label: string,
     alreadyApplied?: () => Promise<boolean>,
 ): Promise<void> {
+    let owned: OwnedDropdown | undefined;
+
     for (let attempt = 0; attempt < 3; attempt++) {
         if (await alreadyApplied?.()) {
             return;
         }
 
-        const {id, portal} = await ownedPortal(input);
+        const {id, portal} = owned ?? await ownedPortal(input);
         const option = portal.locator(selector)
             .filter({hasText: exactText(label)})
             .filter({visible: true});
@@ -36,9 +38,13 @@ async function clickOwnedOption(
             await option.click({timeout: 3000});
             return;
         } catch (error) {
-            if (attempt === 2 || !(await hasReplacementDropdown(input, id))) {
+            const replacement = attempt === 2 ? null : await getReplacementDropdown(input, id);
+
+            if (!replacement) {
                 throw error;
             }
+
+            owned = replacement;
         }
     }
 }
