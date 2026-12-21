@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
+import {createRequire} from 'node:module';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 
 const root = process.cwd();
-const metadata = JSON.parse(readFileSync('dist/harness-metadata.json', 'utf8'));
-const examples = metadata.harnesses.filter(({exampleScope}) => exampleScope === 'fixture');
 const cwd = mkdtempSync(join(tmpdir(), 'taiga-examples-'));
-
-assert.ok(examples.length > 0, 'No fixture examples were generated');
 
 try {
     for (const scope of ['@taiga-ui-labs', '@playwright']) {
@@ -18,6 +15,16 @@ try {
 
     symlinkSync(resolve('dist/package'), join(cwd, 'node_modules', '@taiga-ui-labs', 'playwright'), 'junction');
     symlinkSync(resolve('node_modules/@playwright/test'), join(cwd, 'node_modules', '@playwright', 'test'), 'junction');
+
+    const workspaceRequire = createRequire(join(cwd, 'package.json'));
+    const metadataPath = workspaceRequire.resolve('@taiga-ui-labs/playwright/harness-metadata.json');
+    const metadata = JSON.parse(readFileSync(metadataPath, 'utf8'));
+    const examples = metadata.harnesses.filter(({exampleScope}) => exampleScope === 'fixture');
+
+    for (const entrypoint of ['@taiga-ui-labs/playwright', '@taiga-ui-labs/playwright/v4']) {
+        assert.ok(examples.some((example) => example.entrypoint === entrypoint),
+            'No fixture examples were generated for ' + entrypoint);
+    }
 
     for (const {entrypoint, factory, example} of examples) {
         const version = entrypoint.endsWith('/v4') ? 'v4' : 'v5';

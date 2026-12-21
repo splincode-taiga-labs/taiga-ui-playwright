@@ -4,6 +4,9 @@
   "description": "Playwright-native element objects for Taiga UI",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    "./harness-metadata.json": "./harness-metadata.json"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/splincode-taiga-labs/taiga-ui-playwright.git"
@@ -20,9 +23,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "ng-packagr -p ng-package.json",
+    "build": "ng-packagr -p ng-package.json && node scripts/generate-harness-metadata.mjs dist/package/harness-metadata.json",
     "build:metadata": "node scripts/generate-harness-metadata.mjs",
-    "test:examples": "npm run build:metadata && node scripts/verify-harness-examples.mjs",
+    "test:examples": "node scripts/verify-harness-examples.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:pack": "node scripts/verify-packlist.mjs",
     "test:api": "node scripts/verify-public-api.mjs",

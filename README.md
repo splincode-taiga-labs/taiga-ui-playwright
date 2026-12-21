@@ -85,7 +85,7 @@ Both entrypoints share the same Locator-first API. The v4 demo workspace tests 1
 
 ## Build and packaging
 
-The library uses **ng-packagr 20.3.2** to publish Angular Package Format (APF).
+The library uses **Node.js 24** and **ng-packagr 20.3.2** to build Angular Package Format (APF).
 The primary entrypoint is `src/index.ts`; `v4/src/public-api.ts` defines
 the `/v4` secondary entrypoint without duplicating the primary implementation.
 
@@ -99,6 +99,8 @@ npm pack ./dist/package
 
 The distributable npm package is **`dist/package/`**, not the repository root.
 The release workflow publishes `./dist/package` using the GitHub Release tag.
+The build includes [version-matched harness metadata](docs/harness-metadata.md),
+available from the package as `@taiga-ui-labs/playwright/harness-metadata.json`.
 
 The `integration/angular-app` and `integration/angular-app-v4` npm workspaces contain
 permanent Taiga UI **5.36** and **4.106** demos. Run `npm run test:compat` to
