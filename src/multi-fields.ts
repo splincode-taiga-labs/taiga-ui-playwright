@@ -1,6 +1,6 @@
 import {expect, type Locator} from '@playwright/test';
 
-import {exactText} from './locator-text';
+import {exactText, normalizeLabel} from './locator-text';
 
 const GROUP_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup]';
 const SELECT_ALL_SELECTOR = `${GROUP_SELECTOR} > button[tuiOption][aria-checked]`;
@@ -103,7 +103,7 @@ export class TuiMultiSelectHarness {
         await expect(group, `Expected exactly one MultiSelect group named "${label}"`).toHaveCount(1);
         await expect(options.first()).toBeVisible();
 
-        const names = (await options.allInnerTexts()).map((name) => name.trim());
+        const names = (await options.allInnerTexts()).map(normalizeLabel);
 
         if (new Set(names).size !== names.length) {
             throw new Error(`MultiSelect group "${label}" contains duplicate option labels. Use scoped Locators.`);

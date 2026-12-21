@@ -49,7 +49,7 @@ import {
                 <input tuiInputChip tuiSelectLike aria-label="Named MultiSelect group"
                     [formControl]="namedCountries" />
                 <tui-data-list-wrapper *tuiDropdown tuiMultiSelectGroup
-                    [items]="namedCountryGroups" [labels]="['Baltic states', 'Other EU states']" />
+                    [items]="namedCountryGroups" [labels]="['Baltic states', 'Other EU states', 'Ambiguous labels']" />
             </tui-textfield>
             <output data-testid="multi-select-named-model">{{ namedCountries.value.join(',') }}</output>
 
@@ -89,7 +89,7 @@ import {
 export class MultiFields {
     protected readonly countryOptions = ['Austria', 'Estonia', 'Latvia'];
     protected readonly countryGroups = [this.countryOptions];
-    protected readonly namedCountryGroups = [['Estonia', 'Latvia'], ['Austria', 'Italy']];
+    protected readonly namedCountryGroups = [['Estonia', 'Latvia'], ['Austria', 'Italy'], ['Portugal', 'United Kingdom', 'United\u00a0Kingdom']];
     protected readonly namedCountries = new FormControl<string[]>([], {nonNullable: true});
     protected readonly asyncOptions = signal<string[] | null>(null);
     protected readonly asyncCountries = new FormControl<string[]>([], {nonNullable: true});

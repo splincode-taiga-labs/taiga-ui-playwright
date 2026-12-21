@@ -198,6 +198,21 @@ test('MultiSelect selects one named group and skips its disabled options', async
     await expect(model).toHaveText('Latvia,Austria,Estonia');
 });
 
+test('MultiSelect rejects equivalent group labels before changing the Angular model', async ({page}) => {
+    const multi = tuiMultiSelect(page.getByTestId('multi-select-named-field'));
+    const model = page.getByTestId('multi-select-named-model');
+
+    await multi.selectOption('Latvia');
+    await expect(model).toHaveText('Latvia');
+
+    const failure = await multi.selectGroup('Ambiguous labels').catch((error: unknown) => error);
+
+    await expect(model).toHaveText('Latvia', {timeout: 1000});
+    await expect(multi.chips).toHaveCount(1);
+    expect(failure).toBeInstanceOf(Error);
+    expect(String(failure)).toContain('contains duplicate option labels');
+});
+
 test('MultiSelect waits for asynchronously loaded options from its own dropdown', async ({page}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-async-field'));
 

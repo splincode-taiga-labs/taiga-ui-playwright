@@ -1,5 +1,9 @@
-export function exactText(label: string): RegExp {
-    const escaped = label.trim().replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
+export function normalizeLabel(label: string): string {
+    return label.trim().replace(/\s+/g, ' ');
+}
 
-    return new RegExp('^\\s*' + escaped.replace(/\s+/g, '\\s+') + '\\s*$');
+export function exactText(label: string): RegExp {
+    const escaped = normalizeLabel(label).replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
+
+    return new RegExp('^\\s*' + escaped.replace(/ /g, '\\s+') + '\\s*$');
 }
