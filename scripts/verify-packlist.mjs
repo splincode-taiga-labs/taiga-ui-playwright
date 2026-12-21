@@ -31,14 +31,28 @@ for (const name of ['.', './v4']) {
     }
 }
 
+const metadataEntry = 'harness-metadata.json';
+assert.equal(manifest.exports?.['./' + metadataEntry], './' + metadataEntry,
+    'Missing public harness metadata export');
+assert.ok(paths.includes(metadataEntry), 'npm tarball does not contain harness metadata');
+
+const harnessMetadata = JSON.parse(await readFile(join(dist, metadataEntry), 'utf8'));
+assert.equal(harnessMetadata.schemaVersion, 1, 'Unexpected harness metadata schema');
+assert.equal(harnessMetadata.packageVersion, manifest.version, 'Harness metadata version must match the tarball');
+assert.deepEqual(
+    [...new Set(harnessMetadata.harnesses.map(({entrypoint}) => entrypoint))].sort(),
+    [manifest.name, manifest.name + '/v4'],
+    'Harness metadata must describe both package entrypoints',
+);
+
 const runtimeFile = /^fesm2022\/[^/]+\.mjs(?:\.map)?$/;
 const typesFile = /^(?:v4\/)?index\.d\.ts(?:\.map)?$/;
-const metadata = new Set(['package.json', 'README.md', 'LICENSE', 'v4/package.json']);
+const metadata = new Set(['package.json', 'README.md', 'LICENSE', 'v4/package.json', metadataEntry]);
 const unwanted = paths.filter((path) => !runtimeFile.test(path) && !typesFile.test(path) && !metadata.has(path));
 assert.deepEqual(unwanted, [], 'npm tarball includes unexpected files');
 assert.ok(paths.length < 250, 'Unexpected package file count: ' + paths.length);
 
 process.stdout.write(
     'APF npm tarball validated: ' + paths.length + ' files, ' +
-    artifact.size + ' packed bytes; root and /v4 exports resolve; no Angular fixture or docs bundles.\n',
+    artifact.size + ' packed bytes; root, /v4 and metadata exports resolve; no Angular fixture or docs bundles.\n',
 );
