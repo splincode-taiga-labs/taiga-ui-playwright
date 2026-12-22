@@ -1,0 +1,50 @@
+import {expect, type Locator} from '@playwright/test';
+
+export interface OwnedDropdown {
+    readonly id: string;
+    readonly portal: Locator;
+}
+
+async function getOwnerId(input: Locator): Promise<string | null> {
+    const id = (await input.getAttribute('aria-controls'))?.trim();
+
+    return id && !/\s/.test(id) ? id : null;
+}
+
+export async function openOwnedDropdown(input: Locator, ownershipError: string): Promise<OwnedDropdown> {
+    if ((await input.getAttribute('aria-expanded')) !== 'true') {
+        await input.click();
+    }
+
+    const id = await getOwnerId(input);
+
+    if (!id) {
+        throw new Error(ownershipError);
+    }
+
+    return waitForOwnedDropdown(input, id);
+}
+
+async function waitForOwnedDropdown(input: Locator, id: string): Promise<OwnedDropdown> {
+    const page = input.page();
+    // Exit animations can briefly leave two portals under the same ID.
+    const portal = page.locator('tui-dropdown:visible:not(.tui-leave)')
+        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
+
+    await expect(portal).toHaveCount(1);
+    await expect(portal).toBeVisible();
+    await expect(portal).not.toHaveClass(/(?:^|\s)tui-enter(?:\s|$)/);
+
+    return {id, portal};
+}
+
+export async function getReplacementDropdown(input: Locator, previousId: string): Promise<OwnedDropdown | null> {
+    const id = await getOwnerId(input);
+
+    if (!id || id === previousId || await input.getAttribute('aria-expanded') !== 'true') {
+        return null;
+    }
+
+    // Recovery may wait for a new owner, but must never click the input again.
+    return waitForOwnedDropdown(input, id);
+}

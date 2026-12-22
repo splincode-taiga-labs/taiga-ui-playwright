@@ -1,6 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
 import {clickOwnedCalendarCell} from './calendar-portal';
+import {exactText} from './locator-text';
 
 const DAY_CELL = '[automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
@@ -12,7 +13,7 @@ export class TuiCalendarRangeHarness {
             throw new RangeError('Range day must be an integer from 1 through 31.');
         }
         return this.host.locator('tui-calendar').first().locator(DAY_CELL)
-            .filter({hasText: new RegExp('^\\s*' + day + '\\s*$')});
+            .filter({hasText: exactText(String(day))});
     }
 
     public async selectRange(startDay: number, endDay: number): Promise<void> {
@@ -62,7 +63,7 @@ export class TuiInputDateTimeHarness {
         }
         await clickOwnedCalendarCell(this.input, 'InputDateTime', (portal) =>
             portal.locator('tui-calendar [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)')
-                .filter({hasText: new RegExp('^\\s*' + day + '\\s*$')}),
+                .filter({hasText: exactText(String(day))}),
         );
         await expect(this.input).not.toHaveValue('');
     }
