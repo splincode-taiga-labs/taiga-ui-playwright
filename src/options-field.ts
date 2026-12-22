@@ -183,19 +183,42 @@ export abstract class TuiOptionsField {
     public async selectOption(label: string): Promise<void> {
         await this.open();
 
+        let hadLinkedOverlay = Boolean(this.linkedOverlayId);
+        const refreshSelectionOverlay = async () => {
+            const overlay = await this.getOverlay();
+
+            if (!this.config.overlay && hadLinkedOverlay && !this.linkedOverlayId &&
+                (await overlay.count() > 0 || !(await this.isInputFocused()))) {
+                throw new Error('Taiga UI dropdown lost its aria-controls association during selection. Pass {overlay} explicitly.');
+            }
+
+            hadLinkedOverlay ||= Boolean(this.linkedOverlayId);
+
+            return overlay;
+        };
+
+        // An asynchronous dropdown may close while loading (notably in WebKit).
+        // Recover a focused input with no visible portal, but once linked, never
+        // select from the page-wide fallback after losing the owner ID.
         for (let attempt = 0; attempt < 3; attempt++) {
             await expect.poll(async () => {
-                const overlay = await this.getOverlay();
+                const overlay = await refreshSelectionOverlay();
 
                 if (!(await overlay.isVisible())) {
                     await this.open();
+                    await refreshSelectionOverlay();
                 }
 
-                return this.option(label).count();
+                return hadLinkedOverlay && !this.linkedOverlayId ? 0 : this.option(label).count();
             }, {message: `Expected a visible option named "${label}" in the current dropdown`})
                 .toBeGreaterThan(0);
 
-            await this.getOverlay();
+            await refreshSelectionOverlay();
+
+            if (hadLinkedOverlay && !this.linkedOverlayId) {
+                continue;
+            }
+
             const option = this.option(label);
             const matches = await option.count();
 
@@ -212,7 +235,16 @@ export abstract class TuiOptionsField {
                 await option.click({timeout: 2500});
                 return;
             } catch (error) {
-                await this.getOverlay();
+                await refreshSelectionOverlay();
+
+                if (hadLinkedOverlay && !this.linkedOverlayId) {
+                    if (attempt === 2) {
+                        throw error;
+                    }
+
+                    continue;
+                }
+
                 const current = this.option(label);
                 const currentCount = await current.count();
 

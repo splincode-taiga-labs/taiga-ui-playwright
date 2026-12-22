@@ -12,9 +12,12 @@ This audit changes no public imports, signatures or supported-version claims.
   input names a different, unambiguous owner. Clearing ownership or closing the input no longer
   causes a new click on the input; recovery can wait for a replacement but never opens it.
   Preserve the existing three-attempt maximum and 3-second
-  failed-action budget for the remount path. Select/ComboBox's separate 2.5-second assertion and
-  action budgets and the v4 carousel wheel throttle stay unchanged; neither can be removed as
-  a cleanup without covering the asynchronous field and carousel behaviors separately.
+  failed-action budget for the remount path. Select/ComboBox keep their separate 2.5-second
+  assertion and action budgets. A focused async field with no visible popup may reopen
+  (required by the WebKit ComboBox fixture), but once linked, it must reacquire an owner ID
+  before selecting an option. It cannot fall back to an unrelated visible portal.
+  Explicit overlays and the initially unlinked fallback remain supported. The v4 carousel wheel
+  throttle stays unchanged.
 - **Labels:** Numeric calendar cells reuse the existing full-label matching helper. Overlay actions
   use displayed text, while the Dropdown assertion uses the accessible option name; these only
   happen to agree for simple labels. MultiSelect group labels retain their distinct header locator.
