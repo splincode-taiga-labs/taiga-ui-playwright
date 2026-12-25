@@ -8,6 +8,58 @@ for (const {name, attribute, create} of [
     {name: 'Select', attribute: 'tuiSelect', create: tuiSelect},
     {name: 'ComboBox', attribute: 'tuiComboBox', create: tuiComboBox},
 ]) {
+    test(`${name} rejects an expanded unlinked field when focus belongs elsewhere`, async ({page}) => {
+        await page.setContent(`
+            <tui-textfield><input ${attribute} aria-expanded="true"></tui-textfield>
+            <input id="other-field">
+            <tui-dropdown id="decoy"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+        `);
+        await page.locator('#decoy button').evaluate((button) => {
+            button.addEventListener('click', () => document.body.dataset.decoyClicked = 'true');
+        });
+        await page.locator('#other-field').focus();
+        await expect.soft(create(page.locator('tui-textfield')).selectOption('Oslo')).rejects.toThrow(/Cannot associate/);
+        await expect(page.locator('body')).not.toHaveAttribute('data-decoy-clicked', 'true');
+        await expect(page.locator('#other-field')).toBeFocused();
+    });
+
+    test(`${name} does not fall back to another portal when the owner disappears during open`, async ({page}) => {
+        await page.setContent(`
+            <tui-textfield><input ${attribute} aria-expanded="true" aria-controls="original"></tui-textfield>
+            <tui-dropdown id="decoy"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+        `);
+        const input = page.locator('tui-textfield input');
+        await input.evaluate((element) => {
+            element.addEventListener('keydown', (event) => {
+                if ((event as KeyboardEvent).key === 'ArrowDown') {
+                    element.removeAttribute('aria-controls');
+                }
+            });
+            document.querySelector('#decoy button')!.addEventListener('click', () => {
+                document.body.dataset.decoyClicked = 'true';
+            });
+        });
+        await input.focus();
+        await expect.soft(create(page.locator('tui-textfield')).selectOption('Oslo')).rejects.toThrow(/lost its aria-controls association/);
+        await expect(page.locator('body')).not.toHaveAttribute('data-decoy-clicked', 'true');
+    });
+
+    test(`${name} preserves the focused single-portal fallback without a prior link`, async ({page}) => {
+        await page.setContent(`
+            <tui-textfield><input ${attribute} aria-expanded="true"></tui-textfield>
+            <tui-dropdown><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+        `);
+        const input = page.locator('tui-textfield input');
+        await page.locator('tui-dropdown button').evaluate((button) => {
+            button.addEventListener('click', () => {
+                (document.querySelector('input') as HTMLInputElement).value = 'Oslo';
+            });
+        });
+        await input.focus();
+        await create(page.locator('tui-textfield')).selectOption('Oslo');
+        await expect(input).toHaveValue('Oslo');
+    });
+
     test(`${name} never selects from an unrelated portal after losing aria-controls`, async ({page}) => {
         await page.setContent(`
             <tui-textfield>

@@ -23,7 +23,7 @@ There are **133 mapped Taiga UI components**, but a mapping is not a promise of 
 
 ### Portal ownership and failures
 
-- Taiga dropdown portals can render outside the field. The field's `aria-controls` is used to associate the correct portal; it is read again for subsequent operations because the portal may be recreated.
+- Taiga dropdown portals can render outside the field. The field's `aria-controls` is used to associate the correct portal; it is read again while opening and selecting because the portal may be recreated. The single-portal fallback requires a focused field without a previous owner link in the action. If an association disappears, the helper must reacquire an owner rather than act on an unrelated visible portal.
 - With multiple visible portals and no ownership association, the library fails **instead of guessing**. If a visible unassociated portal exists, operations require the field to be focused; otherwise they fail. For custom markup use `{overlay}`.
 - `getOptionLabels()` lists only visible, mounted option labels (including disabled options). Use `options` for direct Locator access to all matching DOM elements.
 - `selectOption` matches full displayed option labels case-sensitively (allowing surrounding whitespace), rejects duplicate visible matches, waits for enabled options and may retry transient async portal changes. It does **not** select virtualized options not mounted in the DOM.

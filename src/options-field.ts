@@ -26,6 +26,8 @@ const AMBIGUOUS_OVERLAY =
 const UNOWNED_OVERLAY =
     'Cannot associate the visible Taiga UI dropdown with this field (missing aria-controls). ' +
     'Pass {overlay: page.locator(...)} to scope the interaction.';
+const LOST_OVERLAY =
+    'Taiga UI dropdown lost its aria-controls association during open or selection. Pass {overlay} explicitly.';
 
 /** Restrict id lookups to exact attribute matches, not CSS id parsing. */
 function idSelector(id: string): string {
@@ -91,65 +93,66 @@ export abstract class TuiOptionsField {
         return this.input.evaluate((element) => element === element.ownerDocument.activeElement);
     }
 
-    private async assertUnambiguous(overlay: Locator): Promise<void> {
-        if (!this.config.overlay && !this.linkedOverlayId && (await overlay.count()) > 1) {
+    private async visibleOwnedOverlay(overlay: Locator, hadLinkedOverlay: boolean): Promise<boolean> {
+        if (this.config.overlay || this.linkedOverlayId) {
+            return overlay.isVisible();
+        }
+
+        const count = await overlay.count();
+
+        // A missing association may be temporary during a remount. A visible
+        // page-wide portal is not evidence that the formerly linked field owns it.
+        if (hadLinkedOverlay && (count > 0 || !(await this.isInputFocused()))) {
+            throw new Error(LOST_OVERLAY);
+        }
+
+        if (count > 1) {
             throw new Error(AMBIGUOUS_OVERLAY);
         }
 
-        await expect(overlay).toBeVisible();
+        if (count === 1 && !(await this.isInputFocused())) {
+            throw new Error(UNOWNED_OVERLAY);
+        }
+
+        return count === 1;
     }
 
     /** Waits for a portal to mount. Never toggles an already expanded field closed. */
     public async open(): Promise<void> {
         const overlay = await this.getOverlay();
         const expanded = await this.input.getAttribute('aria-expanded');
+        let hadLinkedOverlay = Boolean(this.linkedOverlayId);
+        const refresh = async () => {
+            const current = await this.getOverlay();
+
+            hadLinkedOverlay ||= Boolean(this.linkedOverlayId);
+
+            return this.visibleOwnedOverlay(current, hadLinkedOverlay);
+        };
 
         if (expanded === 'true') {
-            // Async option updates can detach an expanded Taiga dropdown. A stale
-            // aria-controls id must not leave us waiting on a destroyed portal.
-            // ArrowDown asks the focused input to reopen without toggling it closed.
+            // Async option updates can detach an expanded Taiga dropdown.
+            // Revalidate ownership before and after the keyboard recovery.
             await expect.poll(async () => {
-                const current = await this.getOverlay();
-
-                if (!this.config.overlay && !this.linkedOverlayId && await current.count() > 1) {
-                    throw new Error(AMBIGUOUS_OVERLAY);
-                }
-
-                if (await current.isVisible()) {
+                if (await refresh()) {
                     return true;
                 }
 
                 await this.input.press('ArrowDown');
-                return (await this.getOverlay()).isVisible();
+                return refresh();
             }, {message: 'Expected the field-owned Taiga UI dropdown to reopen'})
                 .toBe(true);
             return;
         }
 
-        if (this.config.overlay && await overlay.isVisible()) {
-            await this.assertUnambiguous(overlay);
+        if ((this.config.overlay || !this.linkedOverlayId) &&
+            await this.visibleOwnedOverlay(overlay, hadLinkedOverlay)) {
             return;
         }
 
-        if (!this.config.overlay && !this.linkedOverlayId) {
-            const visibleCount = await overlay.count();
-
-            if (visibleCount > 1) {
-                throw new Error(AMBIGUOUS_OVERLAY);
-            }
-
-            if (visibleCount === 1) {
-                if (!(await this.isInputFocused())) {
-                    throw new Error(UNOWNED_OVERLAY);
-                }
-
-                await expect(overlay).toBeVisible();
-                return;
-            }
-        }
-
         await this.input.click();
-        await this.assertUnambiguous(await this.getOverlay());
+        await expect.poll(refresh, {message: 'Expected the field-owned Taiga UI dropdown to open'})
+            .toBe(true);
     }
 
     public async close(): Promise<void> {
@@ -187,9 +190,8 @@ export abstract class TuiOptionsField {
         const refreshSelectionOverlay = async () => {
             const overlay = await this.getOverlay();
 
-            if (!this.config.overlay && hadLinkedOverlay && !this.linkedOverlayId &&
-                (await overlay.count() > 0 || !(await this.isInputFocused()))) {
-                throw new Error('Taiga UI dropdown lost its aria-controls association during selection. Pass {overlay} explicitly.');
+            if (!this.config.overlay && !this.linkedOverlayId) {
+                await this.visibleOwnedOverlay(overlay, hadLinkedOverlay);
             }
 
             hadLinkedOverlay ||= Boolean(this.linkedOverlayId);
