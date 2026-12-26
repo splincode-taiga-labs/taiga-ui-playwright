@@ -2,8 +2,11 @@
 
 ## Automatic stable releases
 
-[Publish to npm](../.github/workflows/publish.yml) checks `main` daily at
-03:17 UTC. It skips if there are no commits after the latest stable release or
+[Publish to npm](../.github/workflows/publish.yml) checks `main` Monday through Friday at
+06:00 Moscow (03:00 UTC), with weekday retries at 06:37 and 09:37 Moscow.
+The external release clock uses the same weekday window; candidate selection
+checks the actual Moscow execution time, so a delayed automatic run on a
+weekend skips publication. It skips if there are no commits after the latest stable release or
 if the exact candidate has not passed the push CI on `main`. GitHub Releases
 and the npm `latest` tag must agree before it can select a new version.
 The workflow increments the minor version and resets patch (for example
@@ -12,7 +15,8 @@ committing it to `main`.
 
 To check what would be released, run **Publish to npm** on `main` with
 **Publish the candidate** unchecked. This runs candidate selection without
-publishing. Checking that box runs the same automatic release path immediately.
+publishing. Checking that box runs the same release path immediately. Leave the daily
+window input unchecked for manual release or planning on a weekend.
 The automatic path builds and validates the package, publishes to npm with
 Trusted Publishing (OIDC), verifies the registry artifact, and only then
 creates the Git tag and GitHub Release.

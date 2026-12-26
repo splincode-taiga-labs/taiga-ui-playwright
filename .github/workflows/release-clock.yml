@@ -21,7 +21,12 @@ jobs:
           TZ: Europe/Moscow
         run: |
           set -euo pipefail
+          read -r today hour weekday <<< "$(date '+%F %H %u')"
+          if [[ "$weekday" > 5 ]]; then
+            echo 'No automatic releases on weekends in Moscow.'
+            exit 0
+          fi
           # Never check out or execute code from the clock branch.
           day="$(gh api "repos/$GITHUB_REPOSITORY/contents/.github/release-date?ref=$GITHUB_SHA" --jq .content | base64 -d)"
-          [[ "$day" == "$(date +%F)" && "$(date +%H)" > 05 ]]
+          [[ "$day" == "$today" && "$hour" > 05 ]]
           gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main -f daily=true -f publish=true
