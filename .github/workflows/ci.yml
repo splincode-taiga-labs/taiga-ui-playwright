@@ -28,7 +28,7 @@ jobs:
       - name: Test release weekday policy
         run: node --test scripts/release-weekday.spec.mjs
       - run: npm ci --no-audit --no-fund
-      - run: npx prettier --check '**/*.md' --ignore-path .gitignore
+      - run: npx prettier --check . --ignore-path .gitignore
       - name: Ensure dependency install does not change the lockfile
         run: git diff --exit-code -- package.json package-lock.json
       - run: npm run typecheck
@@ -65,7 +65,9 @@ jobs:
       - name: Smoke test Angular fixture bootstrap
         run: npx playwright test integration/bootstrap.spec.ts --project=integration --reporter=list
       - name: Stress nested MultiSelect overlays and focus restoration without retries
-        run: npm run test:integration -- integration/multi-fields.spec.ts --grep "nested dialog" --retries=0 --repeat-each=3
+        run:
+          npm run test:integration -- integration/multi-fields.spec.ts --grep "nested dialog" --retries=0
+          --repeat-each=3
       - run: npm run test:docs
       - run: npm test
       - uses: actions/upload-artifact@v4
@@ -125,7 +127,8 @@ jobs:
       - name: Stress v4 ComboBox filtered selection without retries
         run: npm run test:compat -- --project=taiga-v4 --grep "ComboBox updates FormControl" --repeat-each=8 --retries=0
       - name: Stress v4 MultiSelect portal animations without retries
-        run: npm run test:compat -- --project=taiga-v4 --grep "MultiSelect selects two options" --repeat-each=8 --retries=0
+        run:
+          npm run test:compat -- --project=taiga-v4 --grep "MultiSelect selects two options" --repeat-each=8 --retries=0
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

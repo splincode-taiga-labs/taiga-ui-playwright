@@ -6,15 +6,28 @@ import {TuiActionBar, TuiCompass, TuiFilter, TuiPulse} from '@taiga-ui/kit';
 @Component({
     selector: 'app-visual-actions',
     imports: [
-        ReactiveFormsModule, TuiButton, TuiDataList, TuiIcon,
-        TuiActionBar, TuiCompass, TuiFilter, TuiPulse,
+        ReactiveFormsModule,
+        TuiButton,
+        TuiDataList,
+        TuiIcon,
+        TuiActionBar,
+        TuiCompass,
+        TuiFilter,
+        TuiPulse,
     ],
     template: `
         <section data-testid="visual-actions">
             <h2>Visual and action harnesses</h2>
 
-            <tui-icon data-testid="icon-widget" [icon]="currentIcon()" />
-            <button tuiButton type="button" (click)="currentIcon.set('@tui.check')">
+            <tui-icon
+                data-testid="icon-widget"
+                [icon]="currentIcon()"
+            />
+            <button
+                tuiButton
+                type="button"
+                (click)="currentIcon.set('@tui.check')"
+            >
                 Change icon
             </button>
 
@@ -24,20 +37,46 @@ import {TuiActionBar, TuiCompass, TuiFilter, TuiPulse} from '@taiga-ui/kit';
                 size="s"
                 [formControl]="chosenFilters"
             />
-            <output data-testid="filter-model">{{ chosenFilters.value.join(',') }}</output>
+            <output data-testid="filter-model">
+                {{ chosenFilters.value.join(',') }}
+            </output>
 
-            <tui-pulse data-testid="pulse-widget" [playing]="pulsePlaying()" />
-            <button tuiButton type="button" (click)="pulsePlaying.set(!pulsePlaying())">
+            <tui-pulse
+                data-testid="pulse-widget"
+                [playing]="pulsePlaying()"
+            />
+            <button
+                tuiButton
+                type="button"
+                (click)="pulsePlaying.set(!pulsePlaying())"
+            >
                 Toggle pulse
             </button>
 
-            <tui-compass data-testid="compass-widget" [degrees]="degrees()" />
-            <button tuiButton type="button" (click)="degrees.set(135)">Rotate compass</button>
+            <tui-compass
+                data-testid="compass-widget"
+                [degrees]="degrees()"
+            />
+            <button
+                tuiButton
+                type="button"
+                (click)="degrees.set(135)"
+            >
+                Rotate compass
+            </button>
 
-            <button tuiButton type="button" (click)="actionVisible.set(true)">
+            <button
+                tuiButton
+                type="button"
+                (click)="actionVisible.set(true)"
+            >
                 Show action bar
             </button>
-            <button tuiButton type="button" (click)="actionExpanded.set(!actionExpanded())">
+            <button
+                tuiButton
+                type="button"
+                (click)="actionExpanded.set(!actionExpanded())"
+            >
                 Toggle action menu
             </button>
             <output data-testid="action-model">{{ actionCount() }}</output>
@@ -49,12 +88,20 @@ import {TuiActionBar, TuiCompass, TuiFilter, TuiPulse} from '@taiga-ui/kit';
                     [expanded]="actionExpanded()"
                 >
                     <tui-data-list>
-                        <button tuiOption type="button" (click)="archive()">
+                        <button
+                            tuiOption
+                            type="button"
+                            (click)="archive()"
+                        >
                             Archive selection
                         </button>
                     </tui-data-list>
                     <span>1 item selected</span>
-                    <button tuiButton type="button" (click)="apply()">
+                    <button
+                        tuiButton
+                        type="button"
+                        (click)="apply()"
+                    >
                         Apply changes
                     </button>
                 </tui-action-bar>
@@ -65,7 +112,9 @@ import {TuiActionBar, TuiCompass, TuiFilter, TuiPulse} from '@taiga-ui/kit';
 export class VisualActions {
     protected readonly currentIcon = signal('@tui.search');
     protected readonly filters = ['Alpha', 'Alphabet', 'Beta', 'Gamma', 'C++'];
-    protected readonly chosenFilters = new FormControl<readonly string[]>([], {nonNullable: true});
+    protected readonly chosenFilters = new FormControl<readonly string[]>([], {
+        nonNullable: true,
+    });
     protected readonly pulsePlaying = signal(true);
     protected readonly degrees = signal(45);
     protected readonly actionVisible = signal(false);

@@ -2,11 +2,16 @@ import {expect, test} from '@playwright/test';
 
 import {tuiInputMonthRange} from '../src/index.js';
 
-test('InputMonthRange retries only the end month after its calendar remounts', async ({page}) => {
-    const markup = '<tui-calendar-month><div class="t-row">' +
-        Array.from({length: 12}, (_, index) =>
-            '<button class="t-cell" type="button">' + index + '</button>',
-        ).join('') + '</div></tui-calendar-month>';
+test('InputMonthRange retries only the end month after its calendar remounts', async ({
+    page,
+}) => {
+    const markup =
+        '<tui-calendar-month><div class="t-row">' +
+        Array.from(
+            {length: 12},
+            (_, index) => '<button class="t-cell" type="button">' + index + '</button>',
+        ).join('') +
+        '</div></tui-calendar-month>';
 
     await page.setContent(`
         <tui-textfield data-testid="month-range-field">
@@ -77,9 +82,13 @@ test('InputMonthRange retries only the end month after its calendar remounts', a
     await expect(page.locator('#model')).toHaveText('2-4');
     await expect(page.locator('body')).toHaveAttribute('data-start-portal', 'portal-1');
     await expect(page.locator('body')).toHaveAttribute('data-end-portal', 'portal-2');
-    expect(await page.evaluate(() =>
-        (window as unknown as {getMonthRangeCounts: () => unknown}).getMonthRangeCounts(),
-    )).toEqual({rotations: 1, startClicks: 1, endClicks: 1});
+    expect(
+        await page.evaluate(() =>
+            (
+                window as unknown as {getMonthRangeCounts: () => unknown}
+            ).getMonthRangeCounts(),
+        ),
+    ).toEqual({rotations: 1, startClicks: 1, endClicks: 1});
     await expect(page.getByTestId('unrelated-portal')).toBeVisible();
     await expect(page.locator('body')).not.toHaveAttribute('data-decoy-clicked', 'true');
 });

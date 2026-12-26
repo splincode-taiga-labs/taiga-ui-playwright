@@ -47,7 +47,9 @@ test('ComboBox waits for asynchronously loaded options', async ({page}) => {
     await expect(page.getByTestId('async-city-model')).toHaveText('Oslo');
 });
 
-test('Async ComboBox reopens after Escape and ignores an unrelated matching portal', async ({page}) => {
+test('Async ComboBox reopens after Escape and ignores an unrelated matching portal', async ({
+    page,
+}) => {
     await page.goto('/?fixture=smoke-options');
     const combo = tuiComboBox(page.getByTestId('async-city-field'));
 
@@ -65,8 +67,10 @@ test('Async ComboBox reopens after Escape and ignores an unrelated matching port
     await page.evaluate(() => {
         const decoy = document.createElement('tui-dropdown');
         decoy.setAttribute('data-testid', 'unrelated-async-overlay');
-        decoy.style.cssText = 'display: block; position: fixed; top: 0; right: 0; z-index: 1;';
-        decoy.innerHTML = '<tui-data-list><button tuiOption type="button">Oslo</button></tui-data-list>';
+        decoy.style.cssText =
+            'display: block; position: fixed; top: 0; right: 0; z-index: 1;';
+        decoy.innerHTML =
+            '<tui-data-list><button tuiOption type="button">Oslo</button></tui-data-list>';
         decoy.querySelector('button')?.addEventListener('click', () => {
             decoy.setAttribute('data-selected', 'true');
         });
@@ -83,7 +87,10 @@ test('Async ComboBox reopens after Escape and ignores an unrelated matching port
     await expect(unrelated).toBeVisible();
 });
 
-test('Dialog can close and reopen without using a stale portal', async ({page, isMobile}) => {
+test('Dialog can close and reopen without using a stale portal', async ({
+    page,
+    isMobile,
+}) => {
     await page.goto('/?fixture=smoke-options');
     const trigger = page.getByRole('button', {name: 'Open dialog'});
     const dialog = tuiDialog(page.locator('tui-dialog'));
@@ -104,8 +111,14 @@ test('Dialog can close and reopen without using a stale portal', async ({page, i
     }
 });
 
-test('InputDate selects from an already-open owned calendar on desktop engines', async ({page, isMobile}) => {
-    test.skip(isMobile, 'Mobile InputDate needs tuiMobileCalendar or tuiDropdownSheet, not the desktop popup.');
+test('InputDate selects from an already-open owned calendar on desktop engines', async ({
+    page,
+    isMobile,
+}) => {
+    test.skip(
+        isMobile,
+        'Mobile InputDate needs tuiMobileCalendar or tuiDropdownSheet, not the desktop popup.',
+    );
     await page.goto('/?fixture=smoke-calendars');
     const date = tuiInputDate(page.getByTestId('date-input-field'));
 
@@ -113,8 +126,11 @@ test('InputDate selects from an already-open owned calendar on desktop engines',
     await expect(date.input).toHaveAttribute('aria-expanded', 'true');
     const id = await date.input.getAttribute('aria-controls');
     expect(id).toBeTruthy();
-    await expect(page.locator('tui-dropdown:visible').and(page.locator('[id=' + JSON.stringify(id) + ']')))
-        .toBeVisible();
+    await expect(
+        page
+            .locator('tui-dropdown:visible')
+            .and(page.locator('[id=' + JSON.stringify(id) + ']')),
+    ).toBeVisible();
 
     await date.selectDay(22);
 
@@ -122,8 +138,14 @@ test('InputDate selects from an already-open owned calendar on desktop engines',
     await expect(date.input).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('InputDateRange completes a preopened two-day range on desktop engines', async ({page, isMobile}) => {
-    test.skip(isMobile, 'Mobile InputDateRange needs tuiMobileCalendar or tuiDropdownSheet, not the desktop popup.');
+test('InputDateRange completes a preopened two-day range on desktop engines', async ({
+    page,
+    isMobile,
+}) => {
+    test.skip(
+        isMobile,
+        'Mobile InputDateRange needs tuiMobileCalendar or tuiDropdownSheet, not the desktop popup.',
+    );
     await page.goto('/?fixture=smoke-calendars');
     const range = tuiInputDateRange(page.getByTestId('date-range-field'));
 
@@ -135,8 +157,14 @@ test('InputDateRange completes a preopened two-day range on desktop engines', as
     await expect(range.input).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Mobile date inputs without a mobile adapter do not falsely expose a desktop popup', async ({page, isMobile}) => {
-    test.skip(!isMobile, 'On desktop, InputDate and InputDateRange use regular calendar dropdowns.');
+test('Mobile date inputs without a mobile adapter do not falsely expose a desktop popup', async ({
+    page,
+    isMobile,
+}) => {
+    test.skip(
+        !isMobile,
+        'On desktop, InputDate and InputDateRange use regular calendar dropdowns.',
+    );
 
     await page.goto('/?fixture=smoke-calendars');
     const date = tuiInputDate(page.getByTestId('date-input-field'));
@@ -151,7 +179,9 @@ test('Mobile date inputs without a mobile adapter do not falsely expose a deskto
     await expect(page.getByTestId('date-range-model')).toHaveText('15-16');
 });
 
-test('InputMonthRange completes a preopened two-month range across browsers', async ({page}) => {
+test('InputMonthRange completes a preopened two-month range across browsers', async ({
+    page,
+}) => {
     await page.goto('/?fixture=smoke-calendars');
     const range = tuiInputMonthRange(page.getByTestId('month-range-field'));
 
@@ -169,11 +199,15 @@ test('Mobile calendar dropdown uses a real mobile portal', async ({page, isMobil
     await page.goto('/?fixture=remaining-mobile-overlays');
     await page.getByRole('button', {name: 'Open mobile calendar dropdown'}).click();
 
-    await tuiMobileCalendarDropdown(page.locator('tui-mobile-calendar-dropdown'))
-        .expectCalendar();
+    await tuiMobileCalendarDropdown(
+        page.locator('tui-mobile-calendar-dropdown'),
+    ).expectCalendar();
 });
 
-test('Mobile InputDate chooses a day in its own real tuiMobileCalendar popup', async ({page, isMobile}) => {
+test('Mobile InputDate chooses a day in its own real tuiMobileCalendar popup', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the mobile-only Taiga UI date picker.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -188,7 +222,10 @@ test('Mobile InputDate chooses a day in its own real tuiMobileCalendar popup', a
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Mobile InputDateRange confirms a real range and ignores an unrelated mobile popup', async ({page, isMobile}) => {
+test('Mobile InputDateRange confirms a real range and ignores an unrelated mobile popup', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the mobile-only Taiga UI range picker.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -200,8 +237,10 @@ test('Mobile InputDateRange confirms a real range and ignores an unrelated mobil
     await page.evaluate(() => {
         const decoy = document.createElement('tui-mobile-calendar-dropdown');
         decoy.dataset.testid = 'unrelated-mobile-calendar';
-        decoy.style.cssText = 'position:fixed;bottom:0;right:0;z-index:0;display:block;pointer-events:none';
-        decoy.innerHTML = '<tui-mobile-calendar><div automation-id="tui-primitive-calendar-mobile__cell">20</div></tui-mobile-calendar>';
+        decoy.style.cssText =
+            'position:fixed;bottom:0;right:0;z-index:0;display:block;pointer-events:none';
+        decoy.innerHTML =
+            '<tui-mobile-calendar><div automation-id="tui-primitive-calendar-mobile__cell">20</div></tui-mobile-calendar>';
         decoy.addEventListener('click', () => {
             decoy.dataset.clicked = 'true';
         });
@@ -217,7 +256,10 @@ test('Mobile InputDateRange confirms a real range and ignores an unrelated mobil
     await expect(decoy).not.toHaveAttribute('data-clicked', 'true');
 });
 
-test('Mobile InputDate selects a day in the next virtualized month', async ({page, isMobile}) => {
+test('Mobile InputDate selects a day in the next virtualized month', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the real mobile-only Taiga UI calendar.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -231,7 +273,10 @@ test('Mobile InputDate selects a day in the next virtualized month', async ({pag
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Mobile InputDateRange selects across October and November in its own popup', async ({page, isMobile}) => {
+test('Mobile InputDateRange selects across October and November in its own popup', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the real mobile-only Taiga UI calendar.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -242,8 +287,10 @@ test('Mobile InputDateRange selects across October and November in its own popup
     await page.evaluate(() => {
         const unrelated = document.createElement('tui-mobile-calendar-dropdown');
         unrelated.dataset.testid = 'other-month-calendar';
-        unrelated.style.cssText = 'position:fixed;right:0;bottom:0;z-index:0;pointer-events:none;display:block';
-        unrelated.innerHTML = '<tui-mobile-calendar><div automation-id="tui-primitive-calendar-mobile__cell">2</div></tui-mobile-calendar>';
+        unrelated.style.cssText =
+            'position:fixed;right:0;bottom:0;z-index:0;pointer-events:none;display:block';
+        unrelated.innerHTML =
+            '<tui-mobile-calendar><div automation-id="tui-primitive-calendar-mobile__cell">2</div></tui-mobile-calendar>';
         unrelated.addEventListener('click', () => {
             unrelated.dataset.clicked = 'true';
         });
@@ -254,13 +301,17 @@ test('Mobile InputDateRange selects across October and November in its own popup
 
     await field.selectRangeAcrossNextMonth(30, 2);
 
-    await expect(page.getByTestId('mobile-date-range-full-model'))
-        .toHaveText(/2026-9-30:\s*2026-10-2/);
+    await expect(page.getByTestId('mobile-date-range-full-model')).toHaveText(
+        /2026-9-30:\s*2026-10-2/,
+    );
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
     await expect(unrelated).not.toHaveAttribute('data-clicked', 'true');
 });
 
-test('Mobile InputDateRange crosses the December to January year boundary', async ({page, isMobile}) => {
+test('Mobile InputDateRange crosses the December to January year boundary', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the real mobile-only Taiga UI calendar.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -272,22 +323,31 @@ test('Mobile InputDateRange crosses the December to January year boundary', asyn
 
     await field.selectRangeAcrossNextMonth(30, 2);
 
-    await expect(page.getByTestId('mobile-date-range-full-model'))
-        .toHaveText(/2026-11-30:\s*2027-0-2/);
+    await expect(page.getByTestId('mobile-date-range-full-model')).toHaveText(
+        /2026-11-30:\s*2027-0-2/,
+    );
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Mobile sheet dialog uses the Taiga UI service and overlay', async ({page, isMobile}) => {
+test('Mobile sheet dialog uses the Taiga UI service and overlay', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'Mobile sheet portal is tested with touch/mobile emulation');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
     await page.getByRole('button', {name: 'Open sheet dialog'}).tap();
 
-    await tuiSheetDialog(page.locator('tui-sheet-dialog')).expectSheet('Mobile sheet content');
+    await tuiSheetDialog(page.locator('tui-sheet-dialog')).expectSheet(
+        'Mobile sheet content',
+    );
     await expect(page.getByTestId('sheet-status')).toHaveText('open');
 });
 
-test('Mobile InputDate moves to the previous month and back after reopening', async ({page, isMobile}) => {
+test('Mobile InputDate moves to the previous month and back after reopening', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the real mobile-only Taiga UI calendar.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -305,7 +365,10 @@ test('Mobile InputDate moves to the previous month and back after reopening', as
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Mobile InputDateRange replaces a saved cross-month range in its start month', async ({page, isMobile}) => {
+test('Mobile InputDateRange replaces a saved cross-month range in its start month', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the real mobile-only Taiga UI calendar.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -314,18 +377,23 @@ test('Mobile InputDateRange replaces a saved cross-month range in its start mont
 
     await open.click();
     await field.selectRangeAcrossNextMonth(30, 2);
-    await expect(page.getByTestId('mobile-date-range-full-model'))
-        .toHaveText(/2026-9-30:\s*2026-10-2/);
+    await expect(page.getByTestId('mobile-date-range-full-model')).toHaveText(
+        /2026-9-30:\s*2026-10-2/,
+    );
 
     await open.click();
     await field.selectRange(20, 22);
 
-    await expect(page.getByTestId('mobile-date-range-full-model'))
-        .toHaveText(/2026-9-20:\s*2026-9-22/);
+    await expect(page.getByTestId('mobile-date-range-full-model')).toHaveText(
+        /2026-9-20:\s*2026-9-22/,
+    );
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Mobile InputDateRange replaces a saved cross-year range after reopening', async ({page, isMobile}) => {
+test('Mobile InputDateRange replaces a saved cross-year range after reopening', async ({
+    page,
+    isMobile,
+}) => {
     test.skip(!isMobile, 'This is the real mobile-only Taiga UI calendar.');
 
     await page.goto('/?fixture=remaining-mobile-overlays');
@@ -335,13 +403,15 @@ test('Mobile InputDateRange replaces a saved cross-year range after reopening', 
 
     await open.click();
     await field.selectRangeAcrossNextMonth(30, 2);
-    await expect(page.getByTestId('mobile-date-range-full-model'))
-        .toHaveText(/2026-11-30:\s*2027-0-2/);
+    await expect(page.getByTestId('mobile-date-range-full-model')).toHaveText(
+        /2026-11-30:\s*2027-0-2/,
+    );
 
     await open.click();
     await field.selectRangeAcrossNextMonth(29, 3);
 
-    await expect(page.getByTestId('mobile-date-range-full-model'))
-        .toHaveText(/2026-11-29:\s*2027-0-3/);
+    await expect(page.getByTestId('mobile-date-range-full-model')).toHaveText(
+        /2026-11-29:\s*2027-0-3/,
+    );
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
 });

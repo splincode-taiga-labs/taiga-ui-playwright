@@ -4,10 +4,14 @@ import {tuiComboBox, tuiDialog, tuiSelect} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', {name: 'Taiga UI Playwright integration fixture'})).toBeVisible();
+    await expect(
+        page.getByRole('heading', {name: 'Taiga UI Playwright integration fixture'}),
+    ).toBeVisible();
 });
 
-test('Select updates Angular FormControl through the Taiga UI dropdown', async ({page}) => {
+test('Select updates Angular FormControl through the Taiga UI dropdown', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
     await select.selectOption('Estonia');
 
@@ -48,7 +52,9 @@ test('Dialog close button dismisses the real dialog', async ({page}) => {
 });
 
 // The first field must never target the dropdown belonging to another field.
-test('ARIA controls scopes two real Taiga UI Select fields to different portals', async ({page}) => {
+test('ARIA controls scopes two real Taiga UI Select fields to different portals', async ({
+    page,
+}) => {
     const primary = tuiSelect(page.getByTestId('country-field'));
     const secondary = tuiSelect(page.getByTestId('secondary-country-field'));
 
@@ -86,12 +92,16 @@ test('Select handles detached and recreated Angular portal', async ({page}) => {
     await expect(page.getByTestId('country-model')).toHaveText('Estonia');
 });
 
-test('Select ignores an unrelated visible portal with a duplicate option', async ({page}) => {
+test('Select ignores an unrelated visible portal with a duplicate option', async ({
+    page,
+}) => {
     await page.evaluate(() => {
         const decoy = document.createElement('tui-dropdown');
         decoy.setAttribute('data-testid', 'unrelated-overlay');
-        decoy.innerHTML = '<tui-data-list><button tuiOption>Estonia</button></tui-data-list>';
-        decoy.style.cssText = 'display: block; position: fixed; right: 0; bottom: 0; z-index: 1;';
+        decoy.innerHTML =
+            '<tui-data-list><button tuiOption>Estonia</button></tui-data-list>';
+        decoy.style.cssText =
+            'display: block; position: fixed; right: 0; bottom: 0; z-index: 1;';
         document.body.appendChild(decoy);
     });
 
@@ -103,7 +113,9 @@ test('Select ignores an unrelated visible portal with a duplicate option', async
     await expect(page.getByTestId('unrelated-overlay')).toBeVisible();
 });
 
-test('Select handles exact labels with regexp characters in a real Taiga UI data list', async ({page}) => {
+test('Select handles exact labels with regexp characters in a real Taiga UI data list', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
     await select.selectOption('C++');
 
@@ -111,7 +123,9 @@ test('Select handles exact labels with regexp characters in a real Taiga UI data
     await expect(page.getByTestId('country-model')).toHaveText('C++');
 });
 
-test('Select matches the rendered label when the option has extra whitespace', async ({page}) => {
+test('Select matches the rendered label when the option has extra whitespace', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
 
     await select.open();
@@ -124,7 +138,9 @@ test('Select matches the rendered label when the option has extra whitespace', a
     await expect(page.getByTestId('country-model')).toHaveText('United Arab Emirates');
 });
 
-test('Select refuses a disabled option and preserves Angular FormControl', async ({page}) => {
+test('Select refuses a disabled option and preserves Angular FormControl', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('disabled-country-field'));
 
     await select.open();
@@ -136,7 +152,9 @@ test('Select refuses a disabled option and preserves Angular FormControl', async
     await expect(page.getByTestId('disabled-country-model')).toHaveText('Estonia');
 });
 
-test('Select lists visible option labels, including disabled options, in a real data list', async ({page}) => {
+test('Select lists visible option labels, including disabled options, in a real data list', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('disabled-country-field'));
 
     await select.open();
@@ -163,7 +181,9 @@ test('Select lists visible option labels, including disabled options, in a real 
     await expect(page.getByTestId('disabled-country-model')).toHaveText('C++');
 });
 
-test('Select keyboard navigation can select an option via native Playwright keys', async ({page}) => {
+test('Select keyboard navigation can select an option via native Playwright keys', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
 
     await select.open();
@@ -184,10 +204,14 @@ test('ComboBox handles empty filtering without selecting any option', async ({pa
     await combo.close();
 });
 
-test('ComboBox strict mode does not commit unmatched custom text on blur', async ({page}) => {
+test('ComboBox strict mode does not commit unmatched custom text on blur', async ({
+    page,
+}) => {
     const combo = tuiComboBox(page.getByTestId('city-field'));
     await combo.fill('Atlantis');
-    await page.getByRole('heading', {name: 'Taiga UI Playwright integration fixture'}).click();
+    await page
+        .getByRole('heading', {name: 'Taiga UI Playwright integration fixture'})
+        .click();
 
     await expect(page.getByTestId('city-model')).toHaveText('null');
 });
@@ -195,12 +219,16 @@ test('ComboBox strict mode does not commit unmatched custom text on blur', async
 test('ComboBox non-strict mode accepts text not present in the list', async ({page}) => {
     const combo = tuiComboBox(page.getByTestId('free-city-field'));
     await combo.fill('Atlantis');
-    await page.getByRole('heading', {name: 'Taiga UI Playwright integration fixture'}).click();
+    await page
+        .getByRole('heading', {name: 'Taiga UI Playwright integration fixture'})
+        .click();
 
     await expect(page.getByTestId('free-city-model')).toHaveText('Atlantis');
 });
 
-test('ComboBox waits for asynchronously loaded options before choosing', async ({page}) => {
+test('ComboBox waits for asynchronously loaded options before choosing', async ({
+    page,
+}) => {
     const combo = tuiComboBox(page.getByTestId('async-city-field'));
     await combo.fill('Os');
 
@@ -210,7 +238,9 @@ test('ComboBox waits for asynchronously loaded options before choosing', async (
     await expect(page.getByTestId('async-city-model')).toHaveText('Oslo');
 });
 
-test('Select Escape closes the real Taiga UI dropdown without changing the model', async ({page}) => {
+test('Select Escape closes the real Taiga UI dropdown without changing the model', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
 
     await select.open();
@@ -223,7 +253,9 @@ test('Select Escape closes the real Taiga UI dropdown without changing the model
     await expect(page.getByTestId('country-model')).toHaveText('Estonia');
 });
 
-test('Dialog can be reopened after the previous portal has been destroyed', async ({page}) => {
+test('Dialog can be reopened after the previous portal has been destroyed', async ({
+    page,
+}) => {
     const button = page.getByRole('button', {name: 'Open dialog'});
     const dialog = tuiDialog(page.locator('tui-dialog'));
 
@@ -247,7 +279,9 @@ test('Dialog Escape dismisses the real portal', async ({page}) => {
     await expect(page.getByTestId('dialog-model')).toHaveText('closed');
 });
 
-test('Non-closable dialog fails with a useful error and is not dismissed by Escape', async ({page}) => {
+test('Non-closable dialog fails with a useful error and is not dismissed by Escape', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open locked dialog'}).click();
     const dialog = tuiDialog(page.locator('tui-dialog'));
 
@@ -271,7 +305,9 @@ test('Dismissible dialog without a close button closes via Escape', async ({page
     await expect(page.getByTestId('dialog-model')).toHaveText('closed');
 });
 
-test('Dialog close waits for async closable guard and exit animations', async ({page}) => {
+test('Dialog close waits for async closable guard and exit animations', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open guarded dialog'}).click();
     const dialog = tuiDialog(page.locator('tui-dialog'));
 

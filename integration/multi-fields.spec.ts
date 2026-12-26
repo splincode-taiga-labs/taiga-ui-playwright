@@ -1,22 +1,34 @@
 import {expect, test} from '@playwright/test';
-import {tuiDialog, tuiInputDateMulti, tuiInputRange, tuiMultiSelect} from '../src/index.js';
+import {
+    tuiDialog,
+    tuiInputDateMulti,
+    tuiInputRange,
+    tuiMultiSelect,
+} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
     await expect(page.getByTestId('multi-fields')).toBeVisible();
 });
 
-test('MultiSelect chooses two values through its owned portal and updates Angular FormControl', async ({page}) => {
+test('MultiSelect chooses two values through its owned portal and updates Angular FormControl', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-field'));
     await multi.selectOption('Estonia');
     await expect(page.getByTestId('multi-select-model')).toHaveText('Estonia');
     await multi.selectOption('Latvia');
     await expect(page.getByTestId('multi-select-model')).toHaveText('Estonia,Latvia');
     await expect(multi.chips).toHaveCount(2);
-    expect((await multi.selectedLabels()).map(s => s.trim())).toEqual(['Estonia', 'Latvia']);
+    expect((await multi.selectedLabels()).map((s) => s.trim())).toEqual([
+        'Estonia',
+        'Latvia',
+    ]);
 });
 
-test('MultiSelect rejects non-existent options without changing the model', async ({page}) => {
+test('MultiSelect rejects non-existent options without changing the model', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-field'));
     await multi.selectOption('Austria');
     await expect(page.getByTestId('multi-select-model')).toHaveText('Austria');
@@ -24,7 +36,9 @@ test('MultiSelect rejects non-existent options without changing the model', asyn
     await expect(page.getByTestId('multi-select-model')).toHaveText('Austria');
 });
 
-test('InputDateMulti selects several distinct calendar days into its Angular array model', async ({page}) => {
+test('InputDateMulti selects several distinct calendar days into its Angular array model', async ({
+    page,
+}) => {
     const dates = tuiInputDateMulti(page.getByTestId('date-multi-field'));
     await expect(page.getByTestId('date-multi-model')).toHaveText('15');
     await dates.toggleDay(17);
@@ -35,21 +49,26 @@ test('InputDateMulti selects several distinct calendar days into its Angular arr
     await expect(dates.toggleDay(0)).rejects.toThrow(/from 1 through 31/);
 });
 
-test('MultiSelect keeps its already-open dropdown separate from an unrelated matching portal', async ({page}) => {
+test('MultiSelect keeps its already-open dropdown separate from an unrelated matching portal', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-field'));
 
     await multi.input.click();
     await expect(multi.input).toHaveAttribute('aria-expanded', 'true');
     const id = await multi.input.getAttribute('aria-controls');
     expect(id).toBeTruthy();
-    const owned = page.locator('tui-dropdown:visible').and(page.locator('[id=' + JSON.stringify(id) + ']'));
+    const owned = page
+        .locator('tui-dropdown:visible')
+        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
     await expect(owned).toBeVisible();
 
     await page.evaluate(() => {
         const decoy = document.createElement('tui-dropdown');
         decoy.dataset.testid = 'unrelated-multi-dropdown';
         decoy.style.cssText = 'position:fixed;right:0;bottom:0;z-index:0;display:block';
-        decoy.innerHTML = '<tui-data-list><button tuiOption type="button">Estonia</button></tui-data-list>';
+        decoy.innerHTML =
+            '<tui-data-list><button tuiOption type="button">Estonia</button></tui-data-list>';
         decoy.querySelector('button')?.addEventListener('click', () => {
             decoy.dataset.selected = 'true';
         });
@@ -72,14 +91,18 @@ test('MultiSelect keeps its already-open dropdown separate from an unrelated mat
     await expect(unrelated).not.toHaveAttribute('data-selected', 'true');
 });
 
-test('InputDateMulti reopens its calendar while an unrelated matching day stays untouched', async ({page}) => {
+test('InputDateMulti reopens its calendar while an unrelated matching day stays untouched', async ({
+    page,
+}) => {
     const dates = tuiInputDateMulti(page.getByTestId('date-multi-field'));
 
     await dates.input.click();
     await expect(dates.input).toHaveAttribute('aria-expanded', 'true');
     const id = await dates.input.getAttribute('aria-controls');
     expect(id).toBeTruthy();
-    const owned = page.locator('tui-dropdown:visible').and(page.locator('[id=' + JSON.stringify(id) + ']'));
+    const owned = page
+        .locator('tui-dropdown:visible')
+        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
     await expect(owned).toBeVisible();
 
     await page.evaluate(() => {
@@ -110,7 +133,9 @@ test('InputDateMulti reopens its calendar while an unrelated matching day stays 
     await expect(unrelated).not.toHaveAttribute('data-selected', 'true');
 });
 
-test('InputRange edits both numeric bounds and synchronizes its slider', async ({page}) => {
+test('InputRange edits both numeric bounds and synchronizes its slider', async ({
+    page,
+}) => {
     const range = tuiInputRange(page.getByTestId('input-range-field'));
     await expect(page.getByTestId('input-range-model')).toHaveText('20,60');
     await range.setStart(30);
@@ -121,21 +146,29 @@ test('InputRange edits both numeric bounds and synchronizes its slider', async (
     await expect(range.setStart(Number.NaN)).rejects.toThrow(/finite number/);
 });
 
-
-test('MultiSelect selects all from a mixed group and preserves an already selected group', async ({page}) => {
+test('MultiSelect selects all from a mixed group and preserves an already selected group', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-all-field'));
     const model = page.getByTestId('multi-select-all-model');
 
-    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'false');
+    await expect(await multi.getSelectAllOption()).toHaveAttribute(
+        'aria-checked',
+        'false',
+    );
     await multi.selectOption('Estonia');
     await expect(model).toHaveText('Estonia');
-    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'mixed');
+    await expect(await multi.getSelectAllOption()).toHaveAttribute(
+        'aria-checked',
+        'mixed',
+    );
 
     await page.evaluate(() => {
         const decoy = document.createElement('tui-dropdown');
         decoy.dataset.testid = 'unrelated-select-all';
         decoy.style.cssText = 'position:fixed;right:0;bottom:0;z-index:0;display:block';
-        decoy.innerHTML = '<tui-opt-group tuiMultiSelectGroup><button tuiOption aria-checked="mixed">Select all</button></tui-opt-group>';
+        decoy.innerHTML =
+            '<tui-opt-group tuiMultiSelectGroup><button tuiOption aria-checked="mixed">Select all</button></tui-opt-group>';
         decoy.querySelector('button')?.addEventListener('click', () => {
             decoy.dataset.selected = 'true';
         });
@@ -147,24 +180,38 @@ test('MultiSelect selects all from a mixed group and preserves an already select
     await multi.selectAll();
     await expect(unrelated).not.toHaveAttribute('data-selected', 'true');
     await expect(multi.chips).toHaveCount(3);
-    expect((await multi.selectedLabels()).map(label => label.trim()).sort())
-        .toEqual(['Austria', 'Estonia', 'Latvia']);
-    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'true');
+    expect((await multi.selectedLabels()).map((label) => label.trim()).sort()).toEqual([
+        'Austria',
+        'Estonia',
+        'Latvia',
+    ]);
+    await expect(await multi.getSelectAllOption()).toHaveAttribute(
+        'aria-checked',
+        'true',
+    );
 
     await multi.selectAll();
     await expect(multi.chips).toHaveCount(3);
-    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'true');
+    await expect(await multi.getSelectAllOption()).toHaveAttribute(
+        'aria-checked',
+        'true',
+    );
 
     await (await multi.getSelectAllOption()).click();
     await expect(model).toHaveText('');
     await expect(multi.chips).toHaveCount(0);
-    await expect(await multi.getSelectAllOption()).toHaveAttribute('aria-checked', 'false');
+    await expect(await multi.getSelectAllOption()).toHaveAttribute(
+        'aria-checked',
+        'false',
+    );
 
     await multi.selectAll();
     await expect(model).toHaveText('Austria,Estonia,Latvia');
 });
 
-test('MultiSelect can add several values, remove one and clear after the portal remounts', async ({page}) => {
+test('MultiSelect can add several values, remove one and clear after the portal remounts', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-field'));
     const model = page.getByTestId('multi-select-model');
 
@@ -182,7 +229,9 @@ test('MultiSelect can add several values, remove one and clear after the portal 
     await expect(model).toBeEmpty();
 });
 
-test('MultiSelect selects one named group and skips its disabled options', async ({page}) => {
+test('MultiSelect selects one named group and skips its disabled options', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-named-field'));
     const model = page.getByTestId('multi-select-named-model');
 
@@ -198,14 +247,18 @@ test('MultiSelect selects one named group and skips its disabled options', async
     await expect(model).toHaveText('Latvia,Austria,Estonia');
 });
 
-test('MultiSelect rejects equivalent group labels before changing the Angular model', async ({page}) => {
+test('MultiSelect rejects equivalent group labels before changing the Angular model', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-named-field'));
     const model = page.getByTestId('multi-select-named-model');
 
     await multi.selectOption('Latvia');
     await expect(model).toHaveText('Latvia');
 
-    const failure = await multi.selectGroup('Ambiguous labels').catch((error: unknown) => error);
+    const failure = await multi
+        .selectGroup('Ambiguous labels')
+        .catch((error: unknown) => error);
 
     await expect(model).toHaveText('Latvia', {timeout: 1000});
     await expect(multi.chips).toHaveCount(1);
@@ -213,20 +266,30 @@ test('MultiSelect rejects equivalent group labels before changing the Angular mo
     expect(String(failure)).toContain('contains duplicate option labels');
 });
 
-test('MultiSelect waits for asynchronously loaded options from its own dropdown', async ({page}) => {
+test('MultiSelect waits for asynchronously loaded options from its own dropdown', async ({
+    page,
+}) => {
     const multi = tuiMultiSelect(page.getByTestId('multi-select-async-field'));
 
     await multi.selectOptions(['Estonia', 'Latvia']);
-    await expect(page.getByTestId('multi-select-async-model')).toHaveText('Estonia,Latvia');
+    await expect(page.getByTestId('multi-select-async-model')).toHaveText(
+        'Estonia,Latvia',
+    );
 });
 
-test('MultiSelect in a nested dialog preserves the parent dialog and restores focus', async ({page}) => {
+test('MultiSelect in a nested dialog preserves the parent dialog and restores focus', async ({
+    page,
+}) => {
     const trigger = page.getByRole('button', {name: 'Open countries dialog'});
     const nestedTrigger = page.getByRole('button', {name: 'Open nested dialog'});
     await trigger.click();
     await nestedTrigger.click();
 
-    const child = tuiDialog(page.locator('tui-dialog').filter({has: page.getByTestId('multi-select-dialog-field')}));
+    const child = tuiDialog(
+        page
+            .locator('tui-dialog')
+            .filter({has: page.getByTestId('multi-select-dialog-field')}),
+    );
     const multi = tuiMultiSelect(child.host.getByTestId('multi-select-dialog-field'));
     await expect(child.title).toHaveText('Edit countries');
     await multi.selectOption('Latvia');

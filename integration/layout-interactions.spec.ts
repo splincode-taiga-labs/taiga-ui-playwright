@@ -34,7 +34,9 @@ test('Title changes its Taiga typography variant dynamically', async ({page}) =>
     await title.expectSize('s');
 });
 
-test('ItemsWithMore hides excess children and reacts to changed itemsLimit', async ({page}) => {
+test('ItemsWithMore hides excess children and reacts to changed itemsLimit', async ({
+    page,
+}) => {
     const items = tuiItemsWithMore(page.getByTestId('overflow-widget'));
     await items.expectVisibleItems(['Alpha', 'Beta']);
     await items.expectOverflow(3);
@@ -46,7 +48,9 @@ test('ItemsWithMore hides excess children and reacts to changed itemsLimit', asy
     await items.expectOverflow(0);
 });
 
-test('Tiles reorder through a drag handle and update the bound order Map', async ({page}) => {
+test('Tiles reorder through a drag handle and update the bound order Map', async ({
+    page,
+}) => {
     const tiles = tuiTiles(page.getByTestId('tiles-widget'));
     await expect(tiles.tiles).toHaveCount(3);
     await expect(page.getByTestId('tile-order')).toHaveText('0,1,2');

@@ -5,9 +5,9 @@ import {tuiDialog} from '../src/index.js';
 test('scopes actions to the dialog and closes via tuiButtonX', async ({page}) => {
     await page.setContent(
         '<tui-dialog><header><hgroup><h2>Review changes</h2></hgroup></header>' +
-        '<button tuiButtonX onclick="this.closest(\'tui-dialog\').hidden=true">Close</button>' +
-        '<button onclick="document.body.dataset.saved=\'yes\'">Save</button></tui-dialog>' +
-        '<button>Save</button>',
+            '<button tuiButtonX onclick="this.closest(\'tui-dialog\').hidden=true">Close</button>' +
+            '<button onclick="document.body.dataset.saved=\'yes\'">Save</button></tui-dialog>' +
+            '<button>Save</button>',
     );
 
     const dialog = tuiDialog(page.locator('tui-dialog'));
@@ -28,18 +28,24 @@ test('non-closable dialog does not expose a close action', async ({page}) => {
     await expect(dialog.close()).rejects.toThrow(/closable: false/);
 });
 
-test('disabled actions remain disabled and cannot be clicked implicitly', async ({page}) => {
-    await page.setContent('<tui-dialog><header><h2>Review</h2></header><button disabled>Save</button></tui-dialog>');
+test('disabled actions remain disabled and cannot be clicked implicitly', async ({
+    page,
+}) => {
+    await page.setContent(
+        '<tui-dialog><header><h2>Review</h2></header><button disabled>Save</button></tui-dialog>',
+    );
     const dialog = tuiDialog(page.locator('tui-dialog'));
 
     await expect(dialog.button('Save')).toBeDisabled();
     await expect(dialog.closeButton).toHaveCount(0);
 });
 
-test('dialog helper uses its host Locator to isolate actions across portals', async ({page}) => {
+test('dialog helper uses its host Locator to isolate actions across portals', async ({
+    page,
+}) => {
     await page.setContent(
         '<tui-dialog data-testid="first"><header><h2>First</h2></header><button>Save</button></tui-dialog>' +
-        '<tui-dialog data-testid="second"><header><h2>Second</h2></header><button>Save</button></tui-dialog>'
+            '<tui-dialog data-testid="second"><header><h2>Second</h2></header><button>Save</button></tui-dialog>',
     );
     const first = tuiDialog(page.getByTestId('first'));
     const second = tuiDialog(page.getByTestId('second'));

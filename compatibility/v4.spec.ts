@@ -4,22 +4,83 @@ import {expect, test} from '@playwright/test';
 import {packageApi} from './api';
 
 const {
-    tuiButton, tuiSelect, tuiComboBox, tuiCheckbox, tuiRadio, tuiSwitch,
-    tuiTabs, tuiSegmented, tuiTextarea, tuiPagination, tuiStepper, tuiInputNumber,
-    tuiLink, tuiBadge, tuiChip, tuiBadgeNotification, tuiLike, tuiProgress,
-    tuiLoader, tuiExpand, tuiAvatar, tuiTextfield, tuiCalendar, tuiInputDate, tuiMultiSelect, tuiDialog,
-    tuiAccordion, tuiRating, tuiBreadcrumbs, tuiInputTime, tuiInputPhone, tuiInputSlider,
-    tuiInputDateRange, tuiInputDateMulti, tuiInputMonth,
-    tuiInputMonthRange, tuiInputDateTime, tuiInputYear,
-    tuiInputRange, tuiInputChip, tuiInputPin,
-    tuiInputColor, tuiInputInline, tuiCalendarMonth,
-    tuiCounter, tuiRadioList, tuiSlider, tuiRange,
-    tuiCalendarRange, tuiSpinButton, tuiPager, tuiDataListWrapper,
-    tuiDataList, tuiScrollbar, tuiCarousel, tuiLineClamp,
-    tuiError, tuiFilter, tuiBlock, tuiPulse,
-    tuiNotification, tuiBadgedContent, tuiButtonLoading, tuiStatus,
-    tuiIcon, tuiLabel, tuiFiles, tuiTree, tuiComment, tuiMessage, tuiRoot, tuiCompass,
-    tuiPin, tuiSlides, tuiShrinkWrap, tuiElasticContainer, tuiFloatingContainer,
+    tuiButton,
+    tuiSelect,
+    tuiComboBox,
+    tuiCheckbox,
+    tuiRadio,
+    tuiSwitch,
+    tuiTabs,
+    tuiSegmented,
+    tuiTextarea,
+    tuiPagination,
+    tuiStepper,
+    tuiInputNumber,
+    tuiLink,
+    tuiBadge,
+    tuiChip,
+    tuiBadgeNotification,
+    tuiLike,
+    tuiProgress,
+    tuiLoader,
+    tuiExpand,
+    tuiAvatar,
+    tuiTextfield,
+    tuiCalendar,
+    tuiInputDate,
+    tuiMultiSelect,
+    tuiDialog,
+    tuiAccordion,
+    tuiRating,
+    tuiBreadcrumbs,
+    tuiInputTime,
+    tuiInputPhone,
+    tuiInputSlider,
+    tuiInputDateRange,
+    tuiInputDateMulti,
+    tuiInputMonth,
+    tuiInputMonthRange,
+    tuiInputDateTime,
+    tuiInputYear,
+    tuiInputRange,
+    tuiInputChip,
+    tuiInputPin,
+    tuiInputColor,
+    tuiInputInline,
+    tuiCalendarMonth,
+    tuiCounter,
+    tuiRadioList,
+    tuiSlider,
+    tuiRange,
+    tuiCalendarRange,
+    tuiSpinButton,
+    tuiPager,
+    tuiDataListWrapper,
+    tuiDataList,
+    tuiScrollbar,
+    tuiCarousel,
+    tuiLineClamp,
+    tuiError,
+    tuiFilter,
+    tuiBlock,
+    tuiPulse,
+    tuiNotification,
+    tuiBadgedContent,
+    tuiButtonLoading,
+    tuiStatus,
+    tuiIcon,
+    tuiLabel,
+    tuiFiles,
+    tuiTree,
+    tuiComment,
+    tuiMessage,
+    tuiRoot,
+    tuiCompass,
+    tuiPin,
+    tuiSlides,
+    tuiShrinkWrap,
+    tuiElasticContainer,
+    tuiFloatingContainer,
     tuiAlert,
     tuiFullscreen,
     tuiTiles,
@@ -58,7 +119,8 @@ const {
     tuiNavigation,
     tuiSearch,
     tuiInternationalPhone,
-    tuiDrawer, tuiPush,
+    tuiDrawer,
+    tuiPush,
     tuiItemsWithMore,
     tuiActionBar,
 } = await packageApi('./v4');
@@ -104,7 +166,9 @@ test('Select lists visible labels through the packed v4 entrypoint', async ({pag
     await expect(page.getByTestId('country-model')).toHaveText('Austria');
 });
 
-test('Select can change the selected option without retaining stale v4 form state', async ({page}) => {
+test('Select can change the selected option without retaining stale v4 form state', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
 
     await select.selectOption('Estonia');
@@ -123,7 +187,6 @@ test('ComboBox updates FormControl via a v4 dropdown', async ({page}) => {
     await expect(page.getByTestId('city-model')).toHaveText('Tallinn');
 });
 
-
 test('Checkbox updates a real v4 Angular form control', async ({page}) => {
     const checkbox = tuiCheckbox(page.getByTestId('checkbox'));
     await checkbox.check();
@@ -132,7 +195,9 @@ test('Checkbox updates a real v4 Angular form control', async ({page}) => {
     await expect(page.getByTestId('checkbox-model')).toHaveText('false');
 });
 
-test('Checkbox supports keyboard toggling while keeping the v4 form value in sync', async ({page}) => {
+test('Checkbox supports keyboard toggling while keeping the v4 form value in sync', async ({
+    page,
+}) => {
     const checkbox = tuiCheckbox(page.getByTestId('checkbox'));
     await checkbox.host.focus();
     await page.keyboard.press('Space');
@@ -182,7 +247,6 @@ test('InputNumber fills the real v4 textfield', async ({page}) => {
     await input.fill('42');
     await expect(page.getByTestId('number-model')).toHaveText('42');
 });
-
 
 test('Link follows an anchor in the v4 Angular demo', async ({page}) => {
     const link = tuiLink(page.getByTestId('link'));
@@ -254,7 +318,6 @@ test('Textfield harness focuses the real v4 input', async ({page}) => {
     await expect(field.input).toHaveAttribute('tuiInputNumber', '');
 });
 
-
 test('Calendar updates TuiDay through the packaged v4 harness', async ({page}) => {
     const calendar = tuiCalendar(page.getByTestId('v4-calendar'));
     await calendar.selectDay(20);
@@ -274,7 +337,10 @@ test('MultiSelect selects two options in a real v4 form', async ({page}) => {
     await expect(page.getByTestId('v4-multi-model')).toHaveText('Estonia');
     await multi.selectOption('Latvia');
     await expect(page.getByTestId('v4-multi-model')).toHaveText('Estonia,Latvia');
-    expect((await multi.selectedLabels()).map((x) => x.trim())).toEqual(['Estonia', 'Latvia']);
+    expect((await multi.selectedLabels()).map((x) => x.trim())).toEqual([
+        'Estonia',
+        'Latvia',
+    ]);
 });
 
 test('Dialog confirms a real v4 portal', async ({page}) => {
@@ -293,7 +359,9 @@ test('Dialog closes through its v4-specific close control', async ({page}) => {
     await expect(page.getByTestId('v4-dialog-model')).toHaveText('closed');
 });
 
-test('Dialog can reopen after being closed in the same v4 Angular session', async ({page}) => {
+test('Dialog can reopen after being closed in the same v4 Angular session', async ({
+    page,
+}) => {
     const open = page.getByRole('button', {name: 'Open v4 dialog'});
     const dialog = tuiDialog(page.locator('tui-dialog'));
 
@@ -325,7 +393,9 @@ test('Accordion opens, closes and coordinates real v4 panels', async ({page}) =>
     await expect(page.getByTestId('v4-accordion-model')).toHaveText('false / false');
 });
 
-test('Rating updates a v4 numeric FormControl with keyboard navigation', async ({page}) => {
+test('Rating updates a v4 numeric FormControl with keyboard navigation', async ({
+    page,
+}) => {
     const rating = tuiRating(page.getByTestId('v4-rating'));
     await rating.rate(4);
     expect(await rating.value()).toBe(4);
@@ -346,21 +416,29 @@ test('InputTime writes a real TuiTime to the Angular FormControl', async ({page}
     await expect(page.getByTestId('v4-time-model')).toHaveText('13:45');
 });
 
-test('InputPhone normalizes a full number into its Angular FormControl', async ({page}) => {
+test('InputPhone normalizes a full number into its Angular FormControl', async ({
+    page,
+}) => {
     const phone = tuiInputPhone(page.getByTestId('v4-phone-field'));
     await phone.fill('+1 212 555-0123');
     await expect(page.getByTestId('v4-phone-model')).toHaveText('+12125550123');
 });
 
-test('InputSlider synchronizes the textfield, slider and Angular FormControl', async ({page}) => {
+test('InputSlider synchronizes the textfield, slider and Angular FormControl', async ({
+    page,
+}) => {
     const slider = tuiInputSlider(page.getByTestId('v4-slider-field'));
     await slider.fill('42');
     await slider.input.press('Tab');
     await expect(page.getByTestId('v4-slider-model')).toHaveText('42');
-    await expect(page.getByTestId('v4-slider-field').locator('input[tuiSlider]')).toHaveValue('42');
+    await expect(
+        page.getByTestId('v4-slider-field').locator('input[tuiSlider]'),
+    ).toHaveValue('42');
 });
 
-test('InputDateRange selects a real TuiDayRange via the owned v4 calendar', async ({page}) => {
+test('InputDateRange selects a real TuiDayRange via the owned v4 calendar', async ({
+    page,
+}) => {
     const range = tuiInputDateRange(page.getByTestId('v4-date-range-field'));
     await range.selectRange(20, 22);
     await expect(page.getByTestId('v4-date-range-model')).toHaveText('20-22');
@@ -389,7 +467,9 @@ test('InputMonthRange selects two months in the real v4 FormControl', async ({pa
     await expect(range.input).not.toHaveValue('');
 });
 
-test('InputDateTime changes the day without losing the time in the v4 FormControl', async ({page}) => {
+test('InputDateTime changes the day without losing the time in the v4 FormControl', async ({
+    page,
+}) => {
     const dateTime = tuiInputDateTime(page.getByTestId('v4-date-time-field'));
     await dateTime.selectDay(22);
     await expect(page.getByTestId('v4-date-time-model')).toHaveText('2026-0-22 13:45');
@@ -414,17 +494,23 @@ test('InputRange updates both numbers and the real v4 FormControl', async ({page
 test('InputChip adds and removes a real v4 chip in the FormControl', async ({page}) => {
     const chips = tuiInputChip(page.getByTestId('v4-input-chip-field'));
     await chips.add('Playwright');
-    await expect(page.getByTestId('v4-input-chip-model')).toHaveText('Angular,Playwright');
+    await expect(page.getByTestId('v4-input-chip-model')).toHaveText(
+        'Angular,Playwright',
+    );
     await chips.remove('Playwright');
     await expect(page.getByTestId('v4-input-chip-model')).toHaveText('Angular');
 });
 
-test('InputPin enters four digits and updates the real v4 FormControl', async ({page}) => {
+test('InputPin enters four digits and updates the real v4 FormControl', async ({
+    page,
+}) => {
     const pin = tuiInputPin(page.getByTestId('v4-input-pin-field'));
     await pin.fill('1234');
     await expect(pin.input).toHaveValue('1234');
     await expect(page.getByTestId('v4-input-pin-model')).toHaveText('1234');
-    await expect(page.getByTestId('v4-input-pin-field').locator('.t-value_filled')).toHaveCount(4);
+    await expect(
+        page.getByTestId('v4-input-pin-field').locator('.t-value_filled'),
+    ).toHaveCount(4);
 });
 
 test('InputColor writes a HEX value to a real v4 Angular FormControl', async ({page}) => {
@@ -434,7 +520,9 @@ test('InputColor writes a HEX value to a real v4 Angular FormControl', async ({p
     await expect(page.getByTestId('v4-color-model')).toHaveText('#800000');
 });
 
-test('InputInline updates the real v4 FormControl and mirrors its value', async ({page}) => {
+test('InputInline updates the real v4 FormControl and mirrors its value', async ({
+    page,
+}) => {
     const inline = tuiInputInline(page.getByTestId('v4-inline-field'));
     await inline.fill('Updated title');
     await expect(page.getByTestId('v4-inline-model')).toHaveText('Updated title');
@@ -447,7 +535,9 @@ test('CalendarMonth selects a real v4 month and emits monthClick', async ({page}
     await expect(calendar.month(3)).toHaveAttribute('data-range', 'active');
 });
 
-test('Counter increments, disables at max and decrements the v4 FormControl', async ({page}) => {
+test('Counter increments, disables at max and decrements the v4 FormControl', async ({
+    page,
+}) => {
     const counter = tuiCounter(page.getByTestId('v4-counter'));
     await counter.increase();
     await expect(page.getByTestId('v4-counter-model')).toHaveText('3');
@@ -483,13 +573,19 @@ test('Range adjusts both thumbs and writes the tuple v4 FormControl', async ({pa
     await expect(range.end).toHaveValue('7');
 });
 
-test('CalendarRange selects a real v4 date range and emits the selected days', async ({page}) => {
+test('CalendarRange selects a real v4 date range and emits the selected days', async ({
+    page,
+}) => {
     const calendar = tuiCalendarRange(page.getByTestId('v4-standalone-calendar-range'));
     await calendar.selectRange(10, 12);
-    await expect(page.getByTestId('v4-standalone-calendar-range-model')).toHaveText('10-12');
+    await expect(page.getByTestId('v4-standalone-calendar-range-model')).toHaveText(
+        '10-12',
+    );
 });
 
-test('SpinButton handles arrow navigation, clicks and disabled bounds on v4', async ({page}) => {
+test('SpinButton handles arrow navigation, clicks and disabled bounds on v4', async ({
+    page,
+}) => {
     const spin = tuiSpinButton(page.getByTestId('v4-spin-button'));
     await expect(spin.previous).toHaveClass(/t-button_hidden/);
     await spin.increase();
@@ -511,7 +607,9 @@ test('Pager tracks the Angular index and its active visual marker', async ({page
     await pager.expectIndex(0);
 });
 
-test('DataListWrapper selects a real v4 option and renders its loading state', async ({page}) => {
+test('DataListWrapper selects a real v4 option and renders its loading state', async ({
+    page,
+}) => {
     const list = tuiDataListWrapper(page.getByTestId('v4-data-list-wrapper'));
     await expect(list.options).toHaveCount(3);
     await list.selectOption('Blue');
@@ -539,7 +637,9 @@ test('Scrollbar scrolls its actual v4 host to both ends', async ({page}) => {
     expect(await scrollbar.scrollOffset()).toBe(0);
 });
 
-test('Carousel changes the v4 Angular index on horizontal wheel navigation', async ({page}) => {
+test('Carousel changes the v4 Angular index on horizontal wheel navigation', async ({
+    page,
+}) => {
     const carousel = tuiCarousel(page.getByTestId('v4-carousel'));
     await expect(carousel.slide('Alpha slide')).toBeEnabled();
     await carousel.moveNext();
@@ -560,7 +660,9 @@ test('LineClamp changes visible height while retaining real v4 text', async ({pa
     await expect(page.getByTestId('v4-line-clamp-model')).toHaveText('3');
 });
 
-test('Error shows and clears the v4 validation message and Angular signal', async ({page}) => {
+test('Error shows and clears the v4 validation message and Angular signal', async ({
+    page,
+}) => {
     const error = tuiError(page.getByTestId('v4-error'));
     await error.expectCleared();
     await page.getByRole('button', {name: 'Show v4 error'}).click();
@@ -609,7 +711,9 @@ test('Notification changes real v4 appearance and size', async ({page}) => {
     await expect(notification.host).toContainText('Updates are available');
 });
 
-test('BadgedContent updates its top badge and removes the bottom slot on v4', async ({page}) => {
+test('BadgedContent updates its top badge and removes the bottom slot on v4', async ({
+    page,
+}) => {
     const badged = tuiBadgedContent(page.getByTestId('v4-badged-content'));
     await badged.expectBadge('top', '2');
     await badged.expectBadge('bottom', '5');
@@ -620,7 +724,9 @@ test('BadgedContent updates its top badge and removes the bottom slot on v4', as
     await badged.expectBadge('top', '7');
 });
 
-test('ButtonLoading blocks v4 clicks while loading, then allows a click', async ({page}) => {
+test('ButtonLoading blocks v4 clicks while loading, then allows a click', async ({
+    page,
+}) => {
     const button = tuiButtonLoading(page.getByTestId('v4-button-loading'));
     await button.expectLoading();
     await button.host.click({force: true});
@@ -630,7 +736,9 @@ test('ButtonLoading blocks v4 clicks while loading, then allows a click', async 
     await expect(page.getByTestId('v4-button-loading-model')).toHaveText('1');
 });
 
-test('Status updates the real v4 CSS custom property from an Angular signal', async ({page}) => {
+test('Status updates the real v4 CSS custom property from an Angular signal', async ({
+    page,
+}) => {
     const status = tuiStatus(page.getByTestId('v4-status'));
     await status.expectColor('#007a00');
     await page.getByRole('button', {name: 'Set v4 status red'}).click();
@@ -648,7 +756,9 @@ test('Icon resolves and changes the actual Taiga UI v4 SVG resource', async ({pa
     await expect(page.getByTestId('v4-icon-model')).toHaveText('@tui.check');
 });
 
-test('Label associates the native input and updates its v4 Angular form', async ({page}) => {
+test('Label associates the native input and updates its v4 Angular form', async ({
+    page,
+}) => {
     const label = tuiLabel(page.getByTestId('v4-label'));
     await label.expectOrientation('horizontal');
     await label.focusInput();
@@ -657,13 +767,17 @@ test('Label associates the native input and updates its v4 Angular form', async 
     await expect(page.getByTestId('v4-label-model')).toHaveText('Ada');
 });
 
-test('Root bootstraps content and popup portals in the real v4 Angular fixture', async ({page}) => {
+test('Root bootstraps content and popup portals in the real v4 Angular fixture', async ({
+    page,
+}) => {
     const root = tuiRoot(page.locator('tui-root'));
     await root.expectBootstrapped();
     await expect(root.host).toHaveAttribute('tuiRootV', /^4\./);
 });
 
-test('Alert renders a real v4 popup and dismisses it via its close action', async ({page}) => {
+test('Alert renders a real v4 popup and dismisses it via its close action', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Show v4 alert'}).click();
     const alert = tuiAlert(page.locator('tui-alert').last());
     await alert.expectAlert('Saved successfully');
@@ -672,19 +786,27 @@ test('Alert renders a real v4 popup and dismisses it via its close action', asyn
     await expect(page.locator('tui-alert')).toHaveCount(0);
 });
 
-test('Fullscreen enters and exits the native browser fullscreen state', async ({page}) => {
+test('Fullscreen enters and exits the native browser fullscreen state', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 fullscreen'}).click();
     const fullscreen = tuiFullscreen(page.getByTestId('v4-fullscreen'));
     await fullscreen.expectRoot();
     await fullscreen.host.getByRole('button', {name: 'Enter v4 fullscreen'}).click();
-    await expect.poll(() => page.evaluate(() => document.fullscreenElement?.tagName.toLowerCase())).toBe('tui-root');
+    await expect
+        .poll(() =>
+            page.evaluate(() => document.fullscreenElement?.tagName.toLowerCase()),
+        )
+        .toBe('tui-root');
     await expect(page.getByTestId('v4-fullscreen-model')).toHaveText('true');
     await fullscreen.host.getByRole('button', {name: 'Leave v4 fullscreen'}).click();
     await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
     await expect(page.getByTestId('v4-fullscreen-model')).toHaveText('false');
 });
 
-test('Tiles reorders real v4 projected tile components by pointer drag', async ({page}) => {
+test('Tiles reorders real v4 projected tile components by pointer drag', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 tiles'}).click();
     const tiles = tuiTiles(page.getByTestId('v4-tiles'));
     await expect(tiles.tiles).toHaveCount(3);
@@ -694,7 +816,9 @@ test('Tiles reorders real v4 projected tile components by pointer drag', async (
     await expect(page.getByTestId('v4-tiles-model')).toHaveText('2/0/1');
 });
 
-test('TablePagination updates the v4 page and size via native navigation controls', async ({page}) => {
+test('TablePagination updates the v4 page and size via native navigation controls', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 table pagination'}).click();
     const pagination = tuiTablePagination(page.getByTestId('v4-table-pagination'));
     await pagination.expectRange(1, 10);
@@ -705,29 +829,40 @@ test('TablePagination updates the v4 page and size via native navigation control
     await pagination.nextPage();
     await pagination.expectRange(21, 25);
     await expect(page.getByTestId('v4-table-pagination-model')).toHaveText('2 / 10');
-    await expect(pagination.host.locator('button.t-button:not(.t-button_back)')).toBeDisabled();
+    await expect(
+        pagination.host.locator('button.t-button:not(.t-button_back)'),
+    ).toBeDisabled();
     await pagination.host.locator('button.t-button_back').click();
     await pagination.expectRange(11, 20);
     await expect(page.getByTestId('v4-table-pagination-model')).toHaveText('1 / 10');
 });
 
-test('Reorder toggles enabled items and moves rows through real v4 drag handles', async ({page}) => {
+test('Reorder toggles enabled items and moves rows through real v4 drag handles', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 reorder'}).click();
     const reorder = tuiReorder(page.getByTestId('v4-reorder'));
     await reorder.expectItems(3);
-    await expect(page.getByTestId('v4-reorder-enabled')).toHaveText('Alpha / Beta / Gamma');
+    await expect(page.getByTestId('v4-reorder-enabled')).toHaveText(
+        'Alpha / Beta / Gamma',
+    );
     await reorder.toggleFirst();
     await expect(page.getByTestId('v4-reorder-enabled')).toHaveText('Beta / Gamma');
 
-    await reorder.tiles.first().locator('[tuiTileHandle]').dragTo(reorder.tiles.last(), {
-        targetPosition: {x: 32, y: 20},
-        steps: 20,
-    });
+    await reorder.tiles
+        .first()
+        .locator('[tuiTileHandle]')
+        .dragTo(reorder.tiles.last(), {
+            targetPosition: {x: 32, y: 20},
+            steps: 20,
+        });
     await expect(page.getByTestId('v4-reorder-model')).toHaveText('Beta / Gamma / Alpha');
     await expect(page.getByTestId('v4-reorder-enabled')).toHaveText('Beta / Gamma');
 });
 
-test('Table renders v4 rows, changes table size, and updates reactive row content', async ({page}) => {
+test('Table renders v4 rows, changes table size, and updates reactive row content', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 table', exact: true}).click();
     const table = tuiTable(page.getByTestId('v4-table'));
     await table.expectSize('s');
@@ -742,7 +877,9 @@ test('Table renders v4 rows, changes table size, and updates reactive row conten
     await expect(page.getByTestId('v4-table-model')).toHaveText('Alice / Bob');
 });
 
-test('Confirm uses real v4 dialog service for accept and reject decisions', async ({page}) => {
+test('Confirm uses real v4 dialog service for accept and reject decisions', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open v4 confirmation', exact: true}).click();
     const confirm = tuiConfirm(page.locator('tui-confirm').last());
     await confirm.expectContent('Publish this v4 draft?');
@@ -755,7 +892,9 @@ test('Confirm uses real v4 dialog service for accept and reject decisions', asyn
     await expect(page.getByTestId('v4-confirm-result')).toHaveText('accepted');
 });
 
-test('Toast displays the real v4 status portal and dismisses through its close button', async ({page}) => {
+test('Toast displays the real v4 status portal and dismisses through its close button', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Show v4 toast', exact: true}).click();
     const toast = tuiToast(page.locator('tui-toast').last());
     await toast.expectState('Saved v4 settings', 'positive');
@@ -763,15 +902,23 @@ test('Toast displays the real v4 status portal and dismisses through its close b
     await expect(page.locator('tui-toast')).toHaveCount(0);
 });
 
-test('NotificationMiddle shows the v4 loading portal and closes on Escape', async ({page}) => {
-    await page.getByRole('button', {name: 'Show v4 middle notification', exact: true}).click();
-    const notification = tuiNotificationMiddle(page.locator('tui-notification-middle').last());
+test('NotificationMiddle shows the v4 loading portal and closes on Escape', async ({
+    page,
+}) => {
+    await page
+        .getByRole('button', {name: 'Show v4 middle notification', exact: true})
+        .click();
+    const notification = tuiNotificationMiddle(
+        page.locator('tui-notification-middle').last(),
+    );
     await notification.expectOpen('Loading v4 report');
     await notification.dismiss();
     await expect(page.getByTestId('v4-middle-notification-state')).toHaveText('closed');
 });
 
-test('RoutableDialog opens from the v4 router and navigates back on Escape', async ({page}) => {
+test('RoutableDialog opens from the v4 router and navigates back on Escape', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open v4 routed dialog'}).click();
     await expect(page).toHaveURL(/\/routed-v4-dialog$/);
 
@@ -786,11 +933,16 @@ test('RoutableDialog opens from the v4 router and navigates back on Escape', asy
     await expect(page.locator('tui-dialog')).toHaveCount(0);
 });
 
-test('PdfViewer opens a real v4 iframe portal and handles close and Escape', async ({page}) => {
+test('PdfViewer opens a real v4 iframe portal and handles close and Escape', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open v4 PDF viewer'}).click();
     const pdf = tuiPdfViewer(page.locator('tui-pdf-viewer'));
     await pdf.expectPdf('Sample v4.pdf');
-    await expect(pdf.host.locator('iframe[title="pdf"]')).toHaveAttribute('src', 'about:blank');
+    await expect(pdf.host.locator('iframe[title="pdf"]')).toHaveAttribute(
+        'src',
+        'about:blank',
+    );
     await expect(page.getByTestId('v4-pdf-viewer-model')).toHaveText('open');
 
     await pdf.host.locator('button.t-close').click();
@@ -804,13 +956,17 @@ test('PdfViewer opens a real v4 iframe portal and handles close and Escape', asy
     await expect(page.getByTestId('v4-pdf-viewer-model')).toHaveText('closed');
 });
 
-test('BlockStatus projects v4 slots and reacts to state and action changes', async ({page}) => {
+test('BlockStatus projects v4 slots and reacts to state and action changes', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const block = tuiBlockStatus(page.getByTestId('v4-block-status'));
     await block.expectState('l', false);
     await expect(block.heading).toHaveText('No results');
-    await expect(block.host.locator('.t-block-image')).toContainText('Empty results graphic');
+    await expect(block.host.locator('.t-block-image')).toContainText(
+        'Empty results graphic',
+    );
 
     await block.clickAction('Restore v4 results');
     await expect(page.getByTestId('v4-block-status-count')).toHaveText('1');
@@ -856,37 +1012,51 @@ test('Cell updates real v4 size and height and restores its layout', async ({pag
     await expect(cell.host).toContainText('Account details');
 });
 
-test('Header responds to its real v4 size input and retains projected heading', async ({page}) => {
+test('Header responds to its real v4 size input and retains projected heading', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const header = tuiHeader(page.getByTestId('v4-header'));
     const toggle = page.getByRole('button', {name: 'Toggle v4 header size'});
     await header.expectSize('h5');
-    await expect(header.host.getByRole('heading', {name: 'Account summary'})).toBeVisible();
+    await expect(
+        header.host.getByRole('heading', {name: 'Account summary'}),
+    ).toBeVisible();
 
     await toggle.click();
     await header.expectSize('h3');
 
     await toggle.click();
     await header.expectSize('h5');
-    await expect(header.host.getByRole('heading', {name: 'Account summary'})).toBeVisible();
+    await expect(
+        header.host.getByRole('heading', {name: 'Account summary'}),
+    ).toBeVisible();
 });
 
-test('AppBar projects real v4 left and right actions and changes size', async ({page}) => {
+test('AppBar projects real v4 left and right actions and changes size', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const bar = tuiAppBar(page.getByTestId('v4-app-bar'));
     await bar.expectSize('m');
     await expect(bar.host.locator('.t-content')).toHaveText('Account');
-    await expect(bar.host.locator('.t-side').first().getByRole('button', {name: 'Back'})).toBeVisible();
-    await expect(bar.host.locator('.t-side').last().getByRole('button', {name: 'Save account'})).toBeVisible();
+    await expect(
+        bar.host.locator('.t-side').first().getByRole('button', {name: 'Back'}),
+    ).toBeVisible();
+    await expect(
+        bar.host.locator('.t-side').last().getByRole('button', {name: 'Save account'}),
+    ).toBeVisible();
     await bar.clickEndAction('Save account');
     await expect(page.getByTestId('v4-app-bar-model')).toHaveText('1');
     await page.getByRole('button', {name: 'Large v4 app bar'}).click();
     await bar.expectSize('l');
 });
 
-test('BlockDetails renders the real v4 layout and updates its content', async ({page}) => {
+test('BlockDetails renders the real v4 layout and updates its content', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const details = tuiBlockDetails(page.getByTestId('v4-block-details'));
@@ -897,7 +1067,9 @@ test('BlockDetails renders the real v4 layout and updates its content', async ({
     await details.expectDetails('Updated account');
 });
 
-test('Form preserves inherited v4 button defaults while resizing and submitting', async ({page}) => {
+test('Form preserves inherited v4 button defaults while resizing and submitting', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const form = tuiForm(page.getByTestId('v4-layout-form'));
@@ -913,7 +1085,9 @@ test('Form preserves inherited v4 button defaults while resizing and submitting'
     await expect(page.getByTestId('v4-layout-form-model')).toHaveText('2');
 });
 
-test('ItemGroup scrolls to its last real v4 item and switches orientation', async ({page}) => {
+test('ItemGroup scrolls to its last real v4 item and switches orientation', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const group = tuiItemGroup(page.getByTestId('v4-item-group'));
@@ -927,19 +1101,27 @@ test('ItemGroup scrolls to its last real v4 item and switches orientation', asyn
 test('ProgressiveBlur renders twenty real v4 gradient steps', async ({page}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
-    await tuiProgressiveBlur(page.getByTestId('v4-progressive-blur')).expectGradientSteps();
+    await tuiProgressiveBlur(
+        page.getByTestId('v4-progressive-blur'),
+    ).expectGradientSteps();
 });
 
-test('DynamicHeader projects real v4 content and tracks scroll direction', async ({page}) => {
+test('DynamicHeader projects real v4 content and tracks scroll direction', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const header = tuiDynamicHeader(page.getByTestId('v4-dynamic-header'));
     const container = page.getByTestId('v4-dynamic-header-container');
     const scrollTo = (top: number): Promise<void> =>
-        container.evaluate((element, next) => new Promise<void>((resolve) => {
-            element.addEventListener('scroll', () => resolve(), {once: true});
-            (element as HTMLElement).scrollTop = next;
-        }), top);
+        container.evaluate(
+            (element, next) =>
+                new Promise<void>((resolve) => {
+                    element.addEventListener('scroll', () => resolve(), {once: true});
+                    (element as HTMLElement).scrollTop = next;
+                }),
+            top,
+        );
 
     await header.expectTitle('Account overview');
     await scrollTo(20);
@@ -949,7 +1131,9 @@ test('DynamicHeader projects real v4 content and tracks scroll direction', async
     await header.expectDirection('1');
 });
 
-test('InputSearch moves the real v4 textfield into a popup and restores it', async ({page}) => {
+test('InputSearch moves the real v4 textfield into a popup and restores it', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const field = tuiInputSearch(page.getByTestId('v4-input-search'));
@@ -966,7 +1150,9 @@ test('InputSearch moves the real v4 textfield into a popup and restores it', asy
     await expect(page.getByTestId('v4-input-search-open')).toHaveText('false');
 });
 
-test('Navigation toggles the real v4 aside and retains projected navigation', async ({page}) => {
+test('Navigation toggles the real v4 aside and retains projected navigation', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
 
     const nav = tuiNavigation(page.getByTestId('v4-navigation'));
@@ -1013,7 +1199,9 @@ test('TabBar selects real v4 tabs and changes its skeleton count', async ({page}
     await bar.expectSkeletons(2);
 });
 
-test('PullToRefresh projects content inside a real v4 scroll reference', async ({page}) => {
+test('PullToRefresh projects content inside a real v4 scroll reference', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
 
     const pull = tuiPullToRefresh(page.getByTestId('v4-pull-to-refresh'));
@@ -1025,23 +1213,30 @@ test('PullToRefresh projects content inside a real v4 scroll reference', async (
     await expect.poll(() => scroll.evaluate((element) => element.scrollTop)).toBe(60);
 });
 
-test('MobileCalendarDropdown opens a real v4 calendar and confirms a day from its sheet', async ({page}) => {
+test('MobileCalendarDropdown opens a real v4 calendar and confirms a day from its sheet', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
     await page.getByRole('button', {name: 'Open v4 mobile calendar'}).click();
 
-    const dropdown = tuiMobileCalendarDropdown(page.locator('tui-mobile-calendar-dropdown'));
+    const dropdown = tuiMobileCalendarDropdown(
+        page.locator('tui-mobile-calendar-dropdown'),
+    );
     await dropdown.expectCalendar();
 
     const calendar = tuiMobileCalendar(dropdown.host.locator('tui-mobile-calendar'));
     await calendar.expectInitialized();
-    const sheet = tuiMobileCalendarSheet(calendar.calendarSheets.filter({
-        has: page.locator('.t-cell[data-range="active"]'),
-    }));
+    const sheet = tuiMobileCalendarSheet(
+        calendar.calendarSheets.filter({
+            has: page.locator('.t-cell[data-range="active"]'),
+        }),
+    );
     await expect(sheet.host).toHaveCount(1);
     await sheet.expectDays();
     await expect(sheet.host.locator('.t-cell[data-range="active"]')).toHaveText('18');
 
-    const day = sheet.host.locator('[automation-id="tui-primitive-calendar-mobile__cell"]')
+    const day = sheet.host
+        .locator('[automation-id="tui-primitive-calendar-mobile__cell"]')
         .filter({hasText: /^\s*19\s*$/});
     await expect(day).toHaveCount(1);
     await expect(day).not.toHaveClass(/t-cell_disabled/);
@@ -1052,21 +1247,27 @@ test('MobileCalendarDropdown opens a real v4 calendar and confirms a day from it
     await expect(page.getByTestId('v4-mobile-date-model')).toHaveText('2026-9-19');
 });
 
-test('SheetDialog opens and completes through a real v4 service portal', async ({page}) => {
+test('SheetDialog opens and completes through a real v4 service portal', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 mobile fixtures'}).click();
     const open = page.getByRole('button', {name: 'Open v4 sheet dialog'});
     await open.click();
 
     const sheet = tuiSheetDialog(page.locator('tui-sheet-dialog'));
     await sheet.expectSheet('Mobile sheet content');
-    await expect(sheet.host.getByRole('heading', {name: 'Mobile sheet', exact: true})).toBeVisible();
+    await expect(
+        sheet.host.getByRole('heading', {name: 'Mobile sheet', exact: true}),
+    ).toBeVisible();
     await expect(page.getByTestId('v4-sheet-status')).toHaveText('open');
     await sheet.host.getByRole('button', {name: 'Close sheet', exact: true}).click();
     await expect(sheet.host).toBeHidden();
     await expect(page.getByTestId('v4-sheet-status')).toHaveText('closed');
 });
 
-test('Preview rotates real v4 projected content through its toolbar action', async ({page}) => {
+test('Preview rotates real v4 projected content through its toolbar action', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 preview', exact: true}).click();
     const preview = tuiPreview(page.getByTestId('v4-preview'));
     await expect(preview.host).toBeVisible();
@@ -1075,7 +1276,9 @@ test('Preview rotates real v4 projected content through its toolbar action', asy
     await expect(preview.viewport).toHaveCSS('transform', /matrix/);
 });
 
-test('BottomSheet changes real v4 snap stops and retains projected content', async ({page}) => {
+test('BottomSheet changes real v4 snap stops and retains projected content', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount remaining v4 mobile fixtures'}).click();
 
     const sheet = tuiBottomSheet(page.getByTestId('v4-bottom-sheet'));
@@ -1088,13 +1291,17 @@ test('BottomSheet changes real v4 snap stops and retains projected content', asy
     await expect(sheet.host).toHaveCSS('--t-initial', '120px');
 });
 
-test('MobileDialog returns the selected action index and closes the real v4 portal', async ({page}) => {
+test('MobileDialog returns the selected action index and closes the real v4 portal', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount remaining v4 mobile fixtures'}).click();
 
     const open = page.getByRole('button', {name: 'Open v4 mobile dialog'});
     const dialog = tuiDialog(page.locator('tui-mobile-dialog'));
     await open.click();
-    await expect(dialog.host.getByRole('heading', {name: 'Mobile confirmation'})).toBeVisible();
+    await expect(
+        dialog.host.getByRole('heading', {name: 'Mobile confirmation'}),
+    ).toBeVisible();
     await expect(dialog.host).toContainText('Choose an action');
     await dialog.clickButton('Continue');
     await expect(dialog.host).toBeHidden();
@@ -1110,7 +1317,9 @@ test.describe('v4 SwipeActions on touch devices', () => {
     test.use({hasTouch: true, isMobile: true});
 
     test('reveals a projected action and updates the Angular model', async ({page}) => {
-        await page.getByRole('button', {name: 'Mount remaining v4 mobile fixtures'}).click();
+        await page
+            .getByRole('button', {name: 'Mount remaining v4 mobile fixtures'})
+            .click();
 
         const swipe = tuiSwipeActions(page.getByTestId('v4-swipe-actions'));
         await swipe.expectProjectedAction('Archive');
@@ -1127,7 +1336,9 @@ test('InputCard masks a real v4 card number and updates its model', async ({page
     await expect(page.getByTestId('v4-card-number-model')).toHaveText('4111111111111111');
 });
 
-test('InputCardGroup updates the real v4 card model and compact layout', async ({page}) => {
+test('InputCardGroup updates the real v4 card model and compact layout', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 commerce fixtures'}).click();
     const group = tuiInputCardGroup(page.getByTestId('v4-card-group'));
     await group.fillNumber('4111111111111111');
@@ -1173,7 +1384,9 @@ test('Comment renders its default direction on the real v4 directive', async ({p
     await expect(comment.host).toContainText('A note from the author');
 });
 
-test('ActionBar toggles its real v4 expand panel and executes projected actions', async ({page}) => {
+test('ActionBar toggles its real v4 expand panel and executes projected actions', async ({
+    page,
+}) => {
     const bar = tuiActionBar(page.getByTestId('v4-action-bar'));
     await bar.expectSize('m');
     await bar.expectExpanded(false);
@@ -1185,7 +1398,9 @@ test('ActionBar toggles its real v4 expand panel and executes projected actions'
     await bar.expectExpanded(false);
 });
 
-test('ItemsWithMore respects the v4 item limit and restores all items when expanded', async ({page}) => {
+test('ItemsWithMore respects the v4 item limit and restores all items when expanded', async ({
+    page,
+}) => {
     const items = tuiItemsWithMore(page.getByTestId('v4-items-with-more'));
     await items.expectVisibleItems(['Alpha', 'Beta']);
     await items.expectOverflow(2);
@@ -1195,7 +1410,9 @@ test('ItemsWithMore respects the v4 item limit and restores all items when expan
     await expect(page.getByTestId('v4-items-limit-model')).toHaveText('5');
 });
 
-test('InputPassword toggles actual v4 input visibility without clearing its FormControl', async ({page}) => {
+test('InputPassword toggles actual v4 input visibility without clearing its FormControl', async ({
+    page,
+}) => {
     const field = tuiTextfield(page.getByTestId('v4-password-field'));
     await field.focus();
     await field.input.fill('demo-secret');
@@ -1226,17 +1443,23 @@ test('Push notification emits its v4 close output and disappears', async ({page}
     await expect(page.getByTestId('v4-push-model')).toHaveText('false');
 });
 
-test('InternationalPhone updates the Angular v4 form using the real masked input', async ({page}) => {
+test('InternationalPhone updates the Angular v4 form using the real masked input', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Mount v4 international phone'}).click();
     const phone = tuiInternationalPhone(page.getByTestId('v4-international-phone'));
     await phone.input.click();
     // Maskito relies on beforeinput/key events, which Locator.fill does not model.
     await phone.input.pressSequentially('2025550183');
-    await expect(page.getByTestId('v4-international-phone-model')).toContainText('2025550183');
+    await expect(page.getByTestId('v4-international-phone-model')).toContainText(
+        '2025550183',
+    );
     await expect(phone.input).toHaveValue(/202/);
 });
 
-test('ElasticContainer expands when its real v4 projected content grows', async ({page}) => {
+test('ElasticContainer expands when its real v4 projected content grows', async ({
+    page,
+}) => {
     const elastic = tuiElasticContainer(page.getByTestId('v4-elastic-container'));
     const initial = await elastic.getHeight();
     expect(initial).toBeGreaterThan(0);
@@ -1271,7 +1494,9 @@ test('Pin toggles its real v4 open class through Angular state', async ({page}) 
     await pin.expectOpen(false);
 });
 
-test('Slides responds to its v4 direction input and projected slide text', async ({page}) => {
+test('Slides responds to its v4 direction input and projected slide text', async ({
+    page,
+}) => {
     const slides = tuiSlides(page.getByTestId('v4-slides'));
     await slides.expectDirection(0);
     await slides.expectSlide('First slide');
@@ -1306,17 +1531,22 @@ test('Files reveals additional real v4 file components', async ({page}) => {
     await expect(files.host.locator('tui-file').last()).toBeVisible();
 });
 
-test('Tree exposes nested v4 nodes and updates when Angular removes a node', async ({page}) => {
+test('Tree exposes nested v4 nodes and updates when Angular removes a node', async ({
+    page,
+}) => {
     const tree = tuiTree(page.getByTestId('v4-tree'));
     await tree.expectNode('main.ts');
     await tree.expectNode('README.md');
     await page.getByRole('button', {name: 'Remove v4 tree README'}).click();
-    await expect(tree.host.getByRole('treeitem', {name: 'README.md', exact: true})).toHaveCount(0);
+    await expect(
+        tree.host.getByRole('treeitem', {name: 'README.md', exact: true}),
+    ).toHaveCount(0);
     await tree.expectNode('main.ts');
 });
 
 test('v4 source inventory and docs matrices agree on browser-verified coverage', () => {
-    const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
+    const read = (path: string): string =>
+        readFileSync(new URL(path, import.meta.url), 'utf8');
     const source = read('../integration/angular-app-v4/src/component-inventory.ts');
     const inventory = read('../docs/taiga-v4-inventory.md');
     const coverage = read('../docs/taiga-v4-coverage.md');
@@ -1325,7 +1555,9 @@ test('v4 source inventory and docs matrices agree on browser-verified coverage',
     const verified = (source.match(/"verified": true/g) ?? []).length;
     const total = (source.match(/"name": "/g) ?? []).length;
     const inventoryVerified = (inventory.match(/\| Verified on 4\.106 \|/g) ?? []).length;
-    const documentedBehaviors = (coverage.match(/^\| [^|\n]+ \| `tui[^`]+` \|.+\|$/gm) ?? []).length;
+    const documentedBehaviors = (
+        coverage.match(/^\| [^|\n]+ \| `tui[^`]+` \|.+\|$/gm) ?? []
+    ).length;
 
     expect(total).toBe(123);
     expect(inventoryVerified).toBe(verified);
@@ -1337,49 +1569,120 @@ test('v4 source inventory and docs matrices agree on browser-verified coverage',
     expect(compatibility).toContain(`${verified} real v4 controls are browser-tested`);
 });
 
-test('the same v4 demo documents its verified scope and versioned import', async ({page}) => {
+test('the same v4 demo documents its verified scope and versioned import', async ({
+    page,
+}) => {
     await page.goto('/');
-    await expect(page.getByText('Tested controls, not blanket v4 compatibility.')).toBeVisible();
+    await expect(
+        page.getByText('Tested controls, not blanket v4 compatibility.'),
+    ).toBeVisible();
     await expect(page.locator('pre code')).toContainText('@taiga-ui-labs/playwright/v4');
-    const headings = (await page.getByRole('heading', {level: 2}).allTextContents())
-        .map((heading) => heading.trim());
+    const headings = (await page.getByRole('heading', {level: 2}).allTextContents()).map(
+        (heading) => heading.trim(),
+    );
     // New fixture sections should not require editing a brittle exact count.
     expect(headings.length).toBeGreaterThanOrEqual(95);
     expect(new Set(headings).size).toBe(headings.length);
-    await expect(page.getByText('This demo exercises 123 real Taiga UI controls', {exact: false})).toBeVisible();
+    await expect(
+        page.getByText('This demo exercises 123 real Taiga UI controls', {exact: false}),
+    ).toBeVisible();
     await page.getByText('Browse the Taiga UI 4 component inventory').click();
     await expect(page.locator('[data-v4-component]')).toHaveCount(123);
     await expect(page.locator('[data-verified="true"]')).toHaveCount(123);
-    await expect(page.locator('[data-v4-component="Kit/checkbox"]')).toContainText('tuiCheckbox');
-    await expect(page.locator('[data-v4-component="Kit/routable-dialog"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Kit/pdf-viewer"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/block-status"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/card"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/cell"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/header"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/app-bar"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/block-details"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/form"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/item-group"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/progressive-blur"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/dynamic-header"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/input-search"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/navigation"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Layout/search"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/search-bar"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/tab-bar"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/pull-to-refresh"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/bottom-sheet"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/mobile-calendar"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/mobile-calendar-dropdown"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/mobile-calendar-sheet"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/mobile-dialog"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/sheet-dialog"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Mobile/swipe-action"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Commerce/input-card"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Commerce/input-card-group"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Commerce/input-cvc"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Commerce/input-expire"]')).toContainText('Verified');
-    await expect(page.locator('[data-v4-component="Commerce/thumbnail-card"]')).toContainText('Verified');
-    await expect(page.getByRole('link', {name: /Back to Taiga UI 5 docs/})).toHaveAttribute('href', '../');
+    await expect(page.locator('[data-v4-component="Kit/checkbox"]')).toContainText(
+        'tuiCheckbox',
+    );
+    await expect(page.locator('[data-v4-component="Kit/routable-dialog"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Kit/pdf-viewer"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/block-status"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/card"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/cell"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/header"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/app-bar"]')).toContainText(
+        'Verified',
+    );
+    await expect(
+        page.locator('[data-v4-component="Layout/block-details"]'),
+    ).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/form"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/item-group"]')).toContainText(
+        'Verified',
+    );
+    await expect(
+        page.locator('[data-v4-component="Layout/progressive-blur"]'),
+    ).toContainText('Verified');
+    await expect(
+        page.locator('[data-v4-component="Layout/dynamic-header"]'),
+    ).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Layout/input-search"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/navigation"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Layout/search"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Mobile/search-bar"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Mobile/tab-bar"]')).toContainText(
+        'Verified',
+    );
+    await expect(
+        page.locator('[data-v4-component="Mobile/pull-to-refresh"]'),
+    ).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/bottom-sheet"]')).toContainText(
+        'Verified',
+    );
+    await expect(
+        page.locator('[data-v4-component="Mobile/mobile-calendar"]'),
+    ).toContainText('Verified');
+    await expect(
+        page.locator('[data-v4-component="Mobile/mobile-calendar-dropdown"]'),
+    ).toContainText('Verified');
+    await expect(
+        page.locator('[data-v4-component="Mobile/mobile-calendar-sheet"]'),
+    ).toContainText('Verified');
+    await expect(
+        page.locator('[data-v4-component="Mobile/mobile-dialog"]'),
+    ).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Mobile/sheet-dialog"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Mobile/swipe-action"]')).toContainText(
+        'Verified',
+    );
+    await expect(page.locator('[data-v4-component="Commerce/input-card"]')).toContainText(
+        'Verified',
+    );
+    await expect(
+        page.locator('[data-v4-component="Commerce/input-card-group"]'),
+    ).toContainText('Verified');
+    await expect(page.locator('[data-v4-component="Commerce/input-cvc"]')).toContainText(
+        'Verified',
+    );
+    await expect(
+        page.locator('[data-v4-component="Commerce/input-expire"]'),
+    ).toContainText('Verified');
+    await expect(
+        page.locator('[data-v4-component="Commerce/thumbnail-card"]'),
+    ).toContainText('Verified');
+    await expect(
+        page.getByRole('link', {name: /Back to Taiga UI 5 docs/}),
+    ).toHaveAttribute('href', '../');
 });

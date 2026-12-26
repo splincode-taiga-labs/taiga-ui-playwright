@@ -2,17 +2,40 @@ import {Component, signal} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {TuiButton, TuiTextfield} from '@taiga-ui/core';
 import {
-    TuiAppBar, TuiBlockDetails, TuiBlockStatus, TuiCard, TuiCell, TuiForm,
-    TuiHeader, TuiItemGroup, TuiProgressiveBlur, TuiDynamicHeader, TuiInputSearch,
-    TuiNavigation, TuiSearch,
+    TuiAppBar,
+    TuiBlockDetails,
+    TuiBlockStatus,
+    TuiCard,
+    TuiCell,
+    TuiForm,
+    TuiHeader,
+    TuiItemGroup,
+    TuiProgressiveBlur,
+    TuiDynamicHeader,
+    TuiInputSearch,
+    TuiNavigation,
+    TuiSearch,
 } from '@taiga-ui/layout';
 
 @Component({
     selector: 'app-v4-layout-fixture',
     imports: [
-        TuiButton, TuiAppBar, TuiBlockDetails, TuiBlockStatus, TuiCard, TuiCell,
-        TuiForm, TuiHeader, TuiItemGroup, TuiProgressiveBlur,
-        ReactiveFormsModule, TuiTextfield, TuiDynamicHeader, TuiInputSearch, TuiNavigation, TuiSearch,
+        TuiButton,
+        TuiAppBar,
+        TuiBlockDetails,
+        TuiBlockStatus,
+        TuiCard,
+        TuiCell,
+        TuiForm,
+        TuiHeader,
+        TuiItemGroup,
+        TuiProgressiveBlur,
+        ReactiveFormsModule,
+        TuiTextfield,
+        TuiDynamicHeader,
+        TuiInputSearch,
+        TuiNavigation,
+        TuiSearch,
     ],
     template: `
         <section>
@@ -29,18 +52,35 @@ import {
             <h2>InputSearch</h2>
             <h2>Navigation</h2>
             <h2>Search</h2>
-            <button type="button" (click)="mounted.set(true)">Mount v4 layout fixtures</button>
+            <button
+                type="button"
+                (click)="mounted.set(true)"
+            >
+                Mount v4 layout fixtures
+            </button>
             @if (mounted()) {
-                <tui-block-status data-testid="v4-block-status" [card]="blockCard()" [size]="blockSize()">
+                <tui-block-status
+                    data-testid="v4-block-status"
+                    [card]="blockCard()"
+                    [size]="blockSize()"
+                >
                     <span tuiSlot="top">Empty results graphic</span>
                     <h3>No results</h3>
                     Try changing your filters
-                    <button type="button" (click)="restore()">
+                    <button
+                        type="button"
+                        (click)="restore()"
+                    >
                         Restore v4 results
                     </button>
                 </tui-block-status>
                 <output data-testid="v4-block-status-count">{{ restored() }}</output>
-                <button type="button" (click)="compactBlock()">Compact v4 block status</button>
+                <button
+                    type="button"
+                    (click)="compactBlock()"
+                >
+                    Compact v4 block status
+                </button>
 
                 <section
                     data-testid="v4-card"
@@ -51,92 +91,226 @@ import {
                     <h3>V4 card</h3>
                     <p>Expandable card content</p>
                 </section>
-                <button type="button" (click)="cardSpace.set('compact')">Compact v4 card</button>
-                <button type="button" (click)="cardCollapsed.set(!cardCollapsed())">Toggle v4 card collapse</button>
-                <output data-testid="v4-card-model">{{ cardSpace() }}/{{ cardCollapsed() }}</output>
+                <button
+                    type="button"
+                    (click)="cardSpace.set('compact')"
+                >
+                    Compact v4 card
+                </button>
+                <button
+                    type="button"
+                    (click)="cardCollapsed.set(!cardCollapsed())"
+                >
+                    Toggle v4 card collapse
+                </button>
+                <output data-testid="v4-card-model">
+                    {{ cardSpace() }}/{{ cardCollapsed() }}
+                </output>
 
-                <div data-testid="v4-cell" [tuiCell]="cellSize()" [tuiCellHeight]="cellHeight()">
+                <div
+                    data-testid="v4-cell"
+                    [tuiCell]="cellSize()"
+                    [tuiCellHeight]="cellHeight()"
+                >
                     <strong>Account details</strong>
                     <span>Active account</span>
                 </div>
-                <button type="button" (click)="toggleCell()">Toggle v4 cell layout</button>
+                <button
+                    type="button"
+                    (click)="toggleCell()"
+                >
+                    Toggle v4 cell layout
+                </button>
 
-                <header data-testid="v4-header" [tuiHeader]="headerSize()">
+                <header
+                    data-testid="v4-header"
+                    [tuiHeader]="headerSize()"
+                >
                     <h3>Account summary</h3>
                 </header>
-                <button type="button" (click)="headerSize.set(headerSize() === 'h5' ? 'h3' : 'h5')">
+                <button
+                    type="button"
+                    (click)="headerSize.set(headerSize() === 'h5' ? 'h3' : 'h5')"
+                >
                     Toggle v4 header size
                 </button>
 
-                <tui-app-bar data-testid="v4-app-bar" [size]="appBarSize()" style="width:320px">
-                    <button tuiSlot="left" type="button">Back</button>
+                <tui-app-bar
+                    data-testid="v4-app-bar"
+                    [size]="appBarSize()"
+                    style="width:320px"
+                >
+                    <button
+                        tuiSlot="left"
+                        type="button"
+                    >
+                        Back
+                    </button>
                     Account
-                    <button tuiSlot="right" type="button" (click)="recordAppAction()">Save account</button>
+                    <button
+                        tuiSlot="right"
+                        type="button"
+                        (click)="recordAppAction()"
+                    >
+                        Save account
+                    </button>
                 </tui-app-bar>
-                <button type="button" (click)="appBarSize.set('l')">Large v4 app bar</button>
+                <button
+                    type="button"
+                    (click)="appBarSize.set('l')"
+                >
+                    Large v4 app bar
+                </button>
                 <output data-testid="v4-app-bar-model">{{ appActions() }}</output>
 
-                <div tuiBlockDetails data-testid="v4-block-details">
+                <div
+                    tuiBlockDetails
+                    data-testid="v4-block-details"
+                >
                     {{ details() }}
                 </div>
-                <button type="button" (click)="details.set('Updated account')">Update v4 block details</button>
+                <button
+                    type="button"
+                    (click)="details.set('Updated account')"
+                >
+                    Update v4 block details
+                </button>
 
-                <form [tuiForm]="formSize()" data-testid="v4-layout-form" (submit)="submit($event)">
-                    <button tuiButton type="submit">Save form</button>
+                <form
+                    [tuiForm]="formSize()"
+                    data-testid="v4-layout-form"
+                    (submit)="submit($event)"
+                >
+                    <button
+                        tuiButton
+                        type="submit"
+                    >
+                        Save form
+                    </button>
                 </form>
-                <button type="button" (click)="formSize.set('s')">Compact v4 form</button>
+                <button
+                    type="button"
+                    (click)="formSize.set('s')"
+                >
+                    Compact v4 form
+                </button>
                 <output data-testid="v4-layout-form-model">{{ submissions() }}</output>
 
-                <div tuiItemGroup data-testid="v4-item-group" [horizontal]="horizontal()" [autoscroll]="true"
-                    style="width:180px">
-                    <button type="button" style="flex:0 0 110px">One</button>
-                    <button type="button" style="flex:0 0 110px">Two</button>
-                    <button type="button" style="flex:0 0 110px">Three</button>
-                    <button type="button" style="flex:0 0 110px" (click)="lastClicked.set(true)">Four</button>
+                <div
+                    tuiItemGroup
+                    data-testid="v4-item-group"
+                    [horizontal]="horizontal()"
+                    [autoscroll]="true"
+                    style="width:180px"
+                >
+                    <button
+                        type="button"
+                        style="flex:0 0 110px"
+                    >
+                        One
+                    </button>
+                    <button
+                        type="button"
+                        style="flex:0 0 110px"
+                    >
+                        Two
+                    </button>
+                    <button
+                        type="button"
+                        style="flex:0 0 110px"
+                    >
+                        Three
+                    </button>
+                    <button
+                        type="button"
+                        style="flex:0 0 110px"
+                        (click)="lastClicked.set(true)"
+                    >
+                        Four
+                    </button>
                 </div>
-                <button type="button" (click)="horizontal.set(false)">Vertical v4 item group</button>
+                <button
+                    type="button"
+                    (click)="horizontal.set(false)"
+                >
+                    Vertical v4 item group
+                </button>
                 <output data-testid="v4-item-group-model">{{ lastClicked() }}</output>
 
                 <div style="position:relative;height:48px;width:180px">
                     <tui-progressive-blur data-testid="v4-progressive-blur" />
                 </div>
 
-                <div data-testid="v4-dynamic-header-container" tuiDynamicHeaderContainer
-                    style="height:110px;overflow:auto">
-                    <div data-testid="v4-dynamic-header" tuiDynamicHeader>
+                <div
+                    data-testid="v4-dynamic-header-container"
+                    tuiDynamicHeaderContainer
+                    style="height:110px;overflow:auto"
+                >
+                    <div
+                        data-testid="v4-dynamic-header"
+                        tuiDynamicHeader
+                    >
                         Account overview
                     </div>
                     <div style="height:300px">Long scrollable region</div>
                 </div>
 
                 <tui-textfield data-testid="v4-input-search">
-                    <input tuiInputSearch [tuiInputSearch]="results"
-                        placeholder="Search" aria-label="Global search"
-                        [formControl]="search" [(tuiInputSearchOpen)]="searchOpen" />
+                    <input
+                        tuiInputSearch
+                        [tuiInputSearch]="results"
+                        placeholder="Search"
+                        aria-label="Global search"
+                        [formControl]="search"
+                        [(tuiInputSearchOpen)]="searchOpen"
+                    />
                     <ng-template #results>
-                        <button tuiButton type="button" (click)="selectSearchResult('Alpha')">
+                        <button
+                            tuiButton
+                            type="button"
+                            (click)="selectSearchResult('Alpha')"
+                        >
                             Alpha result
                         </button>
                     </ng-template>
                 </tui-textfield>
                 <output data-testid="v4-input-search-value">{{ search.value }}</output>
                 <output data-testid="v4-input-search-open">{{ searchOpen() }}</output>
-                <output data-testid="v4-input-search-selection">{{ selectedResult() }}</output>
+                <output data-testid="v4-input-search-selection">
+                    {{ selectedResult() }}
+                </output>
 
                 <div style="position:relative;display:flex;gap:16px;min-height:160px">
-                    <aside data-testid="v4-navigation" [tuiNavigationAside]="navigationExpanded()">
+                    <aside
+                        data-testid="v4-navigation"
+                        [tuiNavigationAside]="navigationExpanded()"
+                    >
                         <nav tuiNavigationNav>
                             <a href="#home">Navigation home</a>
                         </nav>
                     </aside>
-                    <button type="button" (click)="navigationExpanded.set(!navigationExpanded())">
+                    <button
+                        type="button"
+                        (click)="navigationExpanded.set(!navigationExpanded())"
+                    >
                         Toggle v4 navigation
                     </button>
                 </div>
 
-                <search data-testid="v4-search" tuiSearch>
-                    <input type="search" aria-label="Layout search" #query />
-                    <button tuiButton type="button" (click)="submittedQuery.set(query.value)">
+                <search
+                    data-testid="v4-search"
+                    tuiSearch
+                >
+                    <input
+                        type="search"
+                        aria-label="Layout search"
+                        #query
+                    />
+                    <button
+                        tuiButton
+                        type="button"
+                        (click)="submittedQuery.set(query.value)"
+                    >
                         Search now
                     </button>
                 </search>

@@ -3,16 +3,26 @@ import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {TuiMonth, TuiMonthRange, TuiYear} from '@taiga-ui/cdk';
 import {TuiButton, TuiTextfield} from '@taiga-ui/core';
 import {
-    TuiBlock, TuiCalendarMonth, TuiDataListWrapper,
-    TuiInputMonthRange, TuiLineClamp, TuiTimeline,
+    TuiBlock,
+    TuiCalendarMonth,
+    TuiDataListWrapper,
+    TuiInputMonthRange,
+    TuiLineClamp,
+    TuiTimeline,
 } from '@taiga-ui/kit';
 
 @Component({
     selector: 'app-kit-interactions',
     imports: [
-        ReactiveFormsModule, TuiButton, TuiTextfield,
-        TuiBlock, TuiCalendarMonth, TuiDataListWrapper,
-        TuiInputMonthRange, TuiLineClamp, TuiTimeline,
+        ReactiveFormsModule,
+        TuiButton,
+        TuiTextfield,
+        TuiBlock,
+        TuiCalendarMonth,
+        TuiDataListWrapper,
+        TuiInputMonthRange,
+        TuiLineClamp,
+        TuiTimeline,
     ],
     template: `
         <section data-testid="kit-interactions">
@@ -23,8 +33,18 @@ import {
                 [items]="items()"
                 (itemClick)="selected.set($event)"
             />
-            <button tuiButton type="button" (click)="items.set(null)">Load options</button>
-            <button tuiButton type="button" (click)="items.set(['Gamma', 'Delta'])">
+            <button
+                tuiButton
+                type="button"
+                (click)="items.set(null)"
+            >
+                Load options
+            </button>
+            <button
+                tuiButton
+                type="button"
+                (click)="items.set(['Gamma', 'Delta'])"
+            >
                 Resolve options
             </button>
             <output data-testid="data-list-wrapper-model">{{ selected() }}</output>
@@ -37,16 +57,38 @@ import {
                     [lineHeight]="24"
                 />
             </div>
-            <button tuiButton type="button" (click)="clampLines.set(3)">
+            <button
+                tuiButton
+                type="button"
+                (click)="clampLines.set(3)"
+            >
                 Expand text to 3 lines
             </button>
 
-            <label tuiBlock data-testid="kit-block" [tuiBlock]="blockSize()">
-                <input type="checkbox" aria-label="Enable alerts" [formControl]="blockEnabled" />
+            <label
+                tuiBlock
+                data-testid="kit-block"
+                [tuiBlock]="blockSize()"
+            >
+                <input
+                    type="checkbox"
+                    aria-label="Enable alerts"
+                    [formControl]="blockEnabled"
+                />
                 Enable alerts
             </label>
-            <button tuiButton type="button" (click)="blockSize.set('s')">Make block small</button>
-            <button tuiButton type="button" (click)="blockEnabled.disable()">
+            <button
+                tuiButton
+                type="button"
+                (click)="blockSize.set('s')"
+            >
+                Make block small
+            </button>
+            <button
+                tuiButton
+                type="button"
+                (click)="blockEnabled.disable()"
+            >
                 Disable block
             </button>
             <output data-testid="block-model">{{ blockEnabled.value }}</output>
@@ -57,13 +99,24 @@ import {
                     [max]="100"
                     [orientation]="orientation()"
                 >
-                    <label tuiTimelineItem [(value)]="interval">Release window</label>
+                    <label
+                        tuiTimelineItem
+                        [(value)]="interval"
+                    >
+                        Release window
+                    </label>
                 </tui-timeline>
             </div>
-            <button tuiButton type="button" (click)="orientation.set('vertical')">
+            <button
+                tuiButton
+                type="button"
+                (click)="orientation.set('vertical')"
+            >
                 Vertical timeline
             </button>
-            <output data-testid="timeline-model">{{ interval()[0] }}-{{ interval()[1] }}</output>
+            <output data-testid="timeline-model">
+                {{ interval()[0] }}-{{ interval()[1] }}
+            </output>
 
             <tui-textfield data-testid="month-range-field">
                 <input
@@ -71,10 +124,15 @@ import {
                     aria-label="Quarter months"
                     [formControl]="monthRange"
                 />
-                <tui-calendar-month *tuiDropdown [year]="calendarYear" />
+                <tui-calendar-month
+                    *tuiDropdown
+                    [year]="calendarYear"
+                />
             </tui-textfield>
             <output data-testid="month-range-model">
-                {{ monthRange.value?.from?.year }}:{{ monthRange.value?.from?.month }}-{{ monthRange.value?.to?.month }}
+                {{ monthRange.value?.from?.year }}:{{ monthRange.value?.from?.month }}-{{
+                    monthRange.value?.to?.month
+                }}
             </output>
         </section>
     `,

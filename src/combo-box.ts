@@ -12,6 +12,9 @@ export class TuiComboBox extends TuiOptionsField {
     }
 }
 
-export function tuiComboBox(host: Locator, options: TuiOptionsFieldOptions = {}): TuiComboBox {
+export function tuiComboBox(
+    host: Locator,
+    options: TuiOptionsFieldOptions = {},
+): TuiComboBox {
     return new TuiComboBox(host, options);
 }

@@ -7,7 +7,10 @@ export class TuiConfirmHarness {
         return this.host;
     }
 
-    public async decide(accept: boolean, label = accept ? 'Proceed' : 'Cancel'): Promise<void> {
+    public async decide(
+        accept: boolean,
+        label = accept ? 'Proceed' : 'Cancel',
+    ): Promise<void> {
         await expect(this.dialog).toBeVisible();
         const button = this.dialog.getByRole('button', {name: label, exact: true});
         await expect(button).toBeEnabled();
@@ -87,7 +90,9 @@ export class TuiItemGroupHarness {
             }
             item.click();
         });
-        await expect.poll(() => this.host.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+        await expect
+            .poll(() => this.host.evaluate((element) => element.scrollLeft))
+            .toBeGreaterThan(0);
     }
 }
 
@@ -99,14 +104,21 @@ export class TuiShrinkWrapHarness {
             throw new RangeError('Expected a nonnegative finite width');
         }
         await expect(this.host).toHaveAttribute('tuiShrinkWrap', '');
-        await expect.poll(() => this.host.evaluate((element) =>
-            Number.parseFloat(getComputedStyle(element).maxInlineSize),
-        )).toBe(pixels);
+        await expect
+            .poll(() =>
+                this.host.evaluate((element) =>
+                    Number.parseFloat(getComputedStyle(element).maxInlineSize),
+                ),
+            )
+            .toBe(pixels);
     }
 }
 
-export const tuiConfirm = (host: Locator): TuiConfirmHarness => new TuiConfirmHarness(host);
+export const tuiConfirm = (host: Locator): TuiConfirmHarness =>
+    new TuiConfirmHarness(host);
 export const tuiToast = (host: Locator): TuiToastHarness => new TuiToastHarness(host);
 export const tuiForm = (host: Locator): TuiFormHarness => new TuiFormHarness(host);
-export const tuiItemGroup = (host: Locator): TuiItemGroupHarness => new TuiItemGroupHarness(host);
-export const tuiShrinkWrap = (host: Locator): TuiShrinkWrapHarness => new TuiShrinkWrapHarness(host);
+export const tuiItemGroup = (host: Locator): TuiItemGroupHarness =>
+    new TuiItemGroupHarness(host);
+export const tuiShrinkWrap = (host: Locator): TuiShrinkWrapHarness =>
+    new TuiShrinkWrapHarness(host);

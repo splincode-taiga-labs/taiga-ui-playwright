@@ -1,94 +1,94 @@
 {
-  "name": "@taiga-ui-labs/playwright",
-  "version": "1.3.0",
-  "description": "Playwright-native element objects for Taiga UI",
-  "license": "MIT",
-  "type": "module",
-  "exports": {
-    "./harness-metadata.json": "./harness-metadata.json"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/splincode-taiga-labs/taiga-ui-playwright.git"
-  },
-  "homepage": "https://splincode-taiga-labs.github.io/taiga-ui-playwright/",
-  "bugs": {
-    "url": "https://github.com/splincode-taiga-labs/taiga-ui-playwright/issues"
-  },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "build": "ng-packagr -p ng-package.json && node scripts/generate-harness-metadata.mjs dist/package/harness-metadata.json",
-    "build:metadata": "node scripts/generate-harness-metadata.mjs",
-    "test:examples": "node scripts/verify-harness-examples.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test:pack": "node scripts/verify-packlist.mjs",
-    "test:api": "node scripts/verify-public-api.mjs",
-    "test": "playwright test",
-    "verify": "npm run typecheck && npm run build && npm run build:fixture && npm test",
-    "start:fixture": "npm run start -w @taiga-ui-labs/demo-v5",
-    "build:fixture": "ng build fixture",
-    "test:dom": "playwright test --project=dom",
-    "test:integration": "playwright test --project=integration",
-    "test:smoke": "playwright test --config playwright.smoke.config.ts",
-    "start:docs": "ng serve docs --host 127.0.0.1 --port 4202",
-    "build:docs": "ng build docs --configuration production",
-    "build:docs:pages": "ng build docs --configuration production --base-href=/taiga-ui-playwright/",
-    "test:docs": "playwright test --config playwright.docs.config.ts",
-    "test:compat": "playwright test --config playwright.compat.config.ts",
-    "test:api:published": "node scripts/verify-published-api.mjs",
-    "test:registry": "node scripts/verify-registry-consumer.mjs"
-  },
-  "peerDependencies": {
-    "@playwright/test": ">=1.51.0 <2"
-  },
-  "devDependencies": {
-    "@angular/build": "20.3.0",
-    "@angular/cdk": "20.2.14",
-    "@angular/cli": "20.3.0",
-    "@angular/common": "20.3.0",
-    "@angular/compiler": "20.3.0",
-    "@angular/compiler-cli": "20.3.0",
-    "@angular/core": "20.3.0",
-    "@angular/forms": "20.3.0",
-    "@angular/platform-browser": "20.3.0",
-    "@angular/router": "20.3.0",
-    "@ng-web-apis/common": "5.4.1",
-    "@ng-web-apis/platform": "5.4.1",
-    "@playwright/test": "^1.56.0",
-    "@taiga-ui/addon-commerce": "5.36.0",
-    "@taiga-ui/addon-doc": "5.36.0",
-    "@taiga-ui/addon-mobile": "5.36.0",
-    "@taiga-ui/addon-table": "5.36.0",
-    "@taiga-ui/cdk": "5.36.0",
-    "@taiga-ui/core": "5.36.0",
-    "@taiga-ui/icons": "5.36.0",
-    "@taiga-ui/kit": "5.36.0",
-    "@taiga-ui/layout": "5.36.0",
-    "@taiga-ui/legacy": "5.36.0",
-    "@taiga-ui/prettier-config": "0.577.0",
-    "@taiga-ui/styles": "5.36.0",
-    "@types/markdown-it": "14.2.0",
-    "@types/node": "^22.0.0",
-    "highlight.js": "11.11.1",
-    "less": "4.4.2",
-    "markdown-it": "14.3.3",
-    "ng-packagr": "20.3.2",
-    "ngx-highlightjs": "14.0.1",
-    "prettier": "3.10.2",
-    "prettier-plugin-taiga-mdast": "0.3.0",
-    "rxjs": "7.8.2",
-    "tslib": "2.8.1",
-    "typescript": "^5.9.3",
-    "zone.js": "0.15.1"
-  },
-  "workspaces": [
-    "integration/angular-app",
-    "integration/angular-app-v4"
-  ]
+    "name": "@taiga-ui-labs/playwright",
+    "version": "1.3.0",
+    "description": "Playwright-native element objects for Taiga UI",
+    "homepage": "https://splincode-taiga-labs.github.io/taiga-ui-playwright/",
+    "bugs": {
+        "url": "https://github.com/splincode-taiga-labs/taiga-ui-playwright/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/splincode-taiga-labs/taiga-ui-playwright.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        "./harness-metadata.json": "./harness-metadata.json"
+    },
+    "workspaces": [
+        "integration/angular-app",
+        "integration/angular-app-v4"
+    ],
+    "scripts": {
+        "build": "ng-packagr -p ng-package.json && node scripts/generate-harness-metadata.mjs dist/package/harness-metadata.json",
+        "build:metadata": "node scripts/generate-harness-metadata.mjs",
+        "test:examples": "node scripts/verify-harness-examples.mjs",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "test:pack": "node scripts/verify-packlist.mjs",
+        "test:api": "node scripts/verify-public-api.mjs",
+        "test": "playwright test",
+        "verify": "npm run typecheck && npm run build && npm run build:fixture && npm test",
+        "start:fixture": "npm run start -w @taiga-ui-labs/demo-v5",
+        "build:fixture": "ng build fixture",
+        "test:dom": "playwright test --project=dom",
+        "test:integration": "playwright test --project=integration",
+        "test:smoke": "playwright test --config playwright.smoke.config.ts",
+        "start:docs": "ng serve docs --host 127.0.0.1 --port 4202",
+        "build:docs": "ng build docs --configuration production",
+        "build:docs:pages": "ng build docs --configuration production --base-href=/taiga-ui-playwright/",
+        "test:docs": "playwright test --config playwright.docs.config.ts",
+        "test:compat": "playwright test --config playwright.compat.config.ts",
+        "test:api:published": "node scripts/verify-published-api.mjs",
+        "test:registry": "node scripts/verify-registry-consumer.mjs"
+    },
+    "devDependencies": {
+        "@angular/build": "20.3.0",
+        "@angular/cdk": "20.2.14",
+        "@angular/cli": "20.3.0",
+        "@angular/common": "20.3.0",
+        "@angular/compiler": "20.3.0",
+        "@angular/compiler-cli": "20.3.0",
+        "@angular/core": "20.3.0",
+        "@angular/forms": "20.3.0",
+        "@angular/platform-browser": "20.3.0",
+        "@angular/router": "20.3.0",
+        "@ng-web-apis/common": "5.4.1",
+        "@ng-web-apis/platform": "5.4.1",
+        "@playwright/test": "^1.56.0",
+        "@taiga-ui/addon-commerce": "5.36.0",
+        "@taiga-ui/addon-doc": "5.36.0",
+        "@taiga-ui/addon-mobile": "5.36.0",
+        "@taiga-ui/addon-table": "5.36.0",
+        "@taiga-ui/cdk": "5.36.0",
+        "@taiga-ui/core": "5.36.0",
+        "@taiga-ui/icons": "5.36.0",
+        "@taiga-ui/kit": "5.36.0",
+        "@taiga-ui/layout": "5.36.0",
+        "@taiga-ui/legacy": "5.36.0",
+        "@taiga-ui/prettier-config": "0.577.0",
+        "@taiga-ui/styles": "5.36.0",
+        "@types/markdown-it": "14.2.0",
+        "@types/node": "^22.0.0",
+        "highlight.js": "11.11.1",
+        "less": "4.4.2",
+        "markdown-it": "14.3.3",
+        "ng-packagr": "20.3.2",
+        "ngx-highlightjs": "14.0.1",
+        "prettier": "3.10.2",
+        "prettier-plugin-taiga-mdast": "0.3.0",
+        "rxjs": "7.8.2",
+        "tslib": "2.8.1",
+        "typescript": "^5.9.3",
+        "zone.js": "0.15.1"
+    },
+    "peerDependencies": {
+        "@playwright/test": ">=1.51.0 <2"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    }
 }

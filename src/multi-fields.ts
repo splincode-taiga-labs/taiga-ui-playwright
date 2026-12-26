@@ -1,16 +1,24 @@
 import {expect, type Locator} from '@playwright/test';
 
 import {exactText, normalizeLabel} from './locator-text';
-import {getReplacementDropdown, openOwnedDropdown, type OwnedDropdown} from './owned-dropdown';
+import {
+    getReplacementDropdown,
+    openOwnedDropdown,
+    type OwnedDropdown,
+} from './owned-dropdown';
 
 const GROUP_SELECTOR = 'tui-opt-group[tuiMultiSelectGroup]';
 const SELECT_ALL_SELECTOR = `${GROUP_SELECTOR} > button[tuiOption][aria-checked]`;
 const ITEM_SELECTOR = `[tuiOption]:not(.t-empty, ${SELECT_ALL_SELECTOR})`;
 const OPTION_SELECTOR = `tui-data-list ${ITEM_SELECTOR}`;
-const DAY_SELECTOR = 'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
+const DAY_SELECTOR =
+    'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
 function ownedPortal(input: Locator) {
-    return openOwnedDropdown(input, 'Input has no unambiguous aria-controls relationship with its popup.');
+    return openOwnedDropdown(
+        input,
+        'Input has no unambiguous aria-controls relationship with its popup.',
+    );
 }
 
 /** Recover only when the owning input points to a newly mounted portal. */
@@ -27,8 +35,9 @@ async function clickOwnedOption(
             return;
         }
 
-        const {id, portal} = owned ?? await ownedPortal(input);
-        const option = portal.locator(selector)
+        const {id, portal} = owned ?? (await ownedPortal(input));
+        const option = portal
+            .locator(selector)
             .filter({hasText: exactText(label)})
             .filter({visible: true});
 
@@ -38,7 +47,8 @@ async function clickOwnedOption(
             await option.click({timeout: 3000});
             return;
         } catch (error) {
-            const replacement = attempt === 2 ? null : await getReplacementDropdown(input, id);
+            const replacement =
+                attempt === 2 ? null : await getReplacementDropdown(input, id);
 
             if (!replacement) {
                 throw error;
@@ -86,23 +96,33 @@ export class TuiMultiSelectHarness {
     public async selectGroup(label: string): Promise<void> {
         const {portal} = await ownedPortal(this.input);
         const header = '.t-label:text-is(' + JSON.stringify(label) + ')';
-        const group = portal.locator(GROUP_SELECTOR).filter({has: this.host.page().locator(header)});
+        const group = portal
+            .locator(GROUP_SELECTOR)
+            .filter({has: this.host.page().locator(header)});
         const options = group.locator(ITEM_SELECTOR).filter({visible: true});
 
-        await expect(group, `Expected exactly one MultiSelect group named "${label}"`).toHaveCount(1);
+        await expect(
+            group,
+            `Expected exactly one MultiSelect group named "${label}"`,
+        ).toHaveCount(1);
         await expect(options.first()).toBeVisible();
 
         const names = (await options.allInnerTexts()).map(normalizeLabel);
 
         if (new Set(names).size !== names.length) {
-            throw new Error(`MultiSelect group "${label}" contains duplicate option labels. Use scoped Locators.`);
+            throw new Error(
+                `MultiSelect group "${label}" contains duplicate option labels. Use scoped Locators.`,
+            );
         }
 
         for (const name of names) {
             const option = options.filter({hasText: exactText(name)});
             await expect(option).toHaveCount(1);
 
-            if (await option.isEnabled() && await option.getAttribute('aria-selected') !== 'true') {
+            if (
+                (await option.isEnabled()) &&
+                (await option.getAttribute('aria-selected')) !== 'true'
+            ) {
                 await option.click();
                 await expect(option).toHaveAttribute('aria-selected', 'true');
             }
@@ -113,7 +133,12 @@ export class TuiMultiSelectHarness {
         const chip = this.chips.filter({hasText: exactText(label)});
         const count = selected ? 1 : 0;
 
-        await clickOwnedOption(this.input, OPTION_SELECTOR, label, async () => await chip.count() === count);
+        await clickOwnedOption(
+            this.input,
+            OPTION_SELECTOR,
+            label,
+            async () => (await chip.count()) === count,
+        );
         await expect(chip).toHaveCount(count);
     }
 
@@ -122,7 +147,10 @@ export class TuiMultiSelectHarness {
         const {portal} = await ownedPortal(this.input);
         const option = portal.locator(SELECT_ALL_SELECTOR).filter({visible: true});
 
-        await expect(option, 'Expected exactly one select-all option in the owned dropdown').toHaveCount(1);
+        await expect(
+            option,
+            'Expected exactly one select-all option in the owned dropdown',
+        ).toHaveCount(1);
         await expect(option).toBeVisible();
         return option;
     }
@@ -131,7 +159,7 @@ export class TuiMultiSelectHarness {
     public async selectAll(): Promise<void> {
         const option = await this.getSelectAllOption();
 
-        if (await option.getAttribute('aria-checked') !== 'true') {
+        if ((await option.getAttribute('aria-checked')) !== 'true') {
             await option.click();
         }
     }
@@ -196,6 +224,9 @@ export class TuiInputRangeHarness {
     }
 }
 
-export const tuiMultiSelect = (host: Locator): TuiMultiSelectHarness => new TuiMultiSelectHarness(host);
-export const tuiInputDateMulti = (host: Locator): TuiInputDateMultiHarness => new TuiInputDateMultiHarness(host);
-export const tuiInputRange = (host: Locator): TuiInputRangeHarness => new TuiInputRangeHarness(host);
+export const tuiMultiSelect = (host: Locator): TuiMultiSelectHarness =>
+    new TuiMultiSelectHarness(host);
+export const tuiInputDateMulti = (host: Locator): TuiInputDateMultiHarness =>
+    new TuiInputDateMultiHarness(host);
+export const tuiInputRange = (host: Locator): TuiInputRangeHarness =>
+    new TuiInputRangeHarness(host);

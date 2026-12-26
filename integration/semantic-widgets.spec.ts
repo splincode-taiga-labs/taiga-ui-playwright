@@ -1,7 +1,14 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiBadge, tuiButtonLoading, tuiChip, tuiLink, tuiMeter,
-    tuiPager, tuiPin, tuiPincode, tuiSpinButton,
+    tuiBadge,
+    tuiButtonLoading,
+    tuiChip,
+    tuiLink,
+    tuiMeter,
+    tuiPager,
+    tuiPin,
+    tuiPincode,
+    tuiSpinButton,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -9,7 +16,9 @@ test.beforeEach(async ({page}) => {
     await expect(page.getByTestId('semantic-widgets')).toBeVisible();
 });
 
-test('SpinButton handles left/right and hides unavailable arrows at bounds', async ({page}) => {
+test('SpinButton handles left/right and hides unavailable arrows at bounds', async ({
+    page,
+}) => {
     const spin = tuiSpinButton(page.getByTestId('spin-widget'));
     await spin.increase();
     await expect(page.getByTestId('spin-model')).toHaveText('2');
@@ -22,7 +31,9 @@ test('SpinButton handles left/right and hides unavailable arrows at bounds', asy
     await expect(page.getByTestId('spin-model')).toHaveText('1');
 });
 
-test('Pincode accepts only configured-length digits and updates Angular form', async ({page}) => {
+test('Pincode accepts only configured-length digits and updates Angular form', async ({
+    page,
+}) => {
     const pin = tuiPincode(page.getByTestId('pincode-field'));
     await pin.enter('1234');
     await expect(page.getByTestId('pincode-model')).toHaveText('1234');
@@ -30,7 +41,9 @@ test('Pincode accepts only configured-length digits and updates Angular form', a
     await expect(pin.enter('ABCD')).rejects.toThrow(/numeric/);
 });
 
-test('ButtonLoading prevents action while loading and exposes accessible status', async ({page}) => {
+test('ButtonLoading prevents action while loading and exposes accessible status', async ({
+    page,
+}) => {
     const loading = tuiButtonLoading(page.getByTestId('loading-button'));
     await loading.click();
     await expect(page.getByTestId('loading-count')).toHaveText('1');
@@ -43,7 +56,9 @@ test('ButtonLoading prevents action while loading and exposes accessible status'
     await expect(page.getByTestId('loading-count')).toHaveText('2');
 });
 
-test('Pager changes its active index based on an external Angular signal', async ({page}) => {
+test('Pager changes its active index based on an external Angular signal', async ({
+    page,
+}) => {
     const pager = tuiPager(page.getByTestId('pager-widget'));
     await expect(pager.items).toHaveCount(8);
     await pager.expectIndex(0);
@@ -84,7 +99,9 @@ test('Pin open class reflects Angular input state', async ({page}) => {
     await pin.expectOpen(false);
 });
 
-test('Meter reports native numeric value and bounds after Angular update', async ({page}) => {
+test('Meter reports native numeric value and bounds after Angular update', async ({
+    page,
+}) => {
     const meter = tuiMeter(page.getByTestId('meter-widget'));
     expect(await meter.bounds()).toEqual({min: 0, max: 100});
     await meter.expectValue(25);

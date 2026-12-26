@@ -57,9 +57,13 @@ export class TuiFloatingContainerHarness {
 
     public async expectBackground(value: string): Promise<void> {
         await expect(this.host).toHaveAttribute('tuiFloatingContainer', '');
-        await expect.poll(() => this.host.evaluate((node) =>
-            getComputedStyle(node).getPropertyValue('--t-background').trim(),
-        )).toBe(value);
+        await expect
+            .poll(() =>
+                this.host.evaluate((node) =>
+                    getComputedStyle(node).getPropertyValue('--t-background').trim(),
+                ),
+            )
+            .toBe(value);
     }
 }
 

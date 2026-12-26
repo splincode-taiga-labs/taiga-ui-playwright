@@ -8,16 +8,31 @@ import {TuiLink} from '@taiga-ui/core';
     imports: [TuiDocMain, RouterLink, TuiLink],
     template: `
         <tui-doc-main>
-            <nav ngProjectAs="tuiDocHeader" class="docs-links">
-                <a tuiLink routerLink="/">Matrix</a>
+            <nav
+                ngProjectAs="tuiDocHeader"
+                class="docs-links"
+            >
+                <a
+                    tuiLink
+                    routerLink="/"
+                >
+                    Matrix
+                </a>
 
-                <a tuiLink routerLink="/guide">Guide</a>
+                <a
+                    tuiLink
+                    routerLink="/guide"
+                >
+                    Guide
+                </a>
                 <a
                     tuiLink
                     href="https://github.com/splincode-taiga-labs/taiga-ui-playwright"
                     target="_blank"
                     rel="noopener noreferrer"
-                >GitHub ↗</a>
+                >
+                    GitHub ↗
+                </a>
             </nav>
         </tui-doc-main>
     `,

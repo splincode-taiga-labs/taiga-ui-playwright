@@ -20,7 +20,9 @@ test('Icon follows its Taiga SVG resolver and serves both assets', async ({page}
     expect(await response.text()).toContain('<svg');
 });
 
-test('Filter updates a real Angular control when checkboxes are toggled', async ({page}) => {
+test('Filter updates a real Angular control when checkboxes are toggled', async ({
+    page,
+}) => {
     const filter = tuiFilter(page.getByTestId('filter-widget'));
     await filter.expectSize('s');
     await expect(filter.items).toHaveCount(5);
@@ -65,7 +67,9 @@ test('Compass reflects a new angle in the rendered CSS variable', async ({page})
     await expect(compass.expectDegrees(Number.NaN)).rejects.toThrow(/finite/);
 });
 
-test('ActionBar preserves actions while expanding and collapsing its menu', async ({page}) => {
+test('ActionBar preserves actions while expanding and collapsing its menu', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Show action bar'}).click();
     const bar = tuiActionBar(page.getByTestId('action-bar-widget'));
     await bar.expectSize('s');

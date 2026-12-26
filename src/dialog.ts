@@ -22,8 +22,10 @@ export class TuiDialog {
     public async close(): Promise<void> {
         await expect(this.host).toBeVisible();
 
-        if (await this.closeButton.count() === 0) {
-            throw new Error('This Taiga UI dialog has no close button (closable: false). Use a dialog action or dismiss it with its configured mechanism.');
+        if ((await this.closeButton.count()) === 0) {
+            throw new Error(
+                'This Taiga UI dialog has no close button (closable: false). Use a dialog action or dismiss it with its configured mechanism.',
+            );
         }
 
         await expect(this.closeButton).toBeEnabled();

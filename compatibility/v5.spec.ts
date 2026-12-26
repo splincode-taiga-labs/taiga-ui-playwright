@@ -6,7 +6,9 @@ const {tuiSelect, tuiComboBox, tuiDialog} = await packageApi('.');
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', {name: 'Taiga UI Playwright integration fixture'})).toBeVisible();
+    await expect(
+        page.getByRole('heading', {name: 'Taiga UI Playwright integration fixture'}),
+    ).toBeVisible();
 });
 
 test('Select updates real v5 Angular form', async ({page}) => {

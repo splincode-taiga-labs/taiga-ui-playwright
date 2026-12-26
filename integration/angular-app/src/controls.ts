@@ -32,52 +32,130 @@ import {
         <section data-testid="harness-controls">
             <h2>Additional real Taiga UI harnesses</h2>
 
-            <button data-testid="basic-button" tuiButton type="button" (click)="incrementClicks()">Save</button>
+            <button
+                data-testid="basic-button"
+                tuiButton
+                type="button"
+                (click)="incrementClicks()"
+            >
+                Save
+            </button>
             <output data-testid="basic-button-model">{{ clicks() }}</output>
-            <button data-testid="disabled-button" tuiButton type="button" disabled>Disabled</button>
+            <button
+                data-testid="disabled-button"
+                tuiButton
+                type="button"
+                disabled
+            >
+                Disabled
+            </button>
 
             <label>
-                <input data-testid="basic-checkbox" tuiCheckbox type="checkbox" [formControl]="checkbox" />
+                <input
+                    data-testid="basic-checkbox"
+                    tuiCheckbox
+                    type="checkbox"
+                    [formControl]="checkbox"
+                />
                 Subscribe
             </label>
             <output data-testid="basic-checkbox-model">{{ checkbox.value }}</output>
 
             <label>
-                <input data-testid="basic-radio-a" tuiRadio type="radio" name="basic-radio" value="A" [formControl]="radio" />
+                <input
+                    data-testid="basic-radio-a"
+                    tuiRadio
+                    type="radio"
+                    name="basic-radio"
+                    value="A"
+                    [formControl]="radio"
+                />
                 Option A
             </label>
             <label>
-                <input data-testid="basic-radio-b" tuiRadio type="radio" name="basic-radio" value="B" [formControl]="radio" />
+                <input
+                    data-testid="basic-radio-b"
+                    tuiRadio
+                    type="radio"
+                    name="basic-radio"
+                    value="B"
+                    [formControl]="radio"
+                />
                 Option B
             </label>
             <output data-testid="basic-radio-model">{{ radio.value }}</output>
 
             <tui-textfield data-testid="basic-input-field">
-                <input tuiInput aria-label="Basic text" [formControl]="text" />
+                <input
+                    tuiInput
+                    aria-label="Basic text"
+                    [formControl]="text"
+                />
             </tui-textfield>
             <output data-testid="basic-input-model">{{ text.value }}</output>
 
             <label>
-                <input data-testid="basic-switch" tuiSwitch type="checkbox" [formControl]="switched" />
+                <input
+                    data-testid="basic-switch"
+                    tuiSwitch
+                    type="checkbox"
+                    [formControl]="switched"
+                />
                 Notifications
             </label>
             <output data-testid="basic-switch-model">{{ switched.value }}</output>
 
             <tui-textfield data-testid="basic-textarea-field">
-                <textarea tuiTextarea aria-label="Notes" [formControl]="notes"></textarea>
+                <textarea
+                    tuiTextarea
+                    aria-label="Notes"
+                    [formControl]="notes"
+                ></textarea>
             </tui-textfield>
             <output data-testid="basic-textarea-model">{{ notes.value }}</output>
 
-            <tui-tabs data-testid="basic-tabs" [(activeItemIndex)]="tabIndex">
-                <button tuiTab type="button">Overview</button>
-                <button tuiTab type="button"><span>Details</span></button>
-                <button tuiTab type="button" disabled>Disabled tab</button>
-                <button tuiTab type="button">Details advanced</button>
-                <button tuiTab type="button">C++</button>
+            <tui-tabs
+                data-testid="basic-tabs"
+                [(activeItemIndex)]="tabIndex"
+            >
+                <button
+                    tuiTab
+                    type="button"
+                >
+                    Overview
+                </button>
+                <button
+                    tuiTab
+                    type="button"
+                >
+                    <span>Details</span>
+                </button>
+                <button
+                    tuiTab
+                    type="button"
+                    disabled
+                >
+                    Disabled tab
+                </button>
+                <button
+                    tuiTab
+                    type="button"
+                >
+                    Details advanced
+                </button>
+                <button
+                    tuiTab
+                    type="button"
+                >
+                    C++
+                </button>
             </tui-tabs>
             <output data-testid="basic-tabs-model">{{ tabIndex }}</output>
 
-            <tui-segmented data-testid="basic-segmented" [(activeItemIndex)]="segmentIndex">
+            <tui-segmented
+                data-testid="basic-segmented"
+                [(activeItemIndex)]="segmentIndex"
+            >
                 <button type="button">Day</button>
                 <button type="button">Week</button>
                 <button type="button">Month</button>
@@ -93,14 +171,42 @@ import {
                 <tui-expand>Shipping details content</tui-expand>
             </tui-accordion>
 
-            <tui-pagination data-testid="basic-pagination" [length]="3" [(index)]="paginationIndex" />
+            <tui-pagination
+                data-testid="basic-pagination"
+                [length]="3"
+                [(index)]="paginationIndex"
+            />
             <output data-testid="basic-pagination-model">{{ paginationIndex }}</output>
 
-            <tui-stepper data-testid="basic-stepper" [(activeItemIndex)]="stepIndex">
-                <button tuiStep type="button">Account</button>
-                <button tuiStep type="button">Shipping</button>
-                <button tuiStep type="button" disabled>Payment</button>
-                <button tuiStep type="button">Shipping details</button>
+            <tui-stepper
+                data-testid="basic-stepper"
+                [(activeItemIndex)]="stepIndex"
+            >
+                <button
+                    tuiStep
+                    type="button"
+                >
+                    Account
+                </button>
+                <button
+                    tuiStep
+                    type="button"
+                >
+                    Shipping
+                </button>
+                <button
+                    tuiStep
+                    type="button"
+                    disabled
+                >
+                    Payment
+                </button>
+                <button
+                    tuiStep
+                    type="button"
+                >
+                    Shipping details
+                </button>
             </tui-stepper>
             <output data-testid="basic-stepper-model">{{ stepIndex }}</output>
         </section>

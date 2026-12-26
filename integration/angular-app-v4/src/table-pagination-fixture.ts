@@ -7,7 +7,12 @@ import {TuiTablePagination} from '@taiga-ui/addon-table';
     template: `
         <section>
             <h2>TablePagination</h2>
-            <button type="button" (click)="mounted.set(true)">Mount v4 table pagination</button>
+            <button
+                type="button"
+                (click)="mounted.set(true)"
+            >
+                Mount v4 table pagination
+            </button>
             @if (mounted()) {
                 <tui-table-pagination
                     data-testid="v4-table-pagination"
@@ -16,7 +21,9 @@ import {TuiTablePagination} from '@taiga-ui/addon-table';
                     [total]="25"
                     (paginationChange)="page.set($event.page); size.set($event.size)"
                 />
-                <output data-testid="v4-table-pagination-model">{{ page() }} / {{ size() }}</output>
+                <output data-testid="v4-table-pagination-model">
+                    {{ page() }} / {{ size() }}
+                </output>
             }
         </section>
     `,

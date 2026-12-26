@@ -18,7 +18,7 @@ export class TuiComboBox extends BaseComboBox {
         await expect(option).toBeVisible();
         await expect(option).toBeEnabled();
 
-        if (await this.options.count() === 1) {
+        if ((await this.options.count()) === 1) {
             await this.input.press('Enter');
             return;
         }

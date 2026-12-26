@@ -1,6 +1,11 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiFiles, tuiTree, tuiInternationalPhone, tuiNotificationMiddle, tuiPreview, tuiPush,
+    tuiFiles,
+    tuiTree,
+    tuiInternationalPhone,
+    tuiNotificationMiddle,
+    tuiPreview,
+    tuiPush,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -8,7 +13,9 @@ test.beforeEach(async ({page}) => {
     await expect(page.getByTestId('remaining-kit')).toBeVisible();
 });
 
-test('Files expands hidden document items from a real TuiFiles template', async ({page}) => {
+test('Files expands hidden document items from a real TuiFiles template', async ({
+    page,
+}) => {
     const files = tuiFiles(page.getByTestId('files-widget'));
     await files.expectFile('File alpha.txt');
     await files.expand();
@@ -38,13 +45,17 @@ test('Tree finds a matching node when multiple sibling items exist', async ({pag
     await tree.expectNode('Updated tree node');
 });
 
-test('InternationalPhone accepts formatted input using its actual directive', async ({page}) => {
+test('InternationalPhone accepts formatted input using its actual directive', async ({
+    page,
+}) => {
     const phone = tuiInternationalPhone(page.getByTestId('international-phone-widget'));
     await phone.fill('+79110330102');
     await expect(page.getByTestId('phone-value')).toHaveText('+79110330102');
 });
 
-test('NotificationMiddle is a real closable portal and responds to Escape', async ({page}) => {
+test('NotificationMiddle is a real closable portal and responds to Escape', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open middle notification'}).click();
     const notice = tuiNotificationMiddle(page.locator('tui-notification-middle'));
     await notice.expectOpen('Loading account information');

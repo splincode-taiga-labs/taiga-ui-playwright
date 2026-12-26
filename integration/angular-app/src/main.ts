@@ -9,5 +9,11 @@ import {provideTaiga} from '@taiga-ui/core';
 import {FixtureApp} from './app';
 
 bootstrapApplication(FixtureApp, {
-    providers: [provideZonelessChangeDetection(), provideTaiga(), provideRouter([tuiRouteDialog(RoutableFixtureContent, {path: 'routable-fixture'})])],
+    providers: [
+        provideZonelessChangeDetection(),
+        provideTaiga(),
+        provideRouter([
+            tuiRouteDialog(RoutableFixtureContent, {path: 'routable-fixture'}),
+        ]),
+    ],
 }).catch((error: unknown) => console.error(error));

@@ -19,7 +19,12 @@ export class V4RouteDialogContent {}
     template: `
         <section>
             <h2>RoutableDialog</h2>
-            <button type="button" routerLink="/routed-v4-dialog">Open v4 routed dialog</button>
+            <button
+                type="button"
+                routerLink="/routed-v4-dialog"
+            >
+                Open v4 routed dialog
+            </button>
             <router-outlet />
         </section>
     `,

@@ -111,26 +111,30 @@ export class TuiAccordionHarness {
     public constructor(public readonly host: Locator) {}
 
     public trigger(name: string): Locator {
-        return this.host.locator('button[tuiAccordion]').filter({hasText: exactText(name)});
+        return this.host
+            .locator('button[tuiAccordion]')
+            .filter({hasText: exactText(name)});
     }
 
     public async expand(name: string): Promise<Locator> {
         const trigger = this.trigger(name);
         await expect(trigger).toHaveCount(1);
-        if (await trigger.getAttribute('aria-expanded') !== 'true') {
+        if ((await trigger.getAttribute('aria-expanded')) !== 'true') {
             await trigger.click();
         }
         await expect(trigger).toHaveAttribute('aria-expanded', 'true');
         const id = await trigger.getAttribute('aria-controls');
         if (!id) throw new Error('Accordion trigger is missing aria-controls');
-        const panel = this.host.locator('tui-expand').and(this.host.page().locator('[id=' + JSON.stringify(id) + ']'));
+        const panel = this.host
+            .locator('tui-expand')
+            .and(this.host.page().locator('[id=' + JSON.stringify(id) + ']'));
         await expect(panel).toBeVisible();
         return panel;
     }
 
     public async collapse(name: string): Promise<void> {
         const trigger = this.trigger(name);
-        if (await trigger.getAttribute('aria-expanded') === 'true') {
+        if ((await trigger.getAttribute('aria-expanded')) === 'true') {
             await trigger.click();
         }
         await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -141,9 +145,11 @@ export class TuiPaginationHarness {
     public constructor(public readonly host: Locator) {}
 
     public page(number: number): Locator {
-        return this.host.locator('button[automation-id="tui-pagination__element"]').filter({
-            hasText: new RegExp('^\\s*' + number + '\\s*$'),
-        });
+        return this.host
+            .locator('button[automation-id="tui-pagination__element"]')
+            .filter({
+                hasText: new RegExp('^\\s*' + number + '\\s*$'),
+            });
     }
 
     public async goTo(number: number): Promise<void> {
@@ -174,13 +180,19 @@ export class TuiStepperHarness {
 }
 
 export const tuiButton = (host: Locator): TuiButtonHarness => new TuiButtonHarness(host);
-export const tuiCheckbox = (host: Locator): TuiCheckboxHarness => new TuiCheckboxHarness(host);
+export const tuiCheckbox = (host: Locator): TuiCheckboxHarness =>
+    new TuiCheckboxHarness(host);
 export const tuiRadio = (host: Locator): TuiRadioHarness => new TuiRadioHarness(host);
 export const tuiInput = (host: Locator): TuiInputHarness => new TuiInputHarness(host);
 export const tuiSwitch = (host: Locator): TuiSwitchHarness => new TuiSwitchHarness(host);
-export const tuiTextarea = (host: Locator): TuiTextareaHarness => new TuiTextareaHarness(host);
+export const tuiTextarea = (host: Locator): TuiTextareaHarness =>
+    new TuiTextareaHarness(host);
 export const tuiTabs = (host: Locator): TuiTabsHarness => new TuiTabsHarness(host);
-export const tuiSegmented = (host: Locator): TuiSegmentedHarness => new TuiSegmentedHarness(host);
-export const tuiAccordion = (host: Locator): TuiAccordionHarness => new TuiAccordionHarness(host);
-export const tuiPagination = (host: Locator): TuiPaginationHarness => new TuiPaginationHarness(host);
-export const tuiStepper = (host: Locator): TuiStepperHarness => new TuiStepperHarness(host);
+export const tuiSegmented = (host: Locator): TuiSegmentedHarness =>
+    new TuiSegmentedHarness(host);
+export const tuiAccordion = (host: Locator): TuiAccordionHarness =>
+    new TuiAccordionHarness(host);
+export const tuiPagination = (host: Locator): TuiPaginationHarness =>
+    new TuiPaginationHarness(host);
+export const tuiStepper = (host: Locator): TuiStepperHarness =>
+    new TuiStepperHarness(host);

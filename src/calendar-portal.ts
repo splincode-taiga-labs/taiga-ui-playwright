@@ -2,8 +2,14 @@ import {expect, type Locator} from '@playwright/test';
 
 import {getReplacementDropdown, openOwnedDropdown} from './owned-dropdown';
 
-export function ownedCalendarPortal(input: Locator, field: string): ReturnType<typeof openOwnedDropdown> {
-    return openOwnedDropdown(input, `${field} requires a single aria-controls ID to identify its calendar portal.`);
+export function ownedCalendarPortal(
+    input: Locator,
+    field: string,
+): ReturnType<typeof openOwnedDropdown> {
+    return openOwnedDropdown(
+        input,
+        `${field} requires a single aria-controls ID to identify its calendar portal.`,
+    );
 }
 
 export async function clickOwnedCalendarCell(
@@ -25,7 +31,8 @@ export async function clickOwnedCalendarCell(
 
             return;
         } catch (error) {
-            const replacement = attempt === 2 ? null : await getReplacementDropdown(input, id);
+            const replacement =
+                attempt === 2 ? null : await getReplacementDropdown(input, id);
 
             if (!replacement) {
                 throw error;

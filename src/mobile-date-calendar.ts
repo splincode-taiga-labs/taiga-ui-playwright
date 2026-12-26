@@ -25,17 +25,22 @@ export class TuiMobileDateCalendarHarness {
 
     public async portal(): Promise<Locator> {
         await expect(this.input).toHaveCount(1);
-        await expect(this.input, 'Open tuiMobileCalendar before selecting a date')
-            .toHaveAttribute('aria-expanded', 'true');
+        await expect(
+            this.input,
+            'Open tuiMobileCalendar before selecting a date',
+        ).toHaveAttribute('aria-expanded', 'true');
 
         const id = (await this.input.getAttribute('aria-controls'))?.trim();
 
         if (!id || id.split(/\s+/).length !== 1) {
-            throw new Error('Mobile calendar requires one aria-controls ID for its owning input.');
+            throw new Error(
+                'Mobile calendar requires one aria-controls ID for its owning input.',
+            );
         }
 
         const page = this.host.page();
-        const portal = page.locator('tui-mobile-calendar-dropdown:visible')
+        const portal = page
+            .locator('tui-mobile-calendar-dropdown:visible')
             .and(page.locator('[id=' + JSON.stringify(id) + ']'));
 
         await expect(portal).toHaveCount(1);
@@ -49,7 +54,9 @@ export class TuiMobileDateCalendarHarness {
     private async scrollEarlier(portal: Locator, month: Locator): Promise<void> {
         const viewport = portal.locator('tui-mobile-calendar .t-months');
         await expect(viewport).toHaveCount(1);
-        const height = await month.evaluate((element) => element.getBoundingClientRect().height);
+        const height = await month.evaluate(
+            (element) => element.getBoundingClientRect().height,
+        );
 
         // Keep the anchor in the rendered range while revealing its predecessor.
         await viewport.evaluate((element, monthHeight) => {
@@ -66,12 +73,14 @@ export class TuiMobileDateCalendarHarness {
 
         // Taiga UI opens a saved range at its end, which can leave the start
         // month outside the virtualized DOM even for an adjacent-month range.
-        if (await selected.count() === 0 && await end.count() === 1) {
+        if ((await selected.count()) === 0 && (await end.count()) === 1) {
             await this.scrollEarlier(portal, end);
         }
 
-        await expect(selected, 'Expected one selected date or range start month in the owned mobile calendar')
-            .toHaveCount(1);
+        await expect(
+            selected,
+            'Expected one selected date or range start month in the owned mobile calendar',
+        ).toHaveCount(1);
 
         return selected;
     }
@@ -80,9 +89,9 @@ export class TuiMobileDateCalendarHarness {
         validDay(day);
 
         const selectedMonth = await this.selectedMonth(portal);
-        const cell = selectedMonth.locator(
-            'tui-mobile-calendar-sheet ' + DAY_CELL,
-        ).filter({hasText: exactText(String(day))});
+        const cell = selectedMonth
+            .locator('tui-mobile-calendar-sheet ' + DAY_CELL)
+            .filter({hasText: exactText(String(day))});
 
         await expect(cell).toHaveCount(1);
         await expect(cell).toBeVisible();
@@ -103,15 +112,18 @@ export class TuiMobileDateCalendarHarness {
         const sibling = direction === 'next' ? 'following-sibling' : 'preceding-sibling';
         const adjacent = selected.locator('xpath=' + sibling + '::section[1]');
 
-        if (direction === 'previous' && await adjacent.count() === 0) {
+        if (direction === 'previous' && (await adjacent.count()) === 0) {
             await this.scrollEarlier(portal, selected);
         }
 
-        await expect(adjacent, 'Expected an adjacent rendered mobile calendar month')
-            .toHaveCount(1);
+        await expect(
+            adjacent,
+            'Expected an adjacent rendered mobile calendar month',
+        ).toHaveCount(1);
         await adjacent.scrollIntoViewIfNeeded();
 
-        const cell = adjacent.locator('tui-mobile-calendar-sheet ' + DAY_CELL)
+        const cell = adjacent
+            .locator('tui-mobile-calendar-sheet ' + DAY_CELL)
             .filter({hasText: exactText(String(day))});
 
         await expect(cell).toHaveCount(1);
@@ -128,7 +140,7 @@ export class TuiMobileDateCalendarHarness {
     }
 
     public async selectDay(day: number): Promise<void> {
-        if (await this.input.getAttribute('tuiInputDateRange') !== null) {
+        if ((await this.input.getAttribute('tuiInputDateRange')) !== null) {
             throw new Error('Use selectRange() for a mobile InputDateRange field.');
         }
 
@@ -143,8 +155,10 @@ export class TuiMobileDateCalendarHarness {
         day: number,
         direction: 'next' | 'previous' = 'next',
     ): Promise<void> {
-        if (await this.input.getAttribute('tuiInputDateRange') !== null) {
-            throw new Error('Use selectRangeAcrossNextMonth() for a mobile date-range field.');
+        if ((await this.input.getAttribute('tuiInputDateRange')) !== null) {
+            throw new Error(
+                'Use selectRangeAcrossNextMonth() for a mobile date-range field.',
+            );
         }
 
         const portal = await this.portal();
@@ -154,9 +168,14 @@ export class TuiMobileDateCalendarHarness {
     }
 
     /** Choose a forward range that crosses into the following calendar month. */
-    public async selectRangeAcrossNextMonth(startDay: number, endDay: number): Promise<void> {
-        if (await this.input.getAttribute('tuiInputDateRange') === null) {
-            throw new Error('Use selectAdjacentMonthDay() for a mobile single-date field.');
+    public async selectRangeAcrossNextMonth(
+        startDay: number,
+        endDay: number,
+    ): Promise<void> {
+        if ((await this.input.getAttribute('tuiInputDateRange')) === null) {
+            throw new Error(
+                'Use selectAdjacentMonthDay() for a mobile single-date field.',
+            );
         }
 
         validDay(startDay);
@@ -171,7 +190,7 @@ export class TuiMobileDateCalendarHarness {
 
     /** Replace a range within its start month, including a saved cross-month range. */
     public async selectRange(start: number, end: number): Promise<void> {
-        if (await this.input.getAttribute('tuiInputDateRange') === null) {
+        if ((await this.input.getAttribute('tuiInputDateRange')) === null) {
             throw new Error('Use selectDay() for a mobile InputDate field.');
         }
 

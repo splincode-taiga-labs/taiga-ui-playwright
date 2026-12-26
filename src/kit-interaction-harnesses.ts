@@ -4,7 +4,9 @@ import {clickOwnedCalendarCell} from './calendar-portal';
 
 function validateMonthIndex(index: number): void {
     if (!Number.isInteger(index) || index < 0 || index > 11) {
-        throw new RangeError('Month index must be an integer between 0 (January) and 11 (December).');
+        throw new RangeError(
+            'Month index must be an integer between 0 (January) and 11 (December).',
+        );
     }
 }
 
@@ -47,7 +49,9 @@ export class TuiLineClampHarness {
     }
 
     public async maxHeight(): Promise<number> {
-        return this.host.evaluate((element) => parseFloat(getComputedStyle(element).maxHeight));
+        return this.host.evaluate((element) =>
+            parseFloat(getComputedStyle(element).maxHeight),
+        );
     }
 }
 
@@ -86,7 +90,9 @@ export class TuiTimelineHarness {
     public constructor(public readonly host: Locator) {}
 
     public get dragHandle(): Locator {
-        return this.host.locator('label[tuiTimelineItem] input[type="range"].t-input_drag');
+        return this.host.locator(
+            'label[tuiTimelineItem] input[type="range"].t-input_drag',
+        );
     }
 
     public async moveStartOneStepRight(): Promise<void> {
@@ -97,7 +103,9 @@ export class TuiTimelineHarness {
         await expect(this.dragHandle).toHaveValue(String(before + 1));
     }
 
-    public async expectOrientation(orientation: 'horizontal' | 'vertical'): Promise<void> {
+    public async expectOrientation(
+        orientation: 'horizontal' | 'vertical',
+    ): Promise<void> {
         await expect(this.host).toHaveAttribute('data-orientation', orientation);
     }
 }
@@ -129,8 +137,10 @@ export class TuiInputMonthRangeHarness {
 
 export const tuiDataListWrapper = (host: Locator): TuiDataListWrapperHarness =>
     new TuiDataListWrapperHarness(host);
-export const tuiLineClamp = (host: Locator): TuiLineClampHarness => new TuiLineClampHarness(host);
+export const tuiLineClamp = (host: Locator): TuiLineClampHarness =>
+    new TuiLineClampHarness(host);
 export const tuiBlock = (host: Locator): TuiBlockHarness => new TuiBlockHarness(host);
-export const tuiTimeline = (host: Locator): TuiTimelineHarness => new TuiTimelineHarness(host);
+export const tuiTimeline = (host: Locator): TuiTimelineHarness =>
+    new TuiTimelineHarness(host);
 export const tuiInputMonthRange = (host: Locator): TuiInputMonthRangeHarness =>
     new TuiInputMonthRangeHarness(host);

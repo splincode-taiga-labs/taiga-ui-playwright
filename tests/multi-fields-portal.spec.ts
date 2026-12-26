@@ -6,19 +6,23 @@ const cases = [
     {
         name: 'MultiSelect',
         inputAttribute: 'tuiInputChip',
-        optionMarkup: '<tui-data-list><button tuiOption type="button">Estonia</button></tui-data-list>',
+        optionMarkup:
+            '<tui-data-list><button tuiOption type="button">Estonia</button></tui-data-list>',
         label: 'Estonia',
     },
     {
         name: 'InputDateMulti',
         inputAttribute: 'tuiInputDateMulti',
-        optionMarkup: '<tui-calendar-sheet><button automation-id="tui-calendar-sheet__cell" type="button">17</button></tui-calendar-sheet>',
+        optionMarkup:
+            '<tui-calendar-sheet><button automation-id="tui-calendar-sheet__cell" type="button">17</button></tui-calendar-sheet>',
         label: '17',
     },
 ] as const;
 
 for (const scenario of cases) {
-    test(`${scenario.name} reacquires its own portal after detachment before click`, async ({page}) => {
+    test(`${scenario.name} reacquires its own portal after detachment before click`, async ({
+        page,
+    }) => {
         await page.setContent(`
             <tui-textfield data-testid="field">
                 <input ${scenario.inputAttribute} aria-expanded="false" aria-controls="portal-1">
@@ -86,7 +90,10 @@ for (const scenario of cases) {
         await expect(page.locator('#model')).toHaveText(scenario.label);
         await expect(host.locator('tui-textfield-item')).toHaveText(scenario.label);
         await expect(page.getByTestId('unrelated-portal')).toBeVisible();
-        await expect(page.locator('body')).not.toHaveAttribute('data-decoy-clicked', 'true');
+        await expect(page.locator('body')).not.toHaveAttribute(
+            'data-decoy-clicked',
+            'true',
+        );
         expect(await page.evaluate(() => document.body.dataset.remounts)).toBe('1');
     });
 }

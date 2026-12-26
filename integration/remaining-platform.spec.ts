@@ -1,6 +1,10 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiFullscreen, tuiRoutableDialog, tuiDynamicHeader, tuiNavigation, tuiPdfViewer,
+    tuiFullscreen,
+    tuiRoutableDialog,
+    tuiDynamicHeader,
+    tuiNavigation,
+    tuiPdfViewer,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -20,14 +24,19 @@ test('RoutableDialog opens from an Angular Router route', async ({page}) => {
 });
 
 test('DynamicHeader projects content inside its scroll container', async ({page}) => {
-    await tuiDynamicHeader(page.getByTestId('dynamic-header-widget'))
-        .expectTitle('Dynamic header content');
+    await tuiDynamicHeader(page.getByTestId('dynamic-header-widget')).expectTitle(
+        'Dynamic header content',
+    );
     const container = page.getByTestId('dynamic-header-container');
     const scrollTo = (top: number): Promise<void> =>
-        container.evaluate((element, next) => new Promise<void>((resolve) => {
-            element.addEventListener('scroll', () => resolve(), {once: true});
-            (element as HTMLElement).scrollTop = next;
-        }), top);
+        container.evaluate(
+            (element, next) =>
+                new Promise<void>((resolve) => {
+                    element.addEventListener('scroll', () => resolve(), {once: true});
+                    (element as HTMLElement).scrollTop = next;
+                }),
+            top,
+        );
 
     await scrollTo(20);
     await scrollTo(70);
@@ -37,7 +46,9 @@ test('DynamicHeader projects content inside its scroll container', async ({page}
     await header.expectDirection('1');
 });
 
-test('Navigation aside updates expanded presentation on input changes', async ({page}) => {
+test('Navigation aside updates expanded presentation on input changes', async ({
+    page,
+}) => {
     const nav = tuiNavigation(page.getByTestId('navigation-widget'));
     await nav.expectExpanded(false);
     await page.getByRole('button', {name: 'Expand aside navigation'}).click();
@@ -45,7 +56,9 @@ test('Navigation aside updates expanded presentation on input changes', async ({
     await expect(nav.host.getByRole('link', {name: 'Navigation home'})).toBeVisible();
 });
 
-test('PdfViewer renders a fullscreen dialog with projected title and actions', async ({page}) => {
+test('PdfViewer renders a fullscreen dialog with projected title and actions', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open PDF viewer'}).click();
     const pdf = tuiPdfViewer(page.getByTestId('pdf-viewer-widget'));
     await pdf.expectPdf('Sample.pdf');

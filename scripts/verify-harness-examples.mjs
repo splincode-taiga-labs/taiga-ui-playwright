@@ -22,8 +22,10 @@ try {
     const examples = metadata.harnesses.filter(({exampleScope}) => exampleScope === 'fixture');
 
     for (const entrypoint of ['@taiga-ui-labs/playwright', '@taiga-ui-labs/playwright/v4']) {
-        assert.ok(examples.some((example) => example.entrypoint === entrypoint),
-            'No fixture examples were generated for ' + entrypoint);
+        assert.ok(
+            examples.some((example) => example.entrypoint === entrypoint),
+            'No fixture examples were generated for ' + entrypoint,
+        );
     }
 
     for (const {entrypoint, factory, example} of examples) {
@@ -49,13 +51,22 @@ try {
         reuseExistingServer: !process.env.CI,
     }));
 
-    writeFileSync(join(cwd, 'playwright.config.mjs'), 'export default ' + JSON.stringify({
-        projects, webServer, retries: 0, workers: 2, reporter: 'list',
-    }));
+    writeFileSync(
+        join(cwd, 'playwright.config.mjs'),
+        'export default ' +
+            JSON.stringify({
+                projects,
+                webServer,
+                retries: 0,
+                workers: 2,
+                reporter: 'list',
+            }),
+    );
 
-    const test = spawnSync(process.execPath, [
-        resolve('node_modules/@playwright/test/cli.js'), 'test',
-    ], {cwd, stdio: 'inherit'});
+    const test = spawnSync(process.execPath, [resolve('node_modules/@playwright/test/cli.js'), 'test'], {
+        cwd,
+        stdio: 'inherit',
+    });
 
     if (test.error) {
         throw test.error;

@@ -1,5 +1,11 @@
 import {expect, test} from '@playwright/test';
-import {tuiConfirm, tuiToast, tuiForm, tuiItemGroup, tuiShrinkWrap} from '../src/index.js';
+import {
+    tuiConfirm,
+    tuiToast,
+    tuiForm,
+    tuiItemGroup,
+    tuiShrinkWrap,
+} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
@@ -19,15 +25,21 @@ test('Confirm rejects and accepts through its real Taiga UI dialog', async ({pag
     await expect(page.getByTestId('confirm-result')).toHaveText('yes');
 });
 
-test('Confirm uses its own dialog when another visible dialog has the same action', async ({page}) => {
+test('Confirm uses its own dialog when another visible dialog has the same action', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Request confirmation'}).click();
-    const confirm = tuiConfirm(page.locator('tui-dialog').filter({hasText: 'Are you sure?'}));
+    const confirm = tuiConfirm(
+        page.locator('tui-dialog').filter({hasText: 'Are you sure?'}),
+    );
 
     await page.evaluate(() => {
         const unrelated = document.createElement('tui-dialog');
         unrelated.setAttribute('data-testid', 'unrelated-confirm-dialog');
-        unrelated.style.cssText = 'position:fixed;right:0;bottom:0;z-index:0;display:block';
-        unrelated.innerHTML = '<div class="t-content">Unrelated confirmation</div><button type="button">Proceed</button>';
+        unrelated.style.cssText =
+            'position:fixed;right:0;bottom:0;z-index:0;display:block';
+        unrelated.innerHTML =
+            '<div class="t-content">Unrelated confirmation</div><button type="button">Proceed</button>';
         unrelated.querySelector('button')?.addEventListener('click', () => {
             unrelated.setAttribute('data-selected', 'true');
         });
@@ -51,7 +63,9 @@ test('Confirm resolves immediately when there are no unsaved changes', async ({p
     await expect(page.locator('tui-dialog:visible')).toHaveCount(0);
 });
 
-test('Toast opens with an appearance and closes through its real button', async ({page}) => {
+test('Toast opens with an appearance and closes through its real button', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Show toast'}).click();
     const toast = tuiToast(page.locator('tui-toast'));
     await toast.expectState('Changes saved', 'positive');
@@ -60,7 +74,9 @@ test('Toast opens with an appearance and closes through its real button', async 
     await expect(page.getByTestId('toast-result')).toHaveText('closed');
 });
 
-test('Form updates host size, preserves injected child defaults, and submits', async ({page}) => {
+test('Form updates host size, preserves injected child defaults, and submits', async ({
+    page,
+}) => {
     const form = tuiForm(page.getByTestId('form-widget'));
     await form.expectSize('l');
     await form.expectInheritedButtonSize('l');
@@ -83,7 +99,9 @@ test('ItemGroup scrolls a horizontal list to the clicked last item', async ({pag
     await group.expectOrientation(false);
 });
 
-test('ShrinkWrap updates computed maximum width from its Angular input', async ({page}) => {
+test('ShrinkWrap updates computed maximum width from its Angular input', async ({
+    page,
+}) => {
     const shrink = tuiShrinkWrap(page.getByTestId('shrink-wrap-widget'));
     await shrink.expectMaxInlineSize(180);
     await page.getByRole('button', {name: 'Narrow shrink wrap'}).click();

@@ -4,13 +4,26 @@ import {tuiInputDate, tuiInputDateMulti, TuiInputDateMultiHarness} from '../src/
 
 test.describe.configure({retries: 0});
 
-const day = '<tui-calendar-sheet><button automation-id="tui-calendar-sheet__cell">17</button></tui-calendar-sheet>';
+const day =
+    '<tui-calendar-sheet><button automation-id="tui-calendar-sheet__cell">17</button></tui-calendar-sheet>';
 
 for (const scenario of [
-    {name: 'InputDate', attr: 'tuiInputDate', select: tuiInputDate, markup: '<tui-calendar>' + day + '</tui-calendar>'},
-    {name: 'InputDateMulti', attr: 'tuiInputDateMulti', select: tuiInputDateMulti, markup: day},
+    {
+        name: 'InputDate',
+        attr: 'tuiInputDate',
+        select: tuiInputDate,
+        markup: '<tui-calendar>' + day + '</tui-calendar>',
+    },
+    {
+        name: 'InputDateMulti',
+        attr: 'tuiInputDateMulti',
+        select: tuiInputDateMulti,
+        markup: day,
+    },
 ] as const) {
-    test(`${scenario.name} does not reopen a dropdown whose ownership was cleared during a click`, async ({page}) => {
+    test(`${scenario.name} does not reopen a dropdown whose ownership was cleared during a click`, async ({
+        page,
+    }) => {
         await page.setContent(`
             <tui-textfield>
                 <input ${scenario.attr} aria-expanded="true" aria-controls="original">
@@ -24,11 +37,15 @@ for (const scenario of [
             const original = document.querySelector('#original')!;
             const result = document.querySelector('#result')!;
 
-            original.querySelector('button')!.addEventListener('pointerover', () => {
-                original.remove();
-                input.removeAttribute('aria-controls');
-                input.setAttribute('aria-expanded', 'false');
-            }, {once: true});
+            original.querySelector('button')!.addEventListener(
+                'pointerover',
+                () => {
+                    original.remove();
+                    input.removeAttribute('aria-controls');
+                    input.setAttribute('aria-expanded', 'false');
+                },
+                {once: true},
+            );
 
             input.addEventListener('click', () => {
                 input.setAttribute('aria-controls', 'reopened');
@@ -46,7 +63,8 @@ for (const scenario of [
 
         const field = page.locator('tui-textfield');
         const harness = scenario.select(field);
-        const operation = 'selectDay' in harness ? harness.selectDay(17) : harness.toggleDay(17);
+        const operation =
+            'selectDay' in harness ? harness.selectDay(17) : harness.toggleDay(17);
 
         await expect(operation).rejects.toThrow(/locator\.click/);
         await expect(page.locator('#result')).toHaveText('untouched');
@@ -55,7 +73,9 @@ for (const scenario of [
     });
 }
 
-test('InputDateMulti never reopens a replacement that closes after its ownership was observed', async ({page}) => {
+test('InputDateMulti never reopens a replacement that closes after its ownership was observed', async ({
+    page,
+}) => {
     await page.setContent(`
         <tui-textfield>
             <input tuiInputDateMulti aria-expanded="true" aria-controls="original">
@@ -68,14 +88,18 @@ test('InputDateMulti never reopens a replacement that closes after its ownership
     await input.evaluate((element) => {
         const original = document.querySelector('#original')!;
 
-        original.querySelector('button')!.addEventListener('pointerover', () => {
-            const replacement = original.cloneNode(true) as HTMLElement;
+        original.querySelector('button')!.addEventListener(
+            'pointerover',
+            () => {
+                const replacement = original.cloneNode(true) as HTMLElement;
 
-            original.remove();
-            replacement.id = 'replacement';
-            document.body.append(replacement);
-            element.setAttribute('aria-controls', 'replacement');
-        }, {once: true});
+                original.remove();
+                replacement.id = 'replacement';
+                document.body.append(replacement);
+                element.setAttribute('aria-controls', 'replacement');
+            },
+            {once: true},
+        );
 
         element.addEventListener('click', () => {
             element.dataset.reopened = 'true';
@@ -89,7 +113,11 @@ test('InputDateMulti never reopens a replacement that closes after its ownership
     input.getAttribute = async (name, options) => {
         const value = await read(name, options);
 
-        if (name === 'aria-expanded' && value === 'true' && await read('aria-controls') === 'replacement') {
+        if (
+            name === 'aria-expanded' &&
+            value === 'true' &&
+            (await read('aria-controls')) === 'replacement'
+        ) {
             await input.evaluate((element) => {
                 document.querySelector('#replacement')!.remove();
                 element.setAttribute('aria-expanded', 'false');
@@ -106,7 +134,9 @@ test('InputDateMulti never reopens a replacement that closes after its ownership
         }
     }
 
-    await expect(new FixtureHarness(page.locator('tui-textfield')).toggleDay(17)).rejects.toThrow();
+    await expect(
+        new FixtureHarness(page.locator('tui-textfield')).toggleDay(17),
+    ).rejects.toThrow();
     await expect(input).not.toHaveAttribute('data-reopened', 'true');
     await expect(input).toHaveAttribute('aria-expanded', 'false');
 });

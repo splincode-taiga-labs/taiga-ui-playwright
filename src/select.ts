@@ -8,6 +8,9 @@ export class TuiSelect extends TuiOptionsField {
     }
 }
 
-export function tuiSelect(host: Locator, options: TuiOptionsFieldOptions = {}): TuiSelect {
+export function tuiSelect(
+    host: Locator,
+    options: TuiOptionsFieldOptions = {},
+): TuiSelect {
     return new TuiSelect(host, options);
 }

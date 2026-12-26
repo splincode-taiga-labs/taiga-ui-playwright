@@ -1,5 +1,11 @@
 import {expect, test} from '@playwright/test';
-import {tuiCounter, tuiExpand, tuiInputInline, tuiRadioList, tuiRange} from '../src/index.js';
+import {
+    tuiCounter,
+    tuiExpand,
+    tuiInputInline,
+    tuiRadioList,
+    tuiRange,
+} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
@@ -18,7 +24,9 @@ test('Counter honors bounds and updates Angular FormControl', async ({page}) => 
     await expect(counter.decrement).toBeDisabled();
 });
 
-test('RadioList selects one named radio and changes the reactive form model', async ({page}) => {
+test('RadioList selects one named radio and changes the reactive form model', async ({
+    page,
+}) => {
     const radio = tuiRadioList(page.getByTestId('radio-list-widget'));
     await radio.select('Medium');
     await expect(page.getByTestId('radio-list-model')).toHaveText('Medium');
@@ -33,10 +41,14 @@ test('InputInline mirrors its native input and Angular model', async ({page}) =>
     await expect(page.getByTestId('inline-model')).toHaveText('Edited inline');
     await inline.fill('');
     await expect(page.getByTestId('inline-model')).toHaveText('');
-    await expect(inline.host.locator('[automation-id="tui-input-inline__placeholder"]')).toBeVisible();
+    await expect(
+        inline.host.locator('[automation-id="tui-input-inline__placeholder"]'),
+    ).toBeVisible();
 });
 
-test('Range changes its start and end through native thumb keyboard navigation', async ({page}) => {
+test('Range changes its start and end through native thumb keyboard navigation', async ({
+    page,
+}) => {
     const range = tuiRange(page.getByTestId('range-widget'));
     await expect(range.start).toHaveValue('30');
     await expect(range.end).toHaveValue('70');

@@ -25,7 +25,9 @@ import {TuiCalendarMonth, TuiInputDate, TuiInputTime, TuiInputYear} from '@taiga
                 (dayClick)="calendarValue.set($event)"
             />
             <output data-testid="calendar-model">
-                {{ calendarValue()?.year }}-{{ calendarValue()?.month }}-{{ calendarValue()?.day }}
+                {{ calendarValue()?.year }}-{{ calendarValue()?.month }}-{{
+                    calendarValue()?.day
+                }}
             </output>
 
             <tui-calendar-month
@@ -39,21 +41,38 @@ import {TuiCalendarMonth, TuiInputDate, TuiInputTime, TuiInputYear} from '@taiga
             </output>
 
             <tui-textfield data-testid="date-input-field">
-                <input tuiInputDate aria-label="Appointment date" [formControl]="date" />
+                <input
+                    tuiInputDate
+                    aria-label="Appointment date"
+                    [formControl]="date"
+                />
                 <tui-calendar *tuiDropdown />
             </tui-textfield>
-            <output data-testid="date-model">{{ date.value?.year }}-{{ date.value?.month }}-{{ date.value?.day }}</output>
+            <output data-testid="date-model">
+                {{ date.value?.year }}-{{ date.value?.month }}-{{ date.value?.day }}
+            </output>
 
             <tui-textfield data-testid="year-input-field">
-                <input tuiInputYear aria-label="Graduation year" [formControl]="year" />
+                <input
+                    tuiInputYear
+                    aria-label="Graduation year"
+                    [formControl]="year"
+                />
                 <tui-calendar-year *tuiDropdown />
             </tui-textfield>
             <output data-testid="year-model">{{ year.value ?? 'null' }}</output>
 
             <tui-textfield data-testid="time-input-field">
-                <input tuiInputTime aria-label="Meeting time" mode="HH:MM" [formControl]="time" />
+                <input
+                    tuiInputTime
+                    aria-label="Meeting time"
+                    mode="HH:MM"
+                    [formControl]="time"
+                />
             </tui-textfield>
-            <output data-testid="time-model">{{ time.value?.hours }}:{{ time.value?.minutes }}</output>
+            <output data-testid="time-model">
+                {{ time.value?.hours }}:{{ time.value?.minutes }}
+            </output>
         </section>
     `,
 })

@@ -49,7 +49,9 @@ export class TuiTextfieldHarness {
     public constructor(public readonly host: Locator) {}
 
     public get input(): Locator {
-        return this.host.locator('input:not([aria-hidden="true"]), textarea, select').first();
+        return this.host
+            .locator('input:not([aria-hidden="true"]), textarea, select')
+            .first();
     }
 
     public get clearButton(): Locator {
@@ -79,15 +81,27 @@ export class TuiScrollbarHarness {
 
     public async scrollToBottom(): Promise<void> {
         await this.host.scrollIntoViewIfNeeded();
-        await this.host.evaluate((element) => element.scrollTo({top: element.scrollHeight, behavior: 'instant'}));
-        await expect.poll(() => this.host.evaluate(
-            (element) => element.scrollTop + element.clientHeight >= element.scrollHeight - 1,
-        )).toBe(true);
+        await this.host.evaluate((element) =>
+            element.scrollTo({top: element.scrollHeight, behavior: 'instant'}),
+        );
+        await expect
+            .poll(() =>
+                this.host.evaluate(
+                    (element) =>
+                        element.scrollTop + element.clientHeight >=
+                        element.scrollHeight - 1,
+                ),
+            )
+            .toBe(true);
     }
 
     public async scrollToTop(): Promise<void> {
-        await this.host.evaluate((element) => element.scrollTo({top: 0, behavior: 'instant'}));
-        await expect.poll(() => this.host.evaluate((element) => element.scrollTop)).toBe(0);
+        await this.host.evaluate((element) =>
+            element.scrollTo({top: 0, behavior: 'instant'}),
+        );
+        await expect
+            .poll(() => this.host.evaluate((element) => element.scrollTop))
+            .toBe(0);
     }
 
     public async scrollOffset(): Promise<number> {
@@ -105,24 +119,33 @@ export class TuiCarouselHarness {
     /** v4 throttles horizontal wheel by 500ms; retry only until the active slide changes. */
     private async moveV4(direction: -1 | 1): Promise<void> {
         const slides = this.host.locator('fieldset.t-item');
-        const active = async (): Promise<number> => slides.evaluateAll((nodes) =>
-            nodes.findIndex((node) => !(node as HTMLFieldSetElement).disabled),
-        );
+        const active = async (): Promise<number> =>
+            slides.evaluateAll((nodes) =>
+                nodes.findIndex((node) => !(node as HTMLFieldSetElement).disabled),
+            );
         const initial = await active();
-        const target = Math.max(0, Math.min(initial + direction, await slides.count() - 1));
+        const target = Math.max(
+            0,
+            Math.min(initial + direction, (await slides.count()) - 1),
+        );
 
         if (target === initial) {
             return;
         }
 
         await this.host.locator('.t-scroller').hover();
-        await expect.poll(async () => {
-            const current = await active();
-            if (current !== target) {
-                await this.host.page().mouse.wheel(direction * 100, 0);
-            }
-            return current;
-        }, {intervals: [150, 250, 400], timeout: 5000}).toBe(target);
+        await expect
+            .poll(
+                async () => {
+                    const current = await active();
+                    if (current !== target) {
+                        await this.host.page().mouse.wheel(direction * 100, 0);
+                    }
+                    return current;
+                },
+                {intervals: [150, 250, 400], timeout: 5000},
+            )
+            .toBe(target);
     }
 
     public async moveNext(): Promise<void> {
@@ -139,12 +162,18 @@ export class TuiCarouselHarness {
 
     /** Wait for Taiga UI to complete the interior-slide recentering frame. */
     public async expectCenteredSlide(): Promise<void> {
-        await expect.poll(() => this.host.evaluate((element) => {
-            const overflow = getComputedStyle(element).overflowX;
-            return overflow === 'scroll' &&
-                element.clientWidth > 0 &&
-                Math.abs(element.scrollLeft - element.clientWidth) <= 1;
-        })).toBe(true);
+        await expect
+            .poll(() =>
+                this.host.evaluate((element) => {
+                    const overflow = getComputedStyle(element).overflowX;
+                    return (
+                        overflow === 'scroll' &&
+                        element.clientWidth > 0 &&
+                        Math.abs(element.scrollLeft - element.clientWidth) <= 1
+                    );
+                }),
+            )
+            .toBe(true);
     }
 
     public async movePrevious(): Promise<void> {
@@ -154,12 +183,18 @@ export class TuiCarouselHarness {
             await this.moveV4(-1);
             return;
         }
-        await this.host.evaluate((element) => element.scrollTo({left: 0, behavior: 'instant'}));
+        await this.host.evaluate((element) =>
+            element.scrollTo({left: 0, behavior: 'instant'}),
+        );
     }
 }
 
 export const tuiError = (host: Locator): TuiErrorHarness => new TuiErrorHarness(host);
-export const tuiDataList = (host: Locator): TuiDataListHarness => new TuiDataListHarness(host);
-export const tuiTextfield = (host: Locator): TuiTextfieldHarness => new TuiTextfieldHarness(host);
-export const tuiScrollbar = (host: Locator): TuiScrollbarHarness => new TuiScrollbarHarness(host);
-export const tuiCarousel = (host: Locator): TuiCarouselHarness => new TuiCarouselHarness(host);
+export const tuiDataList = (host: Locator): TuiDataListHarness =>
+    new TuiDataListHarness(host);
+export const tuiTextfield = (host: Locator): TuiTextfieldHarness =>
+    new TuiTextfieldHarness(host);
+export const tuiScrollbar = (host: Locator): TuiScrollbarHarness =>
+    new TuiScrollbarHarness(host);
+export const tuiCarousel = (host: Locator): TuiCarouselHarness =>
+    new TuiCarouselHarness(host);

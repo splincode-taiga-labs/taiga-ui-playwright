@@ -5,12 +5,18 @@ import {setupOptionsFixture} from './fixtures.js';
 
 test('rejects ambiguous visible portals without aria-controls', async ({page}) => {
     await setupOptionsFixture(page);
-    await page.getByTestId('country-overlay').evaluate((element) => { (element as HTMLElement).hidden = false; });
-    await page.getByTestId('city-overlay').evaluate((element) => { (element as HTMLElement).hidden = false; });
+    await page.getByTestId('country-overlay').evaluate((element) => {
+        (element as HTMLElement).hidden = false;
+    });
+    await page.getByTestId('city-overlay').evaluate((element) => {
+        (element as HTMLElement).hidden = false;
+    });
 
     const select = tuiSelect(page.getByTestId('country-field'));
 
-    await expect(select.selectOption('Austria')).rejects.toThrow(/multiple overlays are visible/);
+    await expect(select.selectOption('Austria')).rejects.toThrow(
+        /multiple overlays are visible/,
+    );
     await expect(select.input).toHaveValue('');
 });
 
@@ -57,7 +63,9 @@ for (const tag of ['tui-dropdown-mobile', 'tui-sheet-dialog']) {
     });
 }
 
-test('ignores an exiting portal when an entering portal reuses the same aria-controls ID', async ({page}) => {
+test('ignores an exiting portal when an entering portal reuses the same aria-controls ID', async ({
+    page,
+}) => {
     await page.setContent(`
         <tui-textfield data-testid="field">
             <input tuiSelect aria-controls="shared-list" aria-expanded="false">
@@ -88,7 +96,9 @@ test('ignores an exiting portal when an entering portal reuses the same aria-con
     await expect(select.input).toHaveValue('Estonia');
 });
 
-test('waits for an asynchronously mounted portal and follows a changed aria-controls ID', async ({page}) => {
+test('waits for an asynchronously mounted portal and follows a changed aria-controls ID', async ({
+    page,
+}) => {
     await page.setContent(`
         <tui-textfield data-testid="field">
             <input tuiSelect aria-controls="menu-initial" aria-expanded="false">

@@ -12,10 +12,25 @@ interface V4TableRow {
     template: `
         <section>
             <h2>Table</h2>
-            <button type="button" (click)="mounted.set(true)">Mount v4 table</button>
+            <button
+                type="button"
+                (click)="mounted.set(true)"
+            >
+                Mount v4 table
+            </button>
             @if (mounted()) {
-                <table tuiTable data-testid="v4-table" [size]="size()" style="width:340px">
-                    <thead><tr><th>Name</th><th>ID</th></tr></thead>
+                <table
+                    tuiTable
+                    data-testid="v4-table"
+                    [size]="size()"
+                    style="width:340px"
+                >
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         @for (row of rows(); track row.id) {
                             <tr>
@@ -25,8 +40,18 @@ interface V4TableRow {
                         }
                     </tbody>
                 </table>
-                <button type="button" (click)="size.set('l')">Expand v4 table size</button>
-                <button type="button" (click)="removeLast()">Remove last v4 table row</button>
+                <button
+                    type="button"
+                    (click)="size.set('l')"
+                >
+                    Expand v4 table size
+                </button>
+                <button
+                    type="button"
+                    (click)="removeLast()"
+                >
+                    Remove last v4 table row
+                </button>
                 <output data-testid="v4-table-model">{{ names() }}</output>
             }
         </section>
@@ -42,7 +67,9 @@ export class V4TableFixture {
     ]);
 
     protected names(): string {
-        return this.rows().map((row) => row.name).join(' / ');
+        return this.rows()
+            .map((row) => row.name)
+            .join(' / ');
     }
 
     protected removeLast(): void {

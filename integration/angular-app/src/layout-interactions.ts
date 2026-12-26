@@ -1,33 +1,87 @@
 import {Component, signal} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {TuiButton, TuiCell, TuiInput, TuiLabel, TuiTextfield, TuiTitle} from '@taiga-ui/core';
+import {
+    TuiButton,
+    TuiCell,
+    TuiInput,
+    TuiLabel,
+    TuiTextfield,
+    TuiTitle,
+} from '@taiga-ui/core';
 import {TuiItemsWithMore, TuiTiles} from '@taiga-ui/kit';
 
 @Component({
     selector: 'app-layout-interactions',
     imports: [
-        ReactiveFormsModule, TuiButton, TuiCell, TuiInput, TuiLabel, TuiTextfield,
-        TuiTitle, TuiItemsWithMore, TuiTiles,
+        ReactiveFormsModule,
+        TuiButton,
+        TuiCell,
+        TuiInput,
+        TuiLabel,
+        TuiTextfield,
+        TuiTitle,
+        TuiItemsWithMore,
+        TuiTiles,
     ],
     template: `
         <section data-testid="layout-interactions">
             <h2>Layout and overflow harnesses</h2>
 
-            <div data-testid="cell-widget" [tuiCell]="cellSize()" [tuiCellHeight]="cellHeight()">
+            <div
+                data-testid="cell-widget"
+                [tuiCell]="cellSize()"
+                [tuiCellHeight]="cellHeight()"
+            >
                 <strong>Cell details</strong>
                 <span>Content</span>
             </div>
-            <button tuiButton type="button" (click)="setCompactCell()">Compact cell</button>
+            <button
+                tuiButton
+                type="button"
+                (click)="setCompactCell()"
+            >
+                Compact cell
+            </button>
 
-            <label tuiLabel for="contact-name" data-testid="plain-label">Contact name</label>
-            <input id="contact-name" aria-label="Contact name" [formControl]="contact" />
+            <label
+                tuiLabel
+                for="contact-name"
+                data-testid="plain-label"
+            >
+                Contact name
+            </label>
+            <input
+                id="contact-name"
+                aria-label="Contact name"
+                [formControl]="contact"
+            />
             <tui-textfield data-testid="floating-field">
-                <label tuiLabel data-testid="floating-label">Display name</label>
-                <input tuiInput [formControl]="floating" aria-label="Display name" />
+                <label
+                    tuiLabel
+                    data-testid="floating-label"
+                >
+                    Display name
+                </label>
+                <input
+                    tuiInput
+                    [formControl]="floating"
+                    aria-label="Display name"
+                />
             </tui-textfield>
 
-            <h3 data-testid="title-widget" [tuiTitle]="titleSize()">Text heading</h3>
-            <button tuiButton type="button" (click)="titleSize.set('s')">Small title</button>
+            <h3
+                data-testid="title-widget"
+                [tuiTitle]="titleSize()"
+            >
+                Text heading
+            </h3>
+            <button
+                tuiButton
+                type="button"
+                (click)="titleSize.set('s')"
+            >
+                Small title
+            </button>
 
             <div style="width: 550px">
                 <tui-items-with-more
@@ -35,15 +89,30 @@ import {TuiItemsWithMore, TuiTiles} from '@taiga-ui/kit';
                     [itemsLimit]="itemsLimit()"
                 >
                     @for (item of labels; track item) {
-                        <span *tuiItem style="padding: 0 8px; white-space: nowrap">
+                        <span
+                            *tuiItem
+                            style="padding: 0 8px; white-space: nowrap"
+                        >
                             {{ item }}
                         </span>
                     }
                     <span *tuiMore>More items</span>
                 </tui-items-with-more>
             </div>
-            <button tuiButton type="button" (click)="itemsLimit.set(4)">Show four items</button>
-            <button tuiButton type="button" (click)="itemsLimit.set(6)">Show all items</button>
+            <button
+                tuiButton
+                type="button"
+                (click)="itemsLimit.set(4)"
+            >
+                Show four items
+            </button>
+            <button
+                tuiButton
+                type="button"
+                (click)="itemsLimit.set(6)"
+            >
+                Show all items
+            </button>
 
             <tui-tiles
                 data-testid="tiles-widget"
@@ -60,7 +129,9 @@ import {TuiItemsWithMore, TuiTiles} from '@taiga-ui/kit';
                             type="button"
                             [attr.aria-label]="'Drag ' + tile"
                             style="width:100%;height:100%;touch-action:none"
-                        >{{ tile }}</button>
+                        >
+                            {{ tile }}
+                        </button>
                     </tui-tile>
                 }
             </tui-tiles>

@@ -12,9 +12,7 @@ assert.equal(source.parseDiagnostics.length, 0, 'src/index.ts must parse without
 const exports = [];
 for (const statement of source.statements) {
     assert.ok(
-        ts.isExportDeclaration(statement) &&
-        statement.exportClause &&
-        ts.isNamedExports(statement.exportClause),
+        ts.isExportDeclaration(statement) && statement.exportClause && ts.isNamedExports(statement.exportClause),
         'Use explicit named re-exports in src/index.ts so the public surface can be reviewed',
     );
     for (const specifier of statement.exportClause.elements) {

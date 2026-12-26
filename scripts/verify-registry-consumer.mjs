@@ -22,9 +22,11 @@ const deadline = Date.now() + 5 * 60_000;
 
 async function registryView(spec, field) {
     try {
-        const {stdout} = await exec('npm', [
-            'view', spec, field, '--json', '--registry', registry, '--prefer-online', '--fetch-retries=0',
-        ], {timeout: Math.max(1, Math.min(10_000, deadline - Date.now()))});
+        const {stdout} = await exec(
+            'npm',
+            ['view', spec, field, '--json', '--registry', registry, '--prefer-online', '--fetch-retries=0'],
+            {timeout: Math.max(1, Math.min(10_000, deadline - Date.now()))},
+        );
 
         return stdout.trim() ? JSON.parse(stdout) : undefined;
     } catch (error) {
@@ -47,7 +49,10 @@ while (true) {
         const tags = await registryView(packageName, 'dist-tags');
         const attestations = await registryView(packageName + '@' + version, 'dist.attestations');
 
-        if (tags?.[distTag] === version && attestations?.provenance?.predicateType === 'https://slsa.dev/provenance/v1') {
+        if (
+            tags?.[distTag] === version &&
+            attestations?.provenance?.predicateType === 'https://slsa.dev/provenance/v1'
+        ) {
             break;
         }
     }
@@ -55,7 +60,9 @@ while (true) {
     const remaining = deadline - Date.now();
 
     if (remaining <= 0) {
-        throw new Error('Registry metadata did not become available for ' + packageName + '@' + version + ' within 5 minutes');
+        throw new Error(
+            'Registry metadata did not become available for ' + packageName + '@' + version + ' within 5 minutes',
+        );
     }
 
     console.log('Waiting for npm registry metadata for ' + packageName + '@' + version);
@@ -66,10 +73,22 @@ const cwd = await mkdtemp(join(tmpdir(), 'taiga-registry-consumer-'));
 
 try {
     await writeFile(join(cwd, 'package.json'), JSON.stringify({private: true, type: 'module'}));
-    await exec('npm', [
-        'install', '--registry', registry, '--prefer-online', '--save-exact', '--no-audit', '--no-fund', '--ignore-scripts',
-        packageName + '@' + version, '@playwright/test@' + playwright,
-    ], {cwd});
+    await exec(
+        'npm',
+        [
+            'install',
+            '--registry',
+            registry,
+            '--prefer-online',
+            '--save-exact',
+            '--no-audit',
+            '--no-fund',
+            '--ignore-scripts',
+            packageName + '@' + version,
+            '@playwright/test@' + playwright,
+        ],
+        {cwd},
+    );
 
     const lock = JSON.parse(await readFile(join(cwd, 'package-lock.json'), 'utf8'));
     const installed = lock.packages['node_modules/' + packageName];
@@ -79,9 +98,23 @@ try {
     assert.match(installed.integrity ?? '', /^sha512-/);
 
     if (distTag) {
-        const {stdout: tags} = await exec('npm', ['view', packageName, 'dist-tags', '--json', '--registry', registry, '--prefer-online']);
+        const {stdout: tags} = await exec('npm', [
+            'view',
+            packageName,
+            'dist-tags',
+            '--json',
+            '--registry',
+            registry,
+            '--prefer-online',
+        ]);
         const {stdout: attestations} = await exec('npm', [
-            'view', packageName + '@' + version, 'dist.attestations', '--json', '--registry', registry, '--prefer-online',
+            'view',
+            packageName + '@' + version,
+            'dist.attestations',
+            '--json',
+            '--registry',
+            registry,
+            '--prefer-online',
         ]);
 
         assert.equal(JSON.parse(tags)[distTag], version, 'Expected release on npm dist-tag ' + distTag);
@@ -101,7 +134,10 @@ try {
         }
     }
 
-    await copyFile(fileURLToPath(new URL('./registry-consumer.spec.mjs', import.meta.url)), join(cwd, 'consumer.spec.mjs'));
+    await copyFile(
+        fileURLToPath(new URL('./registry-consumer.spec.mjs', import.meta.url)),
+        join(cwd, 'consumer.spec.mjs'),
+    );
     const cli = join(cwd, 'node_modules', '@playwright', 'test', 'cli.js');
 
     await exec(process.execPath, [cli, 'install', 'chromium'], {cwd});

@@ -20,7 +20,9 @@ test('InputNumber commits a numeric value to Angular FormControl', async ({page}
     await expect(field.input).toHaveValue('42');
 });
 
-test('InputPhone applies Taiga UI phone mask and updates Angular model', async ({page}) => {
+test('InputPhone applies Taiga UI phone mask and updates Angular model', async ({
+    page,
+}) => {
     const field = tuiInputPhone(page.getByTestId('phone-field'));
     await field.fill('9991234567');
 
@@ -49,7 +51,9 @@ test('InputSlider supports numeric entry into a synchronized slider', async ({pa
     await expect(page.getByTestId('input-slider-model')).toHaveText('65');
 });
 
-test('native Slider responds to keyboard arrows and updates Angular model', async ({page}) => {
+test('native Slider responds to keyboard arrows and updates Angular model', async ({
+    page,
+}) => {
     const slider = tuiSlider(page.getByTestId('range-slider'));
     await slider.stepRight();
 

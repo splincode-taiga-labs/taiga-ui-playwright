@@ -1,37 +1,76 @@
 import {Component, signal} from '@angular/core';
 import {TuiButton, TuiClose} from '@taiga-ui/core';
-import {TuiElasticContainer, TuiFloatingContainer, TuiList, TuiSlides} from '@taiga-ui/layout';
+import {
+    TuiElasticContainer,
+    TuiFloatingContainer,
+    TuiList,
+    TuiSlides,
+} from '@taiga-ui/layout';
 
 @Component({
     selector: 'app-layout-transitions',
     imports: [
-        TuiButton, TuiClose, TuiElasticContainer,
-        TuiFloatingContainer, TuiList, TuiSlides,
+        TuiButton,
+        TuiClose,
+        TuiElasticContainer,
+        TuiFloatingContainer,
+        TuiList,
+        TuiSlides,
     ],
     template: `
         <section data-testid="layout-transitions">
             <h2>List, layout transitions and close harnesses</h2>
 
-            <ul data-testid="responsive-list" [tuiList]="listSize()">
+            <ul
+                data-testid="responsive-list"
+                [tuiList]="listSize()"
+            >
                 <li>First</li>
                 <li>Second</li>
                 @if (listHasThird()) {
                     <li>Third</li>
                 }
             </ul>
-            <button tuiButton type="button" (click)="listSize.set('s')">Compact list</button>
-            <button tuiButton type="button" (click)="listHasThird.set(true)">Append list item</button>
+            <button
+                tuiButton
+                type="button"
+                (click)="listSize.set('s')"
+            >
+                Compact list
+            </button>
+            <button
+                tuiButton
+                type="button"
+                (click)="listHasThird.set(true)"
+            >
+                Append list item
+            </button>
 
-            <div data-testid="slides-widget" [tuiSlides]="slideDirection()"
-                style="width:300px">
+            <div
+                data-testid="slides-widget"
+                [tuiSlides]="slideDirection()"
+                style="width:300px"
+            >
                 @if (activeSlide() === 0) {
                     <div>Slide alpha</div>
                 } @else {
                     <div>Slide beta</div>
                 }
             </div>
-            <button tuiButton type="button" (click)="goForward()">Next content slide</button>
-            <button tuiButton type="button" (click)="goBackward()">Previous content slide</button>
+            <button
+                tuiButton
+                type="button"
+                (click)="goForward()"
+            >
+                Next content slide
+            </button>
+            <button
+                tuiButton
+                type="button"
+                (click)="goBackward()"
+            >
+                Previous content slide
+            </button>
 
             <div style="width:300px">
                 <tui-elastic-container data-testid="elastic-widget">
@@ -41,29 +80,50 @@ import {TuiElasticContainer, TuiFloatingContainer, TuiList, TuiSlides} from '@ta
                     }
                 </tui-elastic-container>
             </div>
-            <button tuiButton type="button" (click)="expanded.set(true)">
+            <button
+                tuiButton
+                type="button"
+                (click)="expanded.set(true)"
+            >
                 Expand elastic content
             </button>
 
-            <div data-testid="floating-widget"
+            <div
+                data-testid="floating-widget"
                 [tuiFloatingContainer]="floatingColor()"
-                style="width:200px;height:50px">
+                style="width:200px;height:50px"
+            >
                 Floating content
             </div>
-            <button tuiButton type="button"
-                (click)="floatingColor.set('rgb(20, 40, 60)')">
+            <button
+                tuiButton
+                type="button"
+                (click)="floatingColor.set('rgb(20, 40, 60)')"
+            >
                 Change floating background
             </button>
 
-            <button tuiButton type="button" (click)="showPanel()">
+            <button
+                tuiButton
+                type="button"
+                (click)="showPanel()"
+            >
                 Open closable panel
             </button>
-            <button tuiButton type="button">Outside close area</button>
+            <button
+                tuiButton
+                type="button"
+            >
+                Outside close area
+            </button>
             @if (panelOpen()) {
-                <div data-testid="closable-widget" tuiClose
+                <div
+                    data-testid="closable-widget"
+                    tuiClose
                     (tuiClose)="onPanelClose()"
                     tabindex="-1"
-                    style="width:240px;height:120px;background:#ddd">
+                    style="width:240px;height:120px;background:#ddd"
+                >
                     Close with Escape or outside click
                 </div>
             }

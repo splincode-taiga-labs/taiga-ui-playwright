@@ -6,7 +6,9 @@ test.beforeEach(async ({page}) => {
     await expect(page.getByTestId('interactive-widgets')).toBeVisible();
 });
 
-test('Rating changes real Angular FormControl using native keyboard interaction', async ({page}) => {
+test('Rating changes real Angular FormControl using native keyboard interaction', async ({
+    page,
+}) => {
     const rating = tuiRating(page.getByTestId('rating-widget'));
     await rating.rate(4);
     await expect(page.getByTestId('rating-model')).toHaveText('4');
@@ -24,16 +26,22 @@ test('Like checkbox toggles the real Angular boolean model', async ({page}) => {
     await expect(page.getByTestId('like-model')).toHaveText('false');
 });
 
-test('Copy puts the exact Taiga UI content into the browser clipboard', async ({page, context}) => {
+test('Copy puts the exact Taiga UI content into the browser clipboard', async ({
+    page,
+    context,
+}) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const copy = tuiCopy(page.getByTestId('copy-widget'));
     await expect(copy.content).toHaveText('Copy this exact value: 42');
     await copy.copy();
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    await expect
+        .poll(() => page.evaluate(() => navigator.clipboard.readText()))
         .toBe('Copy this exact value: 42');
 });
 
-test('InputChip adds and removes tags in a real Angular array FormControl', async ({page}) => {
+test('InputChip adds and removes tags in a real Angular array FormControl', async ({
+    page,
+}) => {
     const chips = tuiInputChip(page.getByTestId('chip-widget'));
     await chips.add('Alpha');
     await expect(page.getByTestId('chip-model')).toContainText('"Alpha"');
@@ -44,7 +52,9 @@ test('InputChip adds and removes tags in a real Angular array FormControl', asyn
     await expect(page.getByTestId('chip-model')).toContainText('"Beta"');
 });
 
-test('InputChip matches exact labels when tags overlap or contain regexp characters', async ({page}) => {
+test('InputChip matches exact labels when tags overlap or contain regexp characters', async ({
+    page,
+}) => {
     const chips = tuiInputChip(page.getByTestId('chip-widget'));
 
     await chips.add('Alphabet');

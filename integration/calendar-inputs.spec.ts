@@ -1,12 +1,20 @@
 import {expect, test} from '@playwright/test';
-import {tuiCalendar, tuiCalendarMonth, tuiInputDate, tuiInputTime, tuiInputYear} from '../src/index.js';
+import {
+    tuiCalendar,
+    tuiCalendarMonth,
+    tuiInputDate,
+    tuiInputTime,
+    tuiInputYear,
+} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
     await expect(page.getByTestId('calendar-inputs')).toBeVisible();
 });
 
-test('Calendar chooses an in-month day, emits TuiDay, and ignores adjacent month duplicates', async ({page}) => {
+test('Calendar chooses an in-month day, emits TuiDay, and ignores adjacent month duplicates', async ({
+    page,
+}) => {
     const calendar = tuiCalendar(page.getByTestId('standalone-calendar'));
     await calendar.selectDay(20);
     await expect(page.getByTestId('calendar-model')).toContainText('2026-0-20');
@@ -21,7 +29,9 @@ test('CalendarMonth selects an actual month and emits TuiMonth', async ({page}) 
     expect(() => calendar.month(12)).toThrow(/0 through 11/);
 });
 
-test('InputDate opens its own portaled calendar and updates FormControl', async ({page}) => {
+test('InputDate opens its own portaled calendar and updates FormControl', async ({
+    page,
+}) => {
     const field = tuiInputDate(page.getByTestId('date-input-field'));
     await field.selectDay(22);
     await expect(page.getByTestId('date-model')).toHaveText('2026-0-22');
@@ -49,7 +59,9 @@ test('InputDate selects from an already-expanded owned calendar', async ({page})
 
     const id = await field.input.getAttribute('aria-controls');
     expect(id).toBeTruthy();
-    const owned = page.locator('tui-dropdown:visible').and(page.locator('[id=' + JSON.stringify(id) + ']'));
+    const owned = page
+        .locator('tui-dropdown:visible')
+        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
     await expect(owned).toBeVisible();
 
     await field.selectDay(22);

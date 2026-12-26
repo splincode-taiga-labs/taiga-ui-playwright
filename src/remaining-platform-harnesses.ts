@@ -73,11 +73,20 @@ export class TuiSheetDialogHarness {
         await expect(this.host).toContainText(text);
     }
 }
-export const tuiFullscreen = (host: Locator): TuiFullscreenHarness => new TuiFullscreenHarness(host);
-export const tuiRoutableDialog = (host: Locator): TuiRoutableDialogHarness => new TuiRoutableDialogHarness(host);
-export const tuiDynamicHeader = (host: Locator): TuiDynamicHeaderHarness => new TuiDynamicHeaderHarness(host);
-export const tuiNavigation = (host: Locator): TuiNavigationHarness => new TuiNavigationHarness(host);
-export const tuiPdfViewer = (host: Locator): TuiPdfViewerHarness => new TuiPdfViewerHarness(host);
-export const tuiMobileCalendarDropdown = (host: Locator): TuiMobileCalendarDropdownHarness => new TuiMobileCalendarDropdownHarness(host);
-export const tuiPullToRefresh = (host: Locator): TuiPullToRefreshHarness => new TuiPullToRefreshHarness(host);
-export const tuiSheetDialog = (host: Locator): TuiSheetDialogHarness => new TuiSheetDialogHarness(host);
+export const tuiFullscreen = (host: Locator): TuiFullscreenHarness =>
+    new TuiFullscreenHarness(host);
+export const tuiRoutableDialog = (host: Locator): TuiRoutableDialogHarness =>
+    new TuiRoutableDialogHarness(host);
+export const tuiDynamicHeader = (host: Locator): TuiDynamicHeaderHarness =>
+    new TuiDynamicHeaderHarness(host);
+export const tuiNavigation = (host: Locator): TuiNavigationHarness =>
+    new TuiNavigationHarness(host);
+export const tuiPdfViewer = (host: Locator): TuiPdfViewerHarness =>
+    new TuiPdfViewerHarness(host);
+export const tuiMobileCalendarDropdown = (
+    host: Locator,
+): TuiMobileCalendarDropdownHarness => new TuiMobileCalendarDropdownHarness(host);
+export const tuiPullToRefresh = (host: Locator): TuiPullToRefreshHarness =>
+    new TuiPullToRefreshHarness(host);
+export const tuiSheetDialog = (host: Locator): TuiSheetDialogHarness =>
+    new TuiSheetDialogHarness(host);

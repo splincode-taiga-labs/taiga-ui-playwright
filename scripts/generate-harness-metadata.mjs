@@ -63,15 +63,22 @@ function describe(entry, api, component, name) {
 
     const harness = signature.getReturnType();
     const methods = harness.getProperties().flatMap((symbol) => {
-        if (symbol.declarations?.some((declaration) =>
-            ts.getCombinedModifierFlags(declaration) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected))) {
+        if (
+            symbol.declarations?.some(
+                (declaration) =>
+                    ts.getCombinedModifierFlags(declaration) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected),
+            )
+        ) {
             return [];
         }
 
-        return checker.getTypeOfSymbol(symbol).getCallSignatures().map((method) => ({
-            name: symbol.name,
-            signature: checker.signatureToString(method, undefined, ts.TypeFormatFlags.NoTruncation),
-        }));
+        return checker
+            .getTypeOfSymbol(symbol)
+            .getCallSignatures()
+            .map((method) => ({
+                name: symbol.name,
+                signature: checker.signatureToString(method, undefined, ts.TypeFormatFlags.NoTruncation),
+            }));
     });
 
     const reference = references.get(api);
@@ -81,11 +88,12 @@ function describe(entry, api, component, name) {
         factory: api,
         entrypoint: entry.importPath,
         verifiedFixtureVersion: entry.taigaVersion,
-        host: api === 'tuiSelect' || api === 'tuiComboBox' || api === 'tuiMultiSelect'
-            ? 'Locator for the enclosing tui-textfield'
-            : api === 'tuiDialog'
-                ? 'Locator for the individual tui-dialog'
-                : 'Locator for the component host in the application',
+        host:
+            api === 'tuiSelect' || api === 'tuiComboBox' || api === 'tuiMultiSelect'
+                ? 'Locator for the enclosing tui-textfield'
+                : api === 'tuiDialog'
+                  ? 'Locator for the individual tui-dialog'
+                  : 'Locator for the component host in the application',
         methods: methods.sort((left, right) => left.name.localeCompare(right.name)),
         exampleScope: reference ? (api === 'tuiSelect' || api === 'tuiComboBox' ? 'fixture' : 'template') : null,
         example: reference ? makeExample({...reference, name}, entry === v4 ? 'v4' : 'v5') : null,
@@ -94,15 +102,23 @@ function describe(entry, api, component, name) {
 
 const harnesses = [
     ...HARNESS_REFERENCES.map((entry) => describe(v5, entry.api, entry.id, entry.name)),
-    ...V4_COMPONENTS.filter(({verified, helper}) => verified && helper)
-        .map(({group, name, helper}) => describe(v4, helper, group.toLowerCase() + '/' + name, name)),
+    ...V4_COMPONENTS.filter(({verified, helper}) => verified && helper).map(({group, name, helper}) =>
+        describe(v4, helper, group.toLowerCase() + '/' + name, name),
+    ),
 ];
 
 const output = process.argv[2] ?? 'dist/harness-metadata.json';
-writeFileSync(output, JSON.stringify({
-    schemaVersion: 1,
-    packageVersion: manifest.version,
-    harnesses,
-}, null, 2) + '\n');
+writeFileSync(
+    output,
+    JSON.stringify(
+        {
+            schemaVersion: 1,
+            packageVersion: manifest.version,
+            harnesses,
+        },
+        null,
+        2,
+    ) + '\n',
+);
 
 console.log(`Generated ${harnesses.length} harness descriptions in ${output}`);

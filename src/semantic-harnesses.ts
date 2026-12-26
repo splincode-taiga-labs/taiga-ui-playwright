@@ -41,7 +41,9 @@ export class TuiPincodeHarness {
         }
         const limit = Number(await this.input.getAttribute('maxlength'));
         if (value.length > limit) {
-            throw new RangeError('Pincode exceeds the configured length of ' + limit + '.');
+            throw new RangeError(
+                'Pincode exceeds the configured length of ' + limit + '.',
+            );
         }
         await this.input.fill(value);
         await expect(this.input).toHaveValue(value);
@@ -108,7 +110,10 @@ export class TuiChipHarness {
 export class TuiBadgeHarness {
     public constructor(public readonly host: Locator) {}
 
-    public async expectAppearanceAndSize(appearance: string, size: string): Promise<void> {
+    public async expectAppearanceAndSize(
+        appearance: string,
+        size: string,
+    ): Promise<void> {
         await expect(this.host).toHaveAttribute('appearance', appearance);
         await expect(this.host).toHaveAttribute('data-size', size);
         await expect(this.host).toBeVisible();
@@ -142,9 +147,12 @@ export class TuiMeterHarness {
     }
 }
 
-export const tuiSpinButton = (host: Locator): TuiSpinButtonHarness => new TuiSpinButtonHarness(host);
-export const tuiPincode = (host: Locator): TuiPincodeHarness => new TuiPincodeHarness(host);
-export const tuiButtonLoading = (host: Locator): TuiButtonLoadingHarness => new TuiButtonLoadingHarness(host);
+export const tuiSpinButton = (host: Locator): TuiSpinButtonHarness =>
+    new TuiSpinButtonHarness(host);
+export const tuiPincode = (host: Locator): TuiPincodeHarness =>
+    new TuiPincodeHarness(host);
+export const tuiButtonLoading = (host: Locator): TuiButtonLoadingHarness =>
+    new TuiButtonLoadingHarness(host);
 export const tuiPager = (host: Locator): TuiPagerHarness => new TuiPagerHarness(host);
 export const tuiLink = (host: Locator): TuiLinkHarness => new TuiLinkHarness(host);
 export const tuiChip = (host: Locator): TuiChipHarness => new TuiChipHarness(host);
