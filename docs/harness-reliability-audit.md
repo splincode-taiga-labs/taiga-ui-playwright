@@ -16,7 +16,7 @@ This audit changes no public imports, signatures or supported-version claims.
   assertion and action budgets. A focused async field with no visible popup may reopen
   (required by the WebKit ComboBox fixture), but once linked, it must reacquire an owner ID
   before selecting an option. It cannot fall back to an unrelated visible portal.
-  Explicit overlays and the initially unlinked fallback remain supported. The v4 carousel wheel
+  Both opening and selecting revalidate ownership. An expanded input without a link cannot use an unrelated portal when focus is elsewhere; if the link disappears while opening, the operation must reacquire it. Explicit overlays and the initially unlinked, focused-field fallback remain supported. The v4 carousel wheel
   throttle stays unchanged.
 - **Labels:** Numeric calendar cells reuse the existing full-label matching helper. Overlay actions
   use displayed text, while the Dropdown assertion uses the accessible option name; these only
