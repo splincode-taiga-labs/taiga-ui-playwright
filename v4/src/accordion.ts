@@ -16,13 +16,21 @@ export class TuiAccordionHarness extends BaseAccordionHarness {
         const trigger = this.trigger(name);
         await expect(trigger).toHaveCount(1);
 
-        if (!(await trigger.evaluate((element) => element.classList.contains('t-header_open')))) {
+        if (
+            !(await trigger.evaluate((element) =>
+                element.classList.contains('t-header_open'),
+            ))
+        ) {
             await trigger.click();
         }
 
         await expect(trigger).toHaveClass(/t-header_open/);
-        const panel = trigger.locator('xpath=ancestor::tui-accordion-item').locator('tui-expand');
-        await expect(panel.locator('[automation-id="tui-accordion__item-content"]')).toBeVisible();
+        const panel = trigger
+            .locator('xpath=ancestor::tui-accordion-item')
+            .locator('tui-expand');
+        await expect(
+            panel.locator('[automation-id="tui-accordion__item-content"]'),
+        ).toBeVisible();
         return panel;
     }
 
@@ -30,7 +38,11 @@ export class TuiAccordionHarness extends BaseAccordionHarness {
         const trigger = this.trigger(name);
         await expect(trigger).toHaveCount(1);
 
-        if (await trigger.evaluate((element) => element.classList.contains('t-header_open'))) {
+        if (
+            await trigger.evaluate((element) =>
+                element.classList.contains('t-header_open'),
+            )
+        ) {
             await trigger.click();
         }
 
@@ -38,4 +50,5 @@ export class TuiAccordionHarness extends BaseAccordionHarness {
     }
 }
 
-export const tuiAccordion = (host: Locator): TuiAccordionHarness => new TuiAccordionHarness(host);
+export const tuiAccordion = (host: Locator): TuiAccordionHarness =>
+    new TuiAccordionHarness(host);

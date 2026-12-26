@@ -1,26 +1,20 @@
 {
-  "compilerOptions": {
-    "outDir": "../../dist/fixture-ts",
-    "target": "ES2022",
-    "module": "ES2022",
-    "moduleResolution": "bundler",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
-    "strict": true,
-    "experimentalDecorators": true,
-    "useDefineForClassFields": false,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "types": []
-  },
-  "angularCompilerOptions": {
-    "strictTemplates": true,
-    "strictInjectionParameters": true
-  },
-  "files": [
-    "src/main.ts",
-    "src/app.ts"
-  ]
+    "compilerOptions": {
+        "strict": true,
+        "experimentalDecorators": true,
+        "lib": ["ES2022", "DOM"],
+        "module": "ES2022",
+        "moduleResolution": "bundler",
+        "outDir": "../../dist/fixture-ts",
+        "skipLibCheck": true,
+        "sourceMap": true,
+        "target": "ES2022",
+        "types": [],
+        "useDefineForClassFields": false
+    },
+    "angularCompilerOptions": {
+        "strictInjectionParameters": true,
+        "strictTemplates": true
+    },
+    "files": ["src/main.ts", "src/app.ts"]
 }

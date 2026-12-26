@@ -1,21 +1,42 @@
 import {expect, test} from '@playwright/test';
 
-import {tuiInputDate, tuiInputDateRange, tuiInputDateTime, tuiInputMonth} from '../src/index.js';
+import {
+    tuiInputDate,
+    tuiInputDateRange,
+    tuiInputDateTime,
+    tuiInputMonth,
+} from '../src/index.js';
 
-const dayMarkup = '<tui-calendar><tui-calendar-sheet><button automation-id="tui-calendar-sheet__cell" type="button">22</button></tui-calendar-sheet></tui-calendar>';
-const monthMarkup = '<tui-calendar-month><div class="t-row">' +
-    Array.from({length: 12}, (_, index) =>
-        '<button class="t-cell" type="button">' + index + '</button>',
-    ).join('') + '</div></tui-calendar-month>';
+const dayMarkup =
+    '<tui-calendar><tui-calendar-sheet><button automation-id="tui-calendar-sheet__cell" type="button">22</button></tui-calendar-sheet></tui-calendar>';
+const monthMarkup =
+    '<tui-calendar-month><div class="t-row">' +
+    Array.from(
+        {length: 12},
+        (_, index) => '<button class="t-cell" type="button">' + index + '</button>',
+    ).join('') +
+    '</div></tui-calendar-month>';
 
 const cases = [
     {name: 'InputDate', inputAttribute: 'tuiInputDate', markup: dayMarkup, label: '22'},
-    {name: 'InputDateTime', inputAttribute: 'tuiInputDateTime', markup: dayMarkup, label: '22'},
-    {name: 'InputMonth', inputAttribute: 'tuiInputMonth', markup: monthMarkup, label: '2'},
+    {
+        name: 'InputDateTime',
+        inputAttribute: 'tuiInputDateTime',
+        markup: dayMarkup,
+        label: '22',
+    },
+    {
+        name: 'InputMonth',
+        inputAttribute: 'tuiInputMonth',
+        markup: monthMarkup,
+        label: '2',
+    },
 ] as const;
 
 for (const scenario of cases) {
-    test(`${scenario.name} chooses only from the replacement owned calendar`, async ({page}) => {
+    test(`${scenario.name} chooses only from the replacement owned calendar`, async ({
+        page,
+    }) => {
         await page.setContent(`
             <tui-textfield data-testid="field">
                 <input ${scenario.inputAttribute} aria-expanded="false" aria-controls="portal-1">
@@ -81,15 +102,24 @@ for (const scenario of cases) {
 
         await expect(field.locator('input')).toHaveAttribute('aria-controls', 'portal-2');
         await expect(page.locator('#model')).toHaveText(scenario.label);
-        await expect(page.locator('body')).toHaveAttribute('data-clicked-portal', 'portal-2');
+        await expect(page.locator('body')).toHaveAttribute(
+            'data-clicked-portal',
+            'portal-2',
+        );
         await expect(page.locator('body')).toHaveAttribute('data-rotations', '1');
         await expect(page.getByTestId('unrelated-portal')).toBeVisible();
-        await expect(page.locator('body')).not.toHaveAttribute('data-decoy-clicked', 'true');
+        await expect(page.locator('body')).not.toHaveAttribute(
+            'data-decoy-clicked',
+            'true',
+        );
     });
 }
 
-test('InputDateRange retries only its second click after the owned calendar remounts', async ({page}) => {
-    const markup = '<tui-calendar-range><tui-calendar><tui-calendar-sheet>' +
+test('InputDateRange retries only its second click after the owned calendar remounts', async ({
+    page,
+}) => {
+    const markup =
+        '<tui-calendar-range><tui-calendar><tui-calendar-sheet>' +
         '<button automation-id="tui-calendar-sheet__cell" type="button">18</button>' +
         '<button automation-id="tui-calendar-sheet__cell" type="button">20</button>' +
         '</tui-calendar-sheet></tui-calendar></tui-calendar-range>';
@@ -156,12 +186,18 @@ test('InputDateRange retries only its second click after the owned calendar remo
     const field = tuiInputDateRange(page.getByTestId('field'));
     await field.selectRange(18, 20);
 
-    await expect(page.getByTestId('field').locator('input')).toHaveAttribute('aria-controls', 'portal-2');
+    await expect(page.getByTestId('field').locator('input')).toHaveAttribute(
+        'aria-controls',
+        'portal-2',
+    );
     await expect(page.locator('#model')).toHaveText('18-20');
     await expect(page.locator('body')).toHaveAttribute('data-start-portal', 'portal-1');
     await expect(page.locator('body')).toHaveAttribute('data-end-portal', 'portal-2');
-    expect(await page.evaluate(() => (window as unknown as {getCalendarCounts: () => unknown}).getCalendarCounts()))
-        .toEqual({rotations: 1, startClicks: 1, endClicks: 1});
+    expect(
+        await page.evaluate(() =>
+            (window as unknown as {getCalendarCounts: () => unknown}).getCalendarCounts(),
+        ),
+    ).toEqual({rotations: 1, startClicks: 1, endClicks: 1});
     await expect(page.getByTestId('unrelated-portal')).toBeVisible();
     await expect(page.locator('body')).not.toHaveAttribute('data-decoy-clicked', 'true');
 });

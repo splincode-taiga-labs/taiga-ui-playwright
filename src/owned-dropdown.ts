@@ -11,7 +11,10 @@ async function getOwnerId(input: Locator): Promise<string | null> {
     return id && !/\s/.test(id) ? id : null;
 }
 
-export async function openOwnedDropdown(input: Locator, ownershipError: string): Promise<OwnedDropdown> {
+export async function openOwnedDropdown(
+    input: Locator,
+    ownershipError: string,
+): Promise<OwnedDropdown> {
     if ((await input.getAttribute('aria-expanded')) !== 'true') {
         await input.click();
     }
@@ -28,7 +31,8 @@ export async function openOwnedDropdown(input: Locator, ownershipError: string):
 async function waitForOwnedDropdown(input: Locator, id: string): Promise<OwnedDropdown> {
     const page = input.page();
     // Exit animations can briefly leave two portals under the same ID.
-    const portal = page.locator('tui-dropdown:visible:not(.tui-leave)')
+    const portal = page
+        .locator('tui-dropdown:visible:not(.tui-leave)')
         .and(page.locator('[id=' + JSON.stringify(id) + ']'));
 
     await expect(portal).toHaveCount(1);
@@ -38,10 +42,17 @@ async function waitForOwnedDropdown(input: Locator, id: string): Promise<OwnedDr
     return {id, portal};
 }
 
-export async function getReplacementDropdown(input: Locator, previousId: string): Promise<OwnedDropdown | null> {
+export async function getReplacementDropdown(
+    input: Locator,
+    previousId: string,
+): Promise<OwnedDropdown | null> {
     const id = await getOwnerId(input);
 
-    if (!id || id === previousId || await input.getAttribute('aria-expanded') !== 'true') {
+    if (
+        !id ||
+        id === previousId ||
+        (await input.getAttribute('aria-expanded')) !== 'true'
+    ) {
         return null;
     }
 

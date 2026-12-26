@@ -78,7 +78,9 @@ export class TuiSwipeActionsHarness {
 
 export class TuiTabBarHarness {
     public constructor(public readonly host: Locator) {}
-    public get items(): Locator { return this.host.locator('[tuiTabBarItem]'); }
+    public get items(): Locator {
+        return this.host.locator('[tuiTabBarItem]');
+    }
     public async selectTab(label: string): Promise<void> {
         await this.host.getByRole('button', {name: label, exact: true}).click();
     }
@@ -86,10 +88,15 @@ export class TuiTabBarHarness {
         await expect(this.host.locator('.t-skeleton')).toHaveCount(quantity);
     }
 }
-export const tuiBottomSheet = (host: Locator): TuiBottomSheetHarness => new TuiBottomSheetHarness(host);
+export const tuiBottomSheet = (host: Locator): TuiBottomSheetHarness =>
+    new TuiBottomSheetHarness(host);
 export const tuiKeypad = (host: Locator): TuiKeypadHarness => new TuiKeypadHarness(host);
-export const tuiMobileCalendar = (host: Locator): TuiMobileCalendarHarness => new TuiMobileCalendarHarness(host);
-export const tuiMobileCalendarSheet = (host: Locator): TuiMobileCalendarSheetHarness => new TuiMobileCalendarSheetHarness(host);
-export const tuiSearchBar = (host: Locator): TuiSearchBarHarness => new TuiSearchBarHarness(host);
-export const tuiSwipeActions = (host: Locator): TuiSwipeActionsHarness => new TuiSwipeActionsHarness(host);
+export const tuiMobileCalendar = (host: Locator): TuiMobileCalendarHarness =>
+    new TuiMobileCalendarHarness(host);
+export const tuiMobileCalendarSheet = (host: Locator): TuiMobileCalendarSheetHarness =>
+    new TuiMobileCalendarSheetHarness(host);
+export const tuiSearchBar = (host: Locator): TuiSearchBarHarness =>
+    new TuiSearchBarHarness(host);
+export const tuiSwipeActions = (host: Locator): TuiSwipeActionsHarness =>
+    new TuiSwipeActionsHarness(host);
 export const tuiTabBar = (host: Locator): TuiTabBarHarness => new TuiTabBarHarness(host);

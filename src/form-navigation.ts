@@ -96,8 +96,11 @@ export class TuiExpandHarness {
     }
 }
 
-export const tuiCounter = (host: Locator): TuiCounterHarness => new TuiCounterHarness(host);
-export const tuiRadioList = (host: Locator): TuiRadioListHarness => new TuiRadioListHarness(host);
-export const tuiInputInline = (host: Locator): TuiInputInlineHarness => new TuiInputInlineHarness(host);
+export const tuiCounter = (host: Locator): TuiCounterHarness =>
+    new TuiCounterHarness(host);
+export const tuiRadioList = (host: Locator): TuiRadioListHarness =>
+    new TuiRadioListHarness(host);
+export const tuiInputInline = (host: Locator): TuiInputInlineHarness =>
+    new TuiInputInlineHarness(host);
 export const tuiRange = (host: Locator): TuiRangeHarness => new TuiRangeHarness(host);
 export const tuiExpand = (host: Locator): TuiExpandHarness => new TuiExpandHarness(host);

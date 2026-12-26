@@ -6,7 +6,9 @@ const dir = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(dir, '../dist/package');
 const manifest = JSON.parse(readFileSync(resolve(dist, 'package.json'), 'utf8'));
 
-export async function packageApi(entrypoint: '.' | './v4'): Promise<typeof import('../src/index.js')> {
+export async function packageApi(
+    entrypoint: '.' | './v4',
+): Promise<typeof import('../src/index.js')> {
     const bundle = manifest.exports?.[entrypoint]?.default;
 
     if (typeof bundle !== 'string' || !bundle.startsWith('./')) {

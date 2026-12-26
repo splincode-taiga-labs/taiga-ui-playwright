@@ -3,7 +3,8 @@ import {expect, type Locator} from '@playwright/test';
 import {clickOwnedCalendarCell, ownedCalendarPortal} from './calendar-portal';
 import {exactText} from './locator-text';
 
-const DAY_SELECTOR = 'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
+const DAY_SELECTOR =
+    'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
 export class TuiCalendarHarness {
     public constructor(public readonly host: Locator) {}
@@ -29,7 +30,9 @@ export class TuiCalendarMonthHarness {
     /** Zero-based month index (0 = January); independent of UI localization. */
     public month(index: number): Locator {
         if (!Number.isInteger(index) || index < 0 || index > 11) {
-            throw new RangeError('CalendarMonth index must be an integer from 0 through 11.');
+            throw new RangeError(
+                'CalendarMonth index must be an integer from 0 through 11.',
+            );
         }
         return this.host.locator('.t-row > .t-cell').nth(index);
     }
@@ -95,8 +98,13 @@ export class TuiInputTimeHarness {
     }
 }
 
-export const tuiCalendar = (host: Locator): TuiCalendarHarness => new TuiCalendarHarness(host);
-export const tuiCalendarMonth = (host: Locator): TuiCalendarMonthHarness => new TuiCalendarMonthHarness(host);
-export const tuiInputDate = (host: Locator): TuiInputDateHarness => new TuiInputDateHarness(host);
-export const tuiInputYear = (host: Locator): TuiInputYearHarness => new TuiInputYearHarness(host);
-export const tuiInputTime = (host: Locator): TuiInputTimeHarness => new TuiInputTimeHarness(host);
+export const tuiCalendar = (host: Locator): TuiCalendarHarness =>
+    new TuiCalendarHarness(host);
+export const tuiCalendarMonth = (host: Locator): TuiCalendarMonthHarness =>
+    new TuiCalendarMonthHarness(host);
+export const tuiInputDate = (host: Locator): TuiInputDateHarness =>
+    new TuiInputDateHarness(host);
+export const tuiInputYear = (host: Locator): TuiInputYearHarness =>
+    new TuiInputYearHarness(host);
+export const tuiInputTime = (host: Locator): TuiInputTimeHarness =>
+    new TuiInputTimeHarness(host);

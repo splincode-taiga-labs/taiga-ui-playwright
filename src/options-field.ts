@@ -21,7 +21,7 @@ const OVERLAY_SELECTOR =
 // Its own keyboard selector explicitly ignores .t-empty as a non-interactive placeholder.
 const DEFAULT_OPTION_SELECTOR = 'tui-data-list [tuiOption]:not(.t-empty)';
 const AMBIGUOUS_OVERLAY =
-    'Cannot identify this field\'s Taiga UI dropdown: multiple overlays are visible. ' +
+    "Cannot identify this field's Taiga UI dropdown: multiple overlays are visible. " +
     'Use an input with aria-controls or pass {overlay: page.locator(...)}.';
 const UNOWNED_OVERLAY =
     'Cannot associate the visible Taiga UI dropdown with this field (missing aria-controls). ' +
@@ -64,7 +64,9 @@ export abstract class TuiOptionsField {
     }
 
     public get options(): Locator {
-        return this.overlay.locator(this.config.optionSelector ?? DEFAULT_OPTION_SELECTOR);
+        return this.overlay.locator(
+            this.config.optionSelector ?? DEFAULT_OPTION_SELECTOR,
+        );
     }
 
     /** Find a visible option by its full, case-sensitive label, ignoring whitespace differences. */
@@ -81,7 +83,9 @@ export abstract class TuiOptionsField {
         const ids = (await this.input.getAttribute('aria-controls'))?.trim().split(/\s+/);
 
         if (ids && ids.length > 1) {
-            throw new Error('Taiga UI input references multiple overlays in aria-controls. Pass {overlay} explicitly.');
+            throw new Error(
+                'Taiga UI input references multiple overlays in aria-controls. Pass {overlay} explicitly.',
+            );
         }
 
         this.linkedOverlayId = ids?.[0] || null;
@@ -90,10 +94,15 @@ export abstract class TuiOptionsField {
     }
 
     private async isInputFocused(): Promise<boolean> {
-        return this.input.evaluate((element) => element === element.ownerDocument.activeElement);
+        return this.input.evaluate(
+            (element) => element === element.ownerDocument.activeElement,
+        );
     }
 
-    private async visibleOwnedOverlay(overlay: Locator, hadLinkedOverlay: boolean): Promise<boolean> {
+    private async visibleOwnedOverlay(
+        overlay: Locator,
+        hadLinkedOverlay: boolean,
+    ): Promise<boolean> {
         if (this.config.overlay || this.linkedOverlayId) {
             return overlay.isVisible();
         }
@@ -133,25 +142,34 @@ export abstract class TuiOptionsField {
         if (expanded === 'true') {
             // Async option updates can detach an expanded Taiga dropdown.
             // Revalidate ownership before and after the keyboard recovery.
-            await expect.poll(async () => {
-                if (await refresh()) {
-                    return true;
-                }
+            await expect
+                .poll(
+                    async () => {
+                        if (await refresh()) {
+                            return true;
+                        }
 
-                await this.input.press('ArrowDown');
-                return refresh();
-            }, {message: 'Expected the field-owned Taiga UI dropdown to reopen'})
+                        await this.input.press('ArrowDown');
+                        return refresh();
+                    },
+                    {message: 'Expected the field-owned Taiga UI dropdown to reopen'},
+                )
                 .toBe(true);
             return;
         }
 
-        if ((this.config.overlay || !this.linkedOverlayId) &&
-            await this.visibleOwnedOverlay(overlay, hadLinkedOverlay)) {
+        if (
+            (this.config.overlay || !this.linkedOverlayId) &&
+            (await this.visibleOwnedOverlay(overlay, hadLinkedOverlay))
+        ) {
             return;
         }
 
         await this.input.click();
-        await expect.poll(refresh, {message: 'Expected the field-owned Taiga UI dropdown to open'})
+        await expect
+            .poll(refresh, {
+                message: 'Expected the field-owned Taiga UI dropdown to open',
+            })
             .toBe(true);
     }
 
@@ -203,16 +221,24 @@ export abstract class TuiOptionsField {
         // Recover a focused input with no visible portal, but once linked, never
         // select from the page-wide fallback after losing the owner ID.
         for (let attempt = 0; attempt < 3; attempt++) {
-            await expect.poll(async () => {
-                const overlay = await refreshSelectionOverlay();
+            await expect
+                .poll(
+                    async () => {
+                        const overlay = await refreshSelectionOverlay();
 
-                if (!(await overlay.isVisible())) {
-                    await this.open();
-                    await refreshSelectionOverlay();
-                }
+                        if (!(await overlay.isVisible())) {
+                            await this.open();
+                            await refreshSelectionOverlay();
+                        }
 
-                return hadLinkedOverlay && !this.linkedOverlayId ? 0 : this.option(label).count();
-            }, {message: `Expected a visible option named "${label}" in the current dropdown`})
+                        return hadLinkedOverlay && !this.linkedOverlayId
+                            ? 0
+                            : this.option(label).count();
+                    },
+                    {
+                        message: `Expected a visible option named "${label}" in the current dropdown`,
+                    },
+                )
                 .toBeGreaterThan(0);
 
             await refreshSelectionOverlay();
@@ -225,7 +251,9 @@ export abstract class TuiOptionsField {
             const matches = await option.count();
 
             if (matches > 1) {
-                throw new Error(`Multiple visible Taiga UI options match "${label}" (${matches}). Scope the option or use its Locator directly.`);
+                throw new Error(
+                    `Multiple visible Taiga UI options match "${label}" (${matches}). Scope the option or use its Locator directly.`,
+                );
             }
 
             if (!matches) {
@@ -233,7 +261,10 @@ export abstract class TuiOptionsField {
             }
 
             try {
-                await expect(option, `Taiga UI option "${label}" must be enabled`).toBeEnabled({timeout: 2500});
+                await expect(
+                    option,
+                    `Taiga UI option "${label}" must be enabled`,
+                ).toBeEnabled({timeout: 2500});
                 await option.click({timeout: 2500});
                 return;
             } catch (error) {
@@ -251,7 +282,9 @@ export abstract class TuiOptionsField {
                 const currentCount = await current.count();
 
                 if (currentCount > 1) {
-                    throw new Error(`Multiple visible Taiga UI options match "${label}" (${currentCount}). Scope the option or use its Locator directly.`);
+                    throw new Error(
+                        `Multiple visible Taiga UI options match "${label}" (${currentCount}). Scope the option or use its Locator directly.`,
+                    );
                 }
 
                 if (currentCount === 1 && !(await current.isEnabled())) {
@@ -270,7 +303,9 @@ export abstract class TuiOptionsField {
     /** List visible, mounted option labels, including disabled options. */
     public async getOptionLabels(): Promise<string[]> {
         await this.open();
-        return (await this.options.filter({visible: true}).allInnerTexts()).map((label) => label.trim());
+        return (await this.options.filter({visible: true}).allInnerTexts()).map((label) =>
+            label.trim(),
+        );
     }
 
     public async getValue(): Promise<string> {

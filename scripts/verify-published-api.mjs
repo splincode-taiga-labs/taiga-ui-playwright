@@ -28,7 +28,7 @@ async function declarations(directory) {
         types: [],
     });
     const checker = program.getTypeChecker();
-    const resolve = (symbol) => symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
+    const resolve = (symbol) => (symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol);
 
     function describe(symbol) {
         const signatures = new Map();
@@ -48,15 +48,21 @@ async function declarations(directory) {
 
             // Compare the class header and existing public/protected members independently.
             const header = ts.factory.updateClassDeclaration(
-                declaration, declaration.modifiers, declaration.name,
-                declaration.typeParameters, declaration.heritageClauses, [],
+                declaration,
+                declaration.modifiers,
+                declaration.name,
+                declaration.typeParameters,
+                declaration.heritageClauses,
+                [],
             );
 
             record(scope + 'class', header);
 
             for (const member of declaration.members) {
-                if (member.modifiers?.some(({kind}) => kind === ts.SyntaxKind.PrivateKeyword) ||
-                    (member.name && ts.isPrivateIdentifier(member.name))) {
+                if (
+                    member.modifiers?.some(({kind}) => kind === ts.SyntaxKind.PrivateKeyword) ||
+                    (member.name && ts.isPrivateIdentifier(member.name))
+                ) {
                     continue;
                 }
 
@@ -104,18 +110,23 @@ async function declarations(directory) {
 const directory = await mkdtemp(join(tmpdir(), 'taiga-api-'));
 
 try {
-    const {stdout} = await exec('npm', [
-        'pack', packageName + '@' + baseline, '--json', '--ignore-scripts',
-        '--registry', 'https://registry.npmjs.org/',
-    ], {cwd: directory});
+    const {stdout} = await exec(
+        'npm',
+        [
+            'pack',
+            packageName + '@' + baseline,
+            '--json',
+            '--ignore-scripts',
+            '--registry',
+            'https://registry.npmjs.org/',
+        ],
+        {cwd: directory},
+    );
     const [{filename}] = JSON.parse(stdout);
 
     await exec('tar', ['-xf', filename], {cwd: directory});
 
-    const [previous, candidate] = await Promise.all([
-        declarations(join(directory, 'package')),
-        declarations(current),
-    ]);
+    const [previous, candidate] = await Promise.all([declarations(join(directory, 'package')), declarations(current)]);
     const changes = [];
 
     for (const [index, entrypoint] of entrypoints.entries()) {
@@ -126,7 +137,9 @@ try {
                 const after = newSignatures?.get(member);
 
                 if (JSON.stringify(before) !== JSON.stringify(after)) {
-                    changes.push(`${entrypoint} ${name} ${member}\n  Previous: ${before.join(' ')}\n  Current: ${after?.join(' ') ?? '(removed)'}`);
+                    changes.push(
+                        `${entrypoint} ${name} ${member}\n  Previous: ${before.join(' ')}\n  Current: ${after?.join(' ') ?? '(removed)'}`,
+                    );
                 }
             }
         }

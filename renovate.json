@@ -1,112 +1,86 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
-  "enabledManagers": [
-    "npm",
-    "github-actions"
-  ],
-  "automerge": false,
-  "packageRules": [
-    {
-      "description": "Enable updates only for the dependency groups below",
-      "matchPackageNames": [
-        "*"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "Keep the v4 compatibility workspace on Taiga UI 4.x",
-      "matchFileNames": [
-        "integration/angular-app-v4/package.json"
-      ],
-      "matchPackageNames": [
-        "@taiga-ui/addon-commerce",
-        "@taiga-ui/addon-doc",
-        "@taiga-ui/addon-mobile",
-        "@taiga-ui/addon-table",
-        "@taiga-ui/cdk",
-        "@taiga-ui/core",
-        "@taiga-ui/i18n",
-        "@taiga-ui/icons",
-        "@taiga-ui/kit",
-        "@taiga-ui/layout",
-        "@taiga-ui/legacy",
-        "@taiga-ui/styles"
-      ],
-      "matchCurrentVersion": "4.x",
-      "allowedVersions": "4.x",
-      "groupName": "Taiga UI v4",
-      "groupSlug": "taiga-ui-v4",
-      "enabled": true,
-      "rangeStrategy": "pin"
-    },
-    {
-      "description": "Keep the root and v5 fixture on Taiga UI 5.x",
-      "matchFileNames": [
-        "package.json"
-      ],
-      "matchPackageNames": [
-        "@taiga-ui/addon-commerce",
-        "@taiga-ui/addon-doc",
-        "@taiga-ui/addon-mobile",
-        "@taiga-ui/addon-table",
-        "@taiga-ui/cdk",
-        "@taiga-ui/core",
-        "@taiga-ui/i18n",
-        "@taiga-ui/icons",
-        "@taiga-ui/kit",
-        "@taiga-ui/layout",
-        "@taiga-ui/legacy",
-        "@taiga-ui/styles"
-      ],
-      "matchCurrentVersion": "5.x",
-      "allowedVersions": "5.x",
-      "groupName": "Taiga UI v5",
-      "groupSlug": "taiga-ui-v5",
-      "enabled": true,
-      "rangeStrategy": "pin"
-    },
-    {
-      "matchPackageNames": [
-        "@playwright/test",
-        "mcr.microsoft.com/playwright"
-      ],
-      "groupName": "Playwright and browser image",
-      "enabled": true,
-      "rangeStrategy": "pin"
-    },
-    {
-      "matchPackageNames": [
-        "/^@angular\\//",
-        "ng-packagr"
-      ],
-      "allowedVersions": "20.x",
-      "groupName": "Angular 20 fixture tooling",
-      "enabled": true,
-      "rangeStrategy": "pin"
-    },
-    {
-      "matchPackageNames": [
-        "@types/node"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "groupName": "Node test tooling",
-      "enabled": true
-    },
-    {
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchDepTypes": [
-        "action"
-      ],
-      "groupName": "GitHub Actions",
-      "enabled": true
-    }
-  ]
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "automerge": false,
+    "enabledManagers": ["npm", "github-actions"],
+    "extends": ["config:recommended"],
+    "packageRules": [
+        {
+            "description": "Enable updates only for the dependency groups below",
+            "enabled": false,
+            "matchPackageNames": ["*"]
+        },
+        {
+            "allowedVersions": "4.x",
+            "description": "Keep the v4 compatibility workspace on Taiga UI 4.x",
+            "enabled": true,
+            "groupName": "Taiga UI v4",
+            "groupSlug": "taiga-ui-v4",
+            "matchCurrentVersion": "4.x",
+            "matchFileNames": ["integration/angular-app-v4/package.json"],
+            "matchPackageNames": [
+                "@taiga-ui/addon-commerce",
+                "@taiga-ui/addon-doc",
+                "@taiga-ui/addon-mobile",
+                "@taiga-ui/addon-table",
+                "@taiga-ui/cdk",
+                "@taiga-ui/core",
+                "@taiga-ui/i18n",
+                "@taiga-ui/icons",
+                "@taiga-ui/kit",
+                "@taiga-ui/layout",
+                "@taiga-ui/legacy",
+                "@taiga-ui/styles"
+            ],
+            "rangeStrategy": "pin"
+        },
+        {
+            "allowedVersions": "5.x",
+            "description": "Keep the root and v5 fixture on Taiga UI 5.x",
+            "enabled": true,
+            "groupName": "Taiga UI v5",
+            "groupSlug": "taiga-ui-v5",
+            "matchCurrentVersion": "5.x",
+            "matchFileNames": ["package.json"],
+            "matchPackageNames": [
+                "@taiga-ui/addon-commerce",
+                "@taiga-ui/addon-doc",
+                "@taiga-ui/addon-mobile",
+                "@taiga-ui/addon-table",
+                "@taiga-ui/cdk",
+                "@taiga-ui/core",
+                "@taiga-ui/i18n",
+                "@taiga-ui/icons",
+                "@taiga-ui/kit",
+                "@taiga-ui/layout",
+                "@taiga-ui/legacy",
+                "@taiga-ui/styles"
+            ],
+            "rangeStrategy": "pin"
+        },
+        {
+            "enabled": true,
+            "groupName": "Playwright and browser image",
+            "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+            "rangeStrategy": "pin"
+        },
+        {
+            "allowedVersions": "20.x",
+            "enabled": true,
+            "groupName": "Angular 20 fixture tooling",
+            "matchPackageNames": ["/^@angular\\//", "ng-packagr"],
+            "rangeStrategy": "pin"
+        },
+        {
+            "enabled": true,
+            "groupName": "Node test tooling",
+            "matchPackageNames": ["@types/node"],
+            "matchUpdateTypes": ["minor", "patch"]
+        },
+        {
+            "enabled": true,
+            "groupName": "GitHub Actions",
+            "matchDepTypes": ["action"],
+            "matchManagers": ["github-actions"]
+        }
+    ]
 }

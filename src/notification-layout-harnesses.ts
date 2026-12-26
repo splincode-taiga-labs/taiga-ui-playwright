@@ -5,7 +5,9 @@ export class TuiNotificationHarness {
 
     public async expectState(appearance: string, size: string): Promise<void> {
         await expect(this.host).toBeVisible();
-        const tagName = await this.host.evaluate((element) => element.tagName.toLowerCase());
+        const tagName = await this.host.evaluate((element) =>
+            element.tagName.toLowerCase(),
+        );
         // v4 exposes a <tui-notification> element; v5 uses the tuiNotification directive.
         if (tagName !== 'tui-notification') {
             await expect(this.host).toHaveAttribute('tuiNotification', '');
@@ -55,7 +57,9 @@ export class TuiBlockStatusHarness {
     }
 
     public async clickAction(name: string): Promise<void> {
-        const action = this.host.locator('.t-block-actions').getByRole('button', {name, exact: true});
+        const action = this.host
+            .locator('.t-block-actions')
+            .getByRole('button', {name, exact: true});
         await expect(action).toBeEnabled();
         await action.click();
     }
@@ -69,9 +73,11 @@ export class TuiCardHarness {
     }
 
     public async expectCollapsed(collapsed: boolean): Promise<void> {
-        await expect.poll(() => this.host.evaluate((element) =>
-            getComputedStyle(element).clipPath,
-        )).toBe(collapsed ? 'inset(-12px)' : 'inset(0px)');
+        await expect
+            .poll(() =>
+                this.host.evaluate((element) => getComputedStyle(element).clipPath),
+            )
+            .toBe(collapsed ? 'inset(-12px)' : 'inset(0px)');
     }
 }
 

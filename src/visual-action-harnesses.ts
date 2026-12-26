@@ -9,14 +9,22 @@ export class TuiIconHarness {
             throw new Error('Icon name must be a safe Taiga UI asset name.');
         }
         await expect(this.host).toBeVisible();
-        await expect.poll(() => this.host.evaluate((node) =>
-            (getComputedStyle(node).getPropertyValue('--t-icon').trim() || getComputedStyle(node).getPropertyValue('--t-icon-start').trim()),
-        )).toContain('/' + name + '.svg');
+        await expect
+            .poll(() =>
+                this.host.evaluate(
+                    (node) =>
+                        getComputedStyle(node).getPropertyValue('--t-icon').trim() ||
+                        getComputedStyle(node).getPropertyValue('--t-icon-start').trim(),
+                ),
+            )
+            .toContain('/' + name + '.svg');
     }
 
     public async iconUrl(): Promise<string> {
-        const value = await this.host.evaluate((node) =>
-            (getComputedStyle(node).getPropertyValue('--t-icon').trim() || getComputedStyle(node).getPropertyValue('--t-icon-start').trim()),
+        const value = await this.host.evaluate(
+            (node) =>
+                getComputedStyle(node).getPropertyValue('--t-icon').trim() ||
+                getComputedStyle(node).getPropertyValue('--t-icon-start').trim(),
         );
         const match = value.match(/^url\(["']?([^"')]+)["']?\)$/);
         if (!match?.[1]) {
@@ -119,6 +127,8 @@ export class TuiCompassHarness {
 
 export const tuiIcon = (host: Locator): TuiIconHarness => new TuiIconHarness(host);
 export const tuiFilter = (host: Locator): TuiFilterHarness => new TuiFilterHarness(host);
-export const tuiActionBar = (host: Locator): TuiActionBarHarness => new TuiActionBarHarness(host);
+export const tuiActionBar = (host: Locator): TuiActionBarHarness =>
+    new TuiActionBarHarness(host);
 export const tuiPulse = (host: Locator): TuiPulseHarness => new TuiPulseHarness(host);
-export const tuiCompass = (host: Locator): TuiCompassHarness => new TuiCompassHarness(host);
+export const tuiCompass = (host: Locator): TuiCompassHarness =>
+    new TuiCompassHarness(host);

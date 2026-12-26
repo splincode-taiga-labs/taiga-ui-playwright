@@ -116,5 +116,7 @@ export class TuiProgressHarness {
 export const tuiRating = (host: Locator): TuiRatingHarness => new TuiRatingHarness(host);
 export const tuiLike = (host: Locator): TuiLikeHarness => new TuiLikeHarness(host);
 export const tuiCopy = (host: Locator): TuiCopyHarness => new TuiCopyHarness(host);
-export const tuiInputChip = (host: Locator): TuiInputChipHarness => new TuiInputChipHarness(host);
-export const tuiProgress = (host: Locator): TuiProgressHarness => new TuiProgressHarness(host);
+export const tuiInputChip = (host: Locator): TuiInputChipHarness =>
+    new TuiInputChipHarness(host);
+export const tuiProgress = (host: Locator): TuiProgressHarness =>
+    new TuiProgressHarness(host);

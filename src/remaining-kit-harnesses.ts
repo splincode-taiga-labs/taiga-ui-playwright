@@ -23,13 +23,19 @@ export class TuiTreeHarness {
     public async expectNode(text: string): Promise<void> {
         await expect(this.host).toHaveRole('tree');
         // A real tree can contain multiple items. Assert against matching nodes only.
-        await expect(this.host.locator('tui-tree-item').filter({hasText: text}).first()).toContainText(text);
+        await expect(
+            this.host.locator('tui-tree-item').filter({hasText: text}).first(),
+        ).toContainText(text);
     }
 }
 
 export class TuiInternationalPhoneHarness {
     public constructor(public readonly host: Locator) {}
-    public get input(): Locator { return this.host.locator('input[tuiInputPhoneInternational], tui-textfield input[tuiTextfield]'); }
+    public get input(): Locator {
+        return this.host.locator(
+            'input[tuiInputPhoneInternational], tui-textfield input[tuiTextfield]',
+        );
+    }
     public async fill(value: string): Promise<void> {
         await this.input.fill(value);
         await expect(this.input).toHaveValue(/\d/);
@@ -51,13 +57,19 @@ export class TuiNotificationMiddleHarness {
 
 export class TuiPreviewHarness {
     public constructor(public readonly host: Locator) {}
-    public get viewport(): Locator { return this.host.locator('.t-wrapper'); }
+    public get viewport(): Locator {
+        return this.host.locator('.t-wrapper');
+    }
     public async rotate(): Promise<void> {
-        const initial = await this.viewport.evaluate((node) => getComputedStyle(node).transform);
+        const initial = await this.viewport.evaluate(
+            (node) => getComputedStyle(node).transform,
+        );
         await this.host.locator('button.t-rotate-button').click();
-        await expect.poll(() => this.viewport.evaluate((node) =>
-            getComputedStyle(node).transform,
-        )).not.toBe(initial);
+        await expect
+            .poll(() =>
+                this.viewport.evaluate((node) => getComputedStyle(node).transform),
+            )
+            .not.toBe(initial);
     }
 }
 
@@ -73,7 +85,10 @@ export class TuiPushHarness {
 }
 export const tuiFiles = (host: Locator): TuiFilesHarness => new TuiFilesHarness(host);
 export const tuiTree = (host: Locator): TuiTreeHarness => new TuiTreeHarness(host);
-export const tuiInternationalPhone = (host: Locator): TuiInternationalPhoneHarness => new TuiInternationalPhoneHarness(host);
-export const tuiNotificationMiddle = (host: Locator): TuiNotificationMiddleHarness => new TuiNotificationMiddleHarness(host);
-export const tuiPreview = (host: Locator): TuiPreviewHarness => new TuiPreviewHarness(host);
+export const tuiInternationalPhone = (host: Locator): TuiInternationalPhoneHarness =>
+    new TuiInternationalPhoneHarness(host);
+export const tuiNotificationMiddle = (host: Locator): TuiNotificationMiddleHarness =>
+    new TuiNotificationMiddleHarness(host);
+export const tuiPreview = (host: Locator): TuiPreviewHarness =>
+    new TuiPreviewHarness(host);
 export const tuiPush = (host: Locator): TuiPushHarness => new TuiPushHarness(host);

@@ -33,7 +33,11 @@ import {
             </output>
 
             <tui-textfield data-testid="date-range-field">
-                <input tuiInputDateRange aria-label="Vacation range" [formControl]="dateRange" />
+                <input
+                    tuiInputDateRange
+                    aria-label="Vacation range"
+                    [formControl]="dateRange"
+                />
                 <tui-calendar-range *tuiDropdown />
             </tui-textfield>
             <output data-testid="date-range-model">
@@ -41,15 +45,25 @@ import {
             </output>
 
             <tui-textfield data-testid="datetime-field">
-                <input tuiInputDateTime aria-label="Meeting date-time" [formControl]="dateTime" />
+                <input
+                    tuiInputDateTime
+                    aria-label="Meeting date-time"
+                    [formControl]="dateTime"
+                />
                 <tui-calendar *tuiDropdown />
             </tui-textfield>
             <output data-testid="datetime-model">
-                {{ dateTime.value?.[0]?.day }}-{{ dateTime.value?.[1]?.hours }}:{{ dateTime.value?.[1]?.minutes }}
+                {{ dateTime.value?.[0]?.day }}-{{ dateTime.value?.[1]?.hours }}:{{
+                    dateTime.value?.[1]?.minutes
+                }}
             </output>
 
             <tui-textfield data-testid="month-input-field">
-                <input tuiInputMonth aria-label="Vacation month" [formControl]="month" />
+                <input
+                    tuiInputMonth
+                    aria-label="Vacation month"
+                    [formControl]="month"
+                />
                 <tui-calendar-month *tuiDropdown />
             </tui-textfield>
             <output data-testid="input-month-model">
@@ -65,8 +79,8 @@ export class RangeInputs {
     protected readonly dateRange = new FormControl<TuiDayRange | null>(
         new TuiDayRange(new TuiDay(2026, 0, 15), new TuiDay(2026, 0, 16)),
     );
-    protected readonly dateTime = new FormControl<readonly [TuiDay, TuiTime | null] | null>(
-        [new TuiDay(2026, 0, 15), new TuiTime(11, 30)],
-    );
+    protected readonly dateTime = new FormControl<
+        readonly [TuiDay, TuiTime | null] | null
+    >([new TuiDay(2026, 0, 15), new TuiTime(11, 30)]);
     protected readonly month = new FormControl<TuiMonth | null>(new TuiMonth(2026, 0));
 }

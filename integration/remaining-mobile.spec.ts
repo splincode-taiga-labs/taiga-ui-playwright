@@ -1,7 +1,12 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiBottomSheet, tuiKeypad, tuiMobileCalendar,
-    tuiMobileCalendarSheet, tuiSearchBar, tuiSwipeActions, tuiTabBar,
+    tuiBottomSheet,
+    tuiKeypad,
+    tuiMobileCalendar,
+    tuiMobileCalendarSheet,
+    tuiSearchBar,
+    tuiSwipeActions,
+    tuiTabBar,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -25,7 +30,9 @@ test('Keypad changes its real column count and drives a model', async ({page}) =
     await keypad.expectColumns(2);
 });
 
-test('MobileCalendar renders a virtualized calendar and interactive sheet', async ({page}) => {
+test('MobileCalendar renders a virtualized calendar and interactive sheet', async ({
+    page,
+}) => {
     await page.getByRole('button', {name: 'Open mobile calendar'}).click();
     const calendar = tuiMobileCalendar(page.getByTestId('mobile-calendar-widget'));
     await calendar.expectInitialized();

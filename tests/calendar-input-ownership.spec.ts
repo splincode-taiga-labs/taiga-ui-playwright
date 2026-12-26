@@ -2,7 +2,9 @@ import {expect, test} from '@playwright/test';
 
 import {tuiInputDate, tuiInputDateRange} from '../src/index.js';
 
-test('InputDate refuses ambiguous aria-controls instead of guessing a visible popup', async ({page}) => {
+test('InputDate refuses ambiguous aria-controls instead of guessing a visible popup', async ({
+    page,
+}) => {
     await page.setContent(`
         <tui-textfield data-testid="date-field">
             <input tuiInputDate aria-expanded="true" aria-controls="calendar-one calendar-two">
@@ -15,7 +17,9 @@ test('InputDate refuses ambiguous aria-controls instead of guessing a visible po
     await expect(field.calendar()).rejects.toThrow(/single aria-controls ID/);
 });
 
-test('InputDateRange refuses ambiguous aria-controls instead of selecting either portal', async ({page}) => {
+test('InputDateRange refuses ambiguous aria-controls instead of selecting either portal', async ({
+    page,
+}) => {
     await page.setContent(`
         <tui-textfield data-testid="range-field">
             <input tuiInputDateRange aria-expanded="true" aria-controls="range-one range-two">

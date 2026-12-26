@@ -1,6 +1,10 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiBlock, tuiDataListWrapper, tuiInputMonthRange, tuiLineClamp, tuiTimeline,
+    tuiBlock,
+    tuiDataListWrapper,
+    tuiInputMonthRange,
+    tuiLineClamp,
+    tuiTimeline,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -8,7 +12,9 @@ test.beforeEach(async ({page}) => {
     await expect(page.getByTestId('kit-interactions')).toBeVisible();
 });
 
-test('DataListWrapper selects a real option and shows a loading state', async ({page}) => {
+test('DataListWrapper selects a real option and shows a loading state', async ({
+    page,
+}) => {
     const list = tuiDataListWrapper(page.getByTestId('standalone-data-list-wrapper'));
     await expect(list.options).toHaveCount(2);
     await list.selectOption('Beta');
@@ -22,7 +28,9 @@ test('DataListWrapper selects a real option and shows a loading state', async ({
     await expect(page.getByTestId('data-list-wrapper-model')).toHaveText('Delta');
 });
 
-test('LineClamp applies new line count and changes visible max height', async ({page}) => {
+test('LineClamp applies new line count and changes visible max height', async ({
+    page,
+}) => {
     const clamp = tuiLineClamp(page.getByTestId('kit-line-clamp'));
     await clamp.expectLines(1);
     const before = await clamp.maxHeight();
@@ -32,7 +40,9 @@ test('LineClamp applies new line count and changes visible max height', async ({
     await expect(clamp.content).toContainText('The full text remains');
 });
 
-test('Block toggles a native checked state and mirrors the disabled FormControl', async ({page}) => {
+test('Block toggles a native checked state and mirrors the disabled FormControl', async ({
+    page,
+}) => {
     const block = tuiBlock(page.getByTestId('kit-block'));
     await block.expectSize('l');
     await block.setChecked(true);
@@ -43,7 +53,9 @@ test('Block toggles a native checked state and mirrors the disabled FormControl'
     await block.expectDisabled();
 });
 
-test('Timeline handles native keyboard dragging and orientation changes', async ({page}) => {
+test('Timeline handles native keyboard dragging and orientation changes', async ({
+    page,
+}) => {
     const timeline = tuiTimeline(page.getByTestId('kit-timeline'));
     await timeline.expectOrientation('horizontal');
     await expect(page.getByTestId('timeline-model')).toHaveText('10-30');
@@ -53,21 +65,27 @@ test('Timeline handles native keyboard dragging and orientation changes', async 
     await timeline.expectOrientation('vertical');
 });
 
-test('InputMonthRange chooses a bounded range in its own calendar portal', async ({page}) => {
+test('InputMonthRange chooses a bounded range in its own calendar portal', async ({
+    page,
+}) => {
     const months = tuiInputMonthRange(page.getByTestId('month-range-field'));
     await months.selectRange(2, 4);
     await expect(page.getByTestId('month-range-model')).toContainText('2026:2-4');
     await expect(months.input).not.toHaveValue('');
 });
 
-test('InputMonthRange reuses its already-open calendar without toggling it closed', async ({page}) => {
+test('InputMonthRange reuses its already-open calendar without toggling it closed', async ({
+    page,
+}) => {
     const months = tuiInputMonthRange(page.getByTestId('month-range-field'));
     await months.input.click();
     await expect(months.input).toHaveAttribute('aria-expanded', 'true');
 
     const id = await months.input.getAttribute('aria-controls');
     expect(id).toBeTruthy();
-    const owned = page.locator('tui-dropdown:visible').and(page.locator('[id=' + JSON.stringify(id) + ']'));
+    const owned = page
+        .locator('tui-dropdown:visible')
+        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
     await expect(owned).toBeVisible();
 
     await months.selectRange(2, 4);
@@ -76,14 +94,18 @@ test('InputMonthRange reuses its already-open calendar without toggling it close
     await expect(owned).toBeHidden();
 });
 
-test('InputMonthRange selects only from its aria-controls portal with another dropdown visible', async ({page}) => {
+test('InputMonthRange selects only from its aria-controls portal with another dropdown visible', async ({
+    page,
+}) => {
     const months = tuiInputMonthRange(page.getByTestId('month-range-field'));
 
     await page.evaluate(() => {
         const unrelated = document.createElement('tui-dropdown');
         unrelated.setAttribute('data-testid', 'unrelated-month-dropdown');
-        unrelated.style.cssText = 'position:fixed;right:0;bottom:0;display:block;z-index:0';
-        unrelated.innerHTML = '<tui-calendar-month><div class="t-row"><button class="t-cell">March</button></div></tui-calendar-month>';
+        unrelated.style.cssText =
+            'position:fixed;right:0;bottom:0;display:block;z-index:0';
+        unrelated.innerHTML =
+            '<tui-calendar-month><div class="t-row"><button class="t-cell">March</button></div></tui-calendar-month>';
         unrelated.querySelector('button')?.addEventListener('click', () => {
             unrelated.setAttribute('data-selected', 'true');
         });

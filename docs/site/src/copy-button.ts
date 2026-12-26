@@ -14,10 +14,24 @@ import {TuiButton} from '@taiga-ui/core';
             appearance="flat"
             size="s"
             [iconStart]="state() === 'copied' ? '@tui.check' : '@tui.copy'"
-            [attr.aria-label]="(state() === 'copied' ? 'Copied ' : state() === 'failed' ? 'Copy failed: ' : 'Copy ') + label()"
+            [attr.aria-label]="
+                (state() === 'copied'
+                    ? 'Copied '
+                    : state() === 'failed'
+                      ? 'Copy failed: '
+                      : 'Copy ') + label()
+            "
             [disabled]="!code()"
             (click)="copy()"
-        >{{ state() === 'copied' ? 'Copied' : state() === 'failed' ? 'Retry copy' : 'Copy' }}</button>
+        >
+            {{
+                state() === 'copied'
+                    ? 'Copied'
+                    : state() === 'failed'
+                      ? 'Retry copy'
+                      : 'Copy'
+            }}
+        </button>
     `,
 })
 export class DocsCopyButton {

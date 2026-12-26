@@ -1,5 +1,11 @@
 import {expect, test} from '@playwright/test';
-import {tuiClose, tuiElasticContainer, tuiFloatingContainer, tuiList, tuiSlides} from '../src/index.js';
+import {
+    tuiClose,
+    tuiElasticContainer,
+    tuiFloatingContainer,
+    tuiList,
+    tuiSlides,
+} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
@@ -16,7 +22,9 @@ test('List updates Taiga sizing and projected list-item count', async ({page}) =
     await list.expectItems(['First', 'Second', 'Third']);
 });
 
-test('Slides switches reactive directional motion and displayed content', async ({page}) => {
+test('Slides switches reactive directional motion and displayed content', async ({
+    page,
+}) => {
     const slides = tuiSlides(page.getByTestId('slides-widget'));
     await slides.expectDirection(0);
     await slides.expectSlide('Slide alpha');
@@ -51,6 +59,8 @@ test('Close emits on Escape and on an outside pointer click', async ({page}) => 
     await expect(page.getByTestId('close-model')).toHaveText('1');
 
     await trigger.click();
-    await panel.dismissByOutsideClick(page.getByRole('button', {name: 'Outside close area'}));
+    await panel.dismissByOutsideClick(
+        page.getByRole('button', {name: 'Outside close area'}),
+    );
     await expect(page.getByTestId('close-model')).toHaveText('2');
 });

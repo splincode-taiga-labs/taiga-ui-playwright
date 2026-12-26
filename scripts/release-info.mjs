@@ -7,7 +7,10 @@ const lock = readManifest('../package-lock.json');
 const version = manifest.version;
 const tag = process.env.RELEASE_TAG;
 
-assert.match(version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:0|[1-9]\d*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?$/);
+assert.match(
+    version,
+    /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:0|[1-9]\d*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?$/,
+);
 assert.equal(lock.version, version, 'package-lock.json version must match package.json');
 assert.equal(lock.packages[''].version, version, 'Root lockfile package version must match package.json');
 

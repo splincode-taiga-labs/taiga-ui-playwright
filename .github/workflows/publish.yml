@@ -175,7 +175,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Set the automatic release version in the build workspace
         if: needs.plan.outputs.automatic == 'true'
-        run: npm version "${RELEASE_TAG#v}" --no-git-tag-version --ignore-scripts --allow-same-version --workspaces=false
+        run:
+          npm version "${RELEASE_TAG#v}" --no-git-tag-version --ignore-scripts --allow-same-version --workspaces=false
       - name: Require the release tag to match the package version
         id: release
         run: node scripts/release-info.mjs

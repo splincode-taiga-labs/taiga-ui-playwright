@@ -26,34 +26,68 @@ import {
             <h2>Specialized Taiga UI input harnesses</h2>
 
             <tui-textfield data-testid="number-field">
-                <input tuiInputNumber aria-label="Number" [formControl]="number" />
+                <input
+                    tuiInputNumber
+                    aria-label="Number"
+                    [formControl]="number"
+                />
             </tui-textfield>
             <output data-testid="number-model">{{ number.value }}</output>
 
             <tui-textfield data-testid="phone-field">
-                <input tuiInputPhone aria-label="Phone" mask="+7 ### ###-##-##" [formControl]="phone" />
+                <input
+                    tuiInputPhone
+                    aria-label="Phone"
+                    mask="+7 ### ###-##-##"
+                    [formControl]="phone"
+                />
             </tui-textfield>
             <output data-testid="phone-model">{{ phone.value }}</output>
 
             <tui-textfield data-testid="pin-field">
-                <input tuiInputPin aria-label="PIN" [formControl]="pin" />
+                <input
+                    tuiInputPin
+                    aria-label="PIN"
+                    [formControl]="pin"
+                />
             </tui-textfield>
             <output data-testid="pin-model">{{ pin.value }}</output>
 
             <tui-textfield data-testid="color-field">
-                <input tuiInputColor aria-label="Color" [formControl]="color" />
+                <input
+                    tuiInputColor
+                    aria-label="Color"
+                    [formControl]="color"
+                />
             </tui-textfield>
             <output data-testid="color-model">{{ color.value }}</output>
 
             <tui-textfield data-testid="input-slider-field">
-                <input tuiInputSlider aria-label="Slider number" [min]="0" [max]="100" [formControl]="inputSlider" />
-                <input tuiSlider type="range" />
+                <input
+                    tuiInputSlider
+                    aria-label="Slider number"
+                    [min]="0"
+                    [max]="100"
+                    [formControl]="inputSlider"
+                />
+                <input
+                    tuiSlider
+                    type="range"
+                />
             </tui-textfield>
             <output data-testid="input-slider-model">{{ inputSlider.value }}</output>
 
             <label>
                 Volume
-                <input data-testid="range-slider" tuiSlider type="range" [min]="0" [max]="100" [step]="1" [formControl]="slider" />
+                <input
+                    data-testid="range-slider"
+                    tuiSlider
+                    type="range"
+                    [min]="0"
+                    [max]="100"
+                    [step]="1"
+                    [formControl]="slider"
+                />
             </label>
             <output data-testid="range-slider-model">{{ slider.value }}</output>
         </section>

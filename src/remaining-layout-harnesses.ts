@@ -32,13 +32,18 @@ export class TuiDrawerHarness {
     public async expectState(direction: string, overlay: boolean): Promise<void> {
         // Taiga UI 4 exposes direction through the slide animation CSS variable;
         // newer versions can expose the data-direction attribute instead.
-        if (await this.host.getAttribute('data-direction') !== null) {
+        if ((await this.host.getAttribute('data-direction')) !== null) {
             await expect(this.host).toHaveAttribute('data-direction', direction);
         } else {
-            const offset = direction === 'left' ? 'translateX(-100%)' : 'translateX(100%)';
-            await expect.poll(() => this.host.evaluate((node) =>
-                getComputedStyle(node).getPropertyValue('--tui-from').trim(),
-            )).toBe(offset);
+            const offset =
+                direction === 'left' ? 'translateX(-100%)' : 'translateX(100%)';
+            await expect
+                .poll(() =>
+                    this.host.evaluate((node) =>
+                        getComputedStyle(node).getPropertyValue('--tui-from').trim(),
+                    ),
+                )
+                .toBe(offset);
         }
         if (overlay) {
             await expect(this.host).toHaveClass(/(?:^|\s)_overlay(?:\s|$)/);
@@ -59,10 +64,13 @@ export class TuiHeaderHarness {
 export class TuiBlockDetailsHarness {
     public constructor(public readonly host: Locator) {}
     public async expectDetails(text: string): Promise<void> {
-        await expect.poll(async () =>
-            (await this.host.getAttribute('data-tui-version')) ??
-            (await this.host.getAttribute('tuiBlockDetailsV')),
-        ).toMatch(/^\d+\./);
+        await expect
+            .poll(
+                async () =>
+                    (await this.host.getAttribute('data-tui-version')) ??
+                    (await this.host.getAttribute('tuiBlockDetailsV')),
+            )
+            .toMatch(/^\d+\./);
         await expect(this.host).toHaveAttribute('tuiBlockDetails', '');
         await expect(this.host).toContainText(text);
     }
@@ -107,12 +115,16 @@ export class TuiProgressiveBlurHarness {
 }
 
 export const tuiRoot = (host: Locator): TuiRootHarness => new TuiRootHarness(host);
-export const tuiComment = (host: Locator): TuiCommentHarness => new TuiCommentHarness(host);
-export const tuiMessage = (host: Locator): TuiMessageHarness => new TuiMessageHarness(host);
+export const tuiComment = (host: Locator): TuiCommentHarness =>
+    new TuiCommentHarness(host);
+export const tuiMessage = (host: Locator): TuiMessageHarness =>
+    new TuiMessageHarness(host);
 export const tuiDrawer = (host: Locator): TuiDrawerHarness => new TuiDrawerHarness(host);
 export const tuiHeader = (host: Locator): TuiHeaderHarness => new TuiHeaderHarness(host);
-export const tuiBlockDetails = (host: Locator): TuiBlockDetailsHarness => new TuiBlockDetailsHarness(host);
-export const tuiSurface = (host: Locator): TuiSurfaceHarness => new TuiSurfaceHarness(host);
+export const tuiBlockDetails = (host: Locator): TuiBlockDetailsHarness =>
+    new TuiBlockDetailsHarness(host);
+export const tuiSurface = (host: Locator): TuiSurfaceHarness =>
+    new TuiSurfaceHarness(host);
 export const tuiSearch = (host: Locator): TuiSearchHarness => new TuiSearchHarness(host);
 export const tuiAppBar = (host: Locator): TuiAppBarHarness => new TuiAppBarHarness(host);
 export const tuiProgressiveBlur = (host: Locator): TuiProgressiveBlurHarness =>

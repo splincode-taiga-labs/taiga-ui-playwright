@@ -21,13 +21,20 @@ bootstrapApplication(DocsApp, {
     providers: [
         provideZonelessChangeDetection(),
         provideTaiga(),
-        provideRouter([
-            {path: '', pathMatch: 'full', redirectTo: 'matrix'},
-            {path: 'matrix', component: HarnessMatrixPage, title: 'Harness coverage'},
-            {path: 'guide', component: GettingStartedPage, title: 'Getting started'},
-            {path: 'harness/:category/:name', component: HarnessDetailPage, title: 'Harness reference'},
-            {path: '**', redirectTo: ''},
-        ], withHashLocation()),
+        provideRouter(
+            [
+                {path: '', pathMatch: 'full', redirectTo: 'matrix'},
+                {path: 'matrix', component: HarnessMatrixPage, title: 'Harness coverage'},
+                {path: 'guide', component: GettingStartedPage, title: 'Getting started'},
+                {
+                    path: 'harness/:category/:name',
+                    component: HarnessDetailPage,
+                    title: 'Harness reference',
+                },
+                {path: '**', redirectTo: ''},
+            ],
+            withHashLocation(),
+        ),
         provideHighlightOptions({
             coreLibraryLoader: () => import('highlight.js/lib/core'),
             languages: {

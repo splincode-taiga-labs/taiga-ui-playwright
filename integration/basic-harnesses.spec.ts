@@ -18,12 +18,16 @@ test.beforeEach(async ({page}) => {
     await expect(page.getByTestId('harness-controls')).toBeVisible();
 });
 
-test('Button clicks update a real Angular signal and disabled actions never fire', async ({page}) => {
+test('Button clicks update a real Angular signal and disabled actions never fire', async ({
+    page,
+}) => {
     const button = tuiButton(page.getByTestId('basic-button'));
     await button.click();
     await button.click();
     await expect(page.getByTestId('basic-button-model')).toHaveText('2');
-    await expect(tuiButton(page.getByTestId('disabled-button')).click()).rejects.toThrow(/enabled/);
+    await expect(tuiButton(page.getByTestId('disabled-button')).click()).rejects.toThrow(
+        /enabled/,
+    );
     await expect(page.getByTestId('basic-button-model')).toHaveText('2');
 });
 
@@ -49,7 +53,9 @@ test('Radio selects the requested option, unchecking the other radio', async ({p
 test('Input fills and updates the Angular text model', async ({page}) => {
     const input = tuiInput(page.getByTestId('basic-input-field'));
     await input.fill('Hello from Playwright');
-    await expect(page.getByTestId('basic-input-model')).toHaveText('Hello from Playwright');
+    await expect(page.getByTestId('basic-input-model')).toHaveText(
+        'Hello from Playwright',
+    );
     await input.fill('');
     await expect(page.getByTestId('basic-input-model')).toHaveText('');
 });
@@ -79,7 +85,9 @@ test('Tabs selects one active tab and prevents a disabled tab', async ({page}) =
     await expect(page.getByTestId('basic-tabs-model')).toHaveText('1');
 });
 
-test('Tabs selects an exact label even with prefix matches and regexp characters', async ({page}) => {
+test('Tabs selects an exact label even with prefix matches and regexp characters', async ({
+    page,
+}) => {
     const tabs = tuiTabs(page.getByTestId('basic-tabs'));
 
     await tabs.select('Details');
@@ -92,7 +100,9 @@ test('Tabs selects an exact label even with prefix matches and regexp characters
     await expect(page.getByTestId('basic-tabs-model')).toHaveText('3');
 });
 
-test('Tabs tab() locates the interactive button rather than a nested label', async ({page}) => {
+test('Tabs tab() locates the interactive button rather than a nested label', async ({
+    page,
+}) => {
     const tabs = tuiTabs(page.getByTestId('basic-tabs'));
     const details = tabs.tab('Details');
 
@@ -116,7 +126,9 @@ test('Segmented control selects by accessible button name', async ({page}) => {
     await expect(segmented.host.locator('.tui-segmented_active')).toHaveCount(1);
 });
 
-test('Accordion associates panel by aria-controls and closes other panels', async ({page}) => {
+test('Accordion associates panel by aria-controls and closes other panels', async ({
+    page,
+}) => {
     const accordion = tuiAccordion(page.getByTestId('basic-accordion'));
     const shipping = await accordion.expand('Shipping');
     await expect(shipping).toContainText('Ships within 3 days');
@@ -127,7 +139,9 @@ test('Accordion associates panel by aria-controls and closes other panels', asyn
     await expect(accordion.trigger('Returns')).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Accordion resolves exact trigger names when another title includes the same prefix', async ({page}) => {
+test('Accordion resolves exact trigger names when another title includes the same prefix', async ({
+    page,
+}) => {
     const accordion = tuiAccordion(page.getByTestId('basic-accordion'));
 
     const shipping = await accordion.expand('Shipping');
@@ -138,7 +152,9 @@ test('Accordion resolves exact trigger names when another title includes the sam
     await expect(accordion.trigger('Shipping')).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Pagination clicks 1-based page labels and updates the Angular index', async ({page}) => {
+test('Pagination clicks 1-based page labels and updates the Angular index', async ({
+    page,
+}) => {
     const pagination = tuiPagination(page.getByTestId('basic-pagination'));
     await pagination.goTo(2);
     await expect(page.getByTestId('basic-pagination-model')).toHaveText('1');
@@ -147,7 +163,9 @@ test('Pagination clicks 1-based page labels and updates the Angular index', asyn
     await expect(pagination.goTo(0)).rejects.toThrow(/positive integers/);
 });
 
-test('Stepper resolves an exact name when another step shares its prefix', async ({page}) => {
+test('Stepper resolves an exact name when another step shares its prefix', async ({
+    page,
+}) => {
     const stepper = tuiStepper(page.getByTestId('basic-stepper'));
 
     await expect(stepper.step('Shipping')).toHaveCount(1);

@@ -50,12 +50,15 @@ test('explicit overlay scope works with two visible portals', async ({page}) => 
 });
 
 test('custom option selector supports application-specific markup', async ({page}) => {
-    await page.locator('[data-testid="country-overlay"] tui-data-list').evaluate((element) => {
-        element.innerHTML = '<button data-item="custom">Estonia</button>';
-        element.querySelector('button')?.addEventListener('click', () => {
-            (document.querySelector('[tuiSelect]') as HTMLInputElement).value = 'Estonia';
+    await page
+        .locator('[data-testid="country-overlay"] tui-data-list')
+        .evaluate((element) => {
+            element.innerHTML = '<button data-item="custom">Estonia</button>';
+            element.querySelector('button')?.addEventListener('click', () => {
+                (document.querySelector('[tuiSelect]') as HTMLInputElement).value =
+                    'Estonia';
+            });
         });
-    });
 
     const select = tuiSelect(page.getByTestId('country-field'), {
         optionSelector: '[data-item="custom"]',
@@ -67,35 +70,43 @@ test('custom option selector supports application-specific markup', async ({page
 
 test('duplicate visible labels produce an actionable error', async ({page}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
-    await page.locator('[data-testid="country-overlay"] tui-data-list').evaluate((element) => {
-        const duplicate = element.querySelector('[tuiOption]')?.cloneNode(true);
+    await page
+        .locator('[data-testid="country-overlay"] tui-data-list')
+        .evaluate((element) => {
+            const duplicate = element.querySelector('[tuiOption]')?.cloneNode(true);
 
-        if (duplicate) {
-            element.appendChild(duplicate);
-        }
-    });
+            if (duplicate) {
+                element.appendChild(duplicate);
+            }
+        });
 
-    await expect(select.selectOption('Austria')).rejects.toThrow(/Multiple visible Taiga UI options match "Austria"/);
+    await expect(select.selectOption('Austria')).rejects.toThrow(
+        /Multiple visible Taiga UI options match "Austria"/,
+    );
     await expect(select.input).toHaveValue('');
 });
 
 test('hidden duplicates are ignored when choosing a visible option', async ({page}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
-    await page.locator('[data-testid="country-overlay"] tui-data-list').evaluate((element) => {
-        const duplicate = element.querySelector('[tuiOption]')?.cloneNode(true);
+    await page
+        .locator('[data-testid="country-overlay"] tui-data-list')
+        .evaluate((element) => {
+            const duplicate = element.querySelector('[tuiOption]')?.cloneNode(true);
 
-        if (duplicate instanceof HTMLElement) {
-            duplicate.hidden = true;
-            element.appendChild(duplicate);
-        }
-    });
+            if (duplicate instanceof HTMLElement) {
+                duplicate.hidden = true;
+                element.appendChild(duplicate);
+            }
+        });
 
     expect(await select.getOptionLabels()).toEqual(['Austria', 'Australia', 'C++']);
     await select.selectOption('Austria');
     await expect(select.input).toHaveValue('Austria');
 });
 
-test('non-rendered virtual-scroll items are not mistaken for mounted options', async ({page}) => {
+test('non-rendered virtual-scroll items are not mistaken for mounted options', async ({
+    page,
+}) => {
     const select = tuiSelect(page.getByTestId('country-field'));
 
     // Virtual scrolling only renders a window. Consumers should scroll the

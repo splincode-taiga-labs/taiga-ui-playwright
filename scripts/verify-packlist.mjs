@@ -24,16 +24,14 @@ for (const name of ['.', './v4']) {
     assert.ok(entry, 'Missing APF entrypoint: ' + name);
     for (const field of ['types', 'default']) {
         const value = entry[field];
-        assert.ok(typeof value === 'string' && value.startsWith('./'),
-            'Invalid ' + field + ' export for ' + name);
+        assert.ok(typeof value === 'string' && value.startsWith('./'), 'Invalid ' + field + ' export for ' + name);
         const path = value.slice(2);
         assert.ok(paths.includes(path), 'Missing packed ' + name + ' ' + field + ': ' + path);
     }
 }
 
 const metadataEntry = 'harness-metadata.json';
-assert.equal(manifest.exports?.['./' + metadataEntry], './' + metadataEntry,
-    'Missing public harness metadata export');
+assert.equal(manifest.exports?.['./' + metadataEntry], './' + metadataEntry, 'Missing public harness metadata export');
 assert.ok(paths.includes(metadataEntry), 'npm tarball does not contain harness metadata');
 
 const harnessMetadata = JSON.parse(await readFile(join(dist, metadataEntry), 'utf8'));
@@ -53,6 +51,9 @@ assert.deepEqual(unwanted, [], 'npm tarball includes unexpected files');
 assert.ok(paths.length < 250, 'Unexpected package file count: ' + paths.length);
 
 process.stdout.write(
-    'APF npm tarball validated: ' + paths.length + ' files, ' +
-    artifact.size + ' packed bytes; root, /v4 and metadata exports resolve; no Angular fixture or docs bundles.\n',
+    'APF npm tarball validated: ' +
+        paths.length +
+        ' files, ' +
+        artifact.size +
+        ' packed bytes; root, /v4 and metadata exports resolve; no Angular fixture or docs bundles.\n',
 );

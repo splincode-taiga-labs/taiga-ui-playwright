@@ -1,6 +1,10 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiNotification, tuiBadgedContent, tuiBlockStatus, tuiCard, tuiInputSearch,
+    tuiNotification,
+    tuiBadgedContent,
+    tuiBlockStatus,
+    tuiCard,
+    tuiInputSearch,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -16,7 +20,9 @@ test('Notification reflects actual reactive appearance and size', async ({page})
     await expect(notice.host).toContainText('Updates are available');
 });
 
-test('BadgedContent projects two badges and updates them independently', async ({page}) => {
+test('BadgedContent projects two badges and updates them independently', async ({
+    page,
+}) => {
     const badged = tuiBadgedContent(page.getByTestId('badged-wrapper'));
     await badged.expectBadge('top', '2');
     await badged.expectBadge('bottom', '5');
@@ -27,7 +33,9 @@ test('BadgedContent projects two badges and updates them independently', async (
     await badged.expectBadge('top', '7');
 });
 
-test('BlockStatus switches card layout and dispatches its projected action', async ({page}) => {
+test('BlockStatus switches card layout and dispatches its projected action', async ({
+    page,
+}) => {
     const status = tuiBlockStatus(page.getByTestId('block-status-widget'));
     await status.expectState('l', false);
     await expect(status.heading).toHaveText('No results');
@@ -37,7 +45,9 @@ test('BlockStatus switches card layout and dispatches its projected action', asy
     await status.expectState('m', true);
 });
 
-test('Card changes collapsed clip-path when the Angular input changes', async ({page}) => {
+test('Card changes collapsed clip-path when the Angular input changes', async ({
+    page,
+}) => {
     const card = tuiCard(page.getByTestId('card-layout-widget'));
     await card.expectSpace('normal');
     await card.expectCollapsed(false);
@@ -47,7 +57,9 @@ test('Card changes collapsed clip-path when the Angular input changes', async ({
     await card.expectCollapsed(false);
 });
 
-test('InputSearch moves its textfield into a popup and closes with Escape', async ({page}) => {
+test('InputSearch moves its textfield into a popup and closes with Escape', async ({
+    page,
+}) => {
     const field = tuiInputSearch(page.getByTestId('input-search-widget'));
     await field.fill('Al');
     await expect(page.getByTestId('input-search-open')).toHaveText('true');
@@ -61,14 +73,17 @@ test('InputSearch moves its textfield into a popup and closes with Escape', asyn
     await expect(field.popup).toHaveCount(0);
 });
 
-test('InputSearch scopes results and Escape to the popup containing its host', async ({page}) => {
+test('InputSearch scopes results and Escape to the popup containing its host', async ({
+    page,
+}) => {
     const field = tuiInputSearch(page.getByTestId('input-search-widget'));
     await field.fill('Al');
 
     await page.evaluate(() => {
         const unrelated = document.createElement('tui-input-search-content');
         unrelated.setAttribute('data-testid', 'unrelated-search-popup');
-        unrelated.style.cssText = 'display:block;position:fixed;right:0;bottom:0;z-index:0';
+        unrelated.style.cssText =
+            'display:block;position:fixed;right:0;bottom:0;z-index:0';
         unrelated.innerHTML = '<button type="button">Alpha result</button>';
         unrelated.querySelector('button')?.addEventListener('click', () => {
             unrelated.setAttribute('data-selected', 'true');

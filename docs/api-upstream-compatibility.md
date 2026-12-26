@@ -33,25 +33,25 @@ test('update country and city', async ({page}) => {
 
 **Migration from the upstream PR proposal (not a published API):**
 
-| Proposed upstream | This experiment |
-| --- | --- |
+| Proposed upstream                           | This experiment                                |
+| ------------------------------------------- | ---------------------------------------------- |
 | `new TuiSelectEO(page, 'input[tuiSelect]')` | `tuiSelect(page.getByTestId('country-field'))` |
-| `select.selectByText('Estonia')` | `select.selectOption('Estonia')` |
-| `select.dropdown` (shared portal) | `select.overlay` (owned via `aria-controls`) |
-| `select.getOptions()` | `select.getOptionLabels()` |
+| `select.selectByText('Estonia')`            | `select.selectOption('Estonia')`               |
+| `select.dropdown` (shared portal)           | `select.overlay` (owned via `aria-controls`)   |
+| `select.getOptions()`                       | `select.getOptionLabels()`                     |
 
 ## Verified and declared compatibility
 
-| Dimension | Status |
-| --- | --- |
-| Taiga UI | Root on main: **5.36.0**; `/v4`: **4.106.0**. Permanent demo workspaces exercise the package's built API in Chromium. 123 real v4 controls are browser-tested; other behaviors and versions remain unverified |
-| Angular | Fixture tested with **20.3.0** only |
-| Playwright | Peer range **>=1.51 <2** is declared; the current v4/v5 compatibility suite runs on **1.64.1**, not the entire peer range |
-| Node | Package declares **>=20**; current workspace/browser CI runs on **24**. Node 20 verification was performed in the earlier consumer pipeline but is not rerun by the current workspace pipeline |
-| Browsers | Chromium full integration/docs; Chromium, Firefox and WebKit targeted smoke; Pixel 7 emulated mobile Chromium |
+| Dimension             | Status                                                                                                                                                                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Taiga UI              | Root on main: **5.36.0**; `/v4`: **4.106.0**. Permanent demo workspaces exercise the package's built API in Chromium. 123 real v4 controls are browser-tested; other behaviors and versions remain unverified                                                                            |
+| Angular               | Fixture tested with **20.3.0** only                                                                                                                                                                                                                                                      |
+| Playwright            | Peer range **>=1.51 <2** is declared; the current v4/v5 compatibility suite runs on **1.64.1**, not the entire peer range                                                                                                                                                                |
+| Node                  | Package declares **>=20**; current workspace/browser CI runs on **24**. Node 20 verification was performed in the earlier consumer pipeline but is not rerun by the current workspace pipeline                                                                                           |
+| Browsers              | Chromium full integration/docs; Chromium, Firefox and WebKit targeted smoke; Pixel 7 emulated mobile Chromium                                                                                                                                                                            |
 | WebKit async ComboBox | Tested with real delayed options; dropdown reopens if its owned portal closes during loading. [Five no-retry repeats](https://github.com/splincode-taiga-labs/taiga-ui-playwright/actions/runs/39223806979) passed. This is targeted coverage, not a guarantee for all upstream versions |
-| Module format | `ng-packagr` APF ESM bundles and generated TypeScript declarations for root and `/v4` exports |
-| Package delivery | Stable npm version **1.2.0** includes root and `/v4` entrypoints and signed npm provenance. The registry consumer installs an exact version in a temporary project and exercises both entrypoints. See the [release workflow](npm-release.md). |
+| Module format         | `ng-packagr` APF ESM bundles and generated TypeScript declarations for root and `/v4` exports                                                                                                                                                                                            |
+| Package delivery      | Stable npm version **1.2.0** includes root and `/v4` entrypoints and signed npm provenance. The registry consumer installs an exact version in a temporary project and exercises both entrypoints. See the [release workflow](npm-release.md).                                           |
 
 The historical Node 20.19.0 consumer check does not imply that Angular or the browser test suite supports Node 20. The `engines.node: >=20` and Playwright `>=1.51 <2` peer range are **declarations**, not evidence that entire ranges are verified. Current workspace compatibility CI uses Angular 20.3.0, Taiga UI 4.106.0/5.36.0, Playwright 1.64.1 and Node 24. The package includes internal Taiga UI markup selectors, so helpers can be affected by minor Taiga UI DOM changes. Other versions need explicit validation before being called supported.
 

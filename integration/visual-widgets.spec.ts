@@ -1,6 +1,10 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiAvatar, tuiBadgeNotification, tuiBreadcrumbs, tuiLoader, tuiStatus,
+    tuiAvatar,
+    tuiBadgeNotification,
+    tuiBreadcrumbs,
+    tuiLoader,
+    tuiStatus,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -37,14 +41,18 @@ test('BadgeNotification reflects a changed counter and size', async ({page}) => 
     await expect(badge.expectCount(-1)).rejects.toThrow(/non-negative/);
 });
 
-test('Status exposes the Angular-bound color through its CSS property', async ({page}) => {
+test('Status exposes the Angular-bound color through its CSS property', async ({
+    page,
+}) => {
     const status = tuiStatus(page.getByTestId('status-widget'));
     await status.expectColor('lime');
     await page.getByRole('button', {name: 'Update status'}).click();
     await status.expectColor('orange');
 });
 
-test('Breadcrumbs expose native links and navigate to the selected destination', async ({page}) => {
+test('Breadcrumbs expose native links and navigate to the selected destination', async ({
+    page,
+}) => {
     const breadcrumbs = tuiBreadcrumbs(page.getByTestId('breadcrumbs-widget'));
     await breadcrumbs.expectSize('m');
     await expect(breadcrumbs.links).toHaveCount(3);

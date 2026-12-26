@@ -24,13 +24,16 @@ function componentTrees(tag, helpers) {
     const parents = new Set([...helpers.keys()].map((path) => path.slice(0, path.lastIndexOf('/'))));
     const list = run('git', 'ls-tree', '-d', '-r', 'FETCH_HEAD', '--', ...parents);
 
-    return new Map(list.trim().split('\n').flatMap((line) => {
-        const [header, path] = line.split('\t');
+    return new Map(
+        list
+            .trim()
+            .split('\n')
+            .flatMap((line) => {
+                const [header, path] = line.split('\t');
 
-        return path && parents.has(path.slice(0, path.lastIndexOf('/')))
-            ? [[path, header.split(' ')[2]]]
-            : [];
-    }));
+                return path && parents.has(path.slice(0, path.lastIndexOf('/'))) ? [[path, header.split(' ')[2]]] : [];
+            }),
+    );
 }
 
 try {
@@ -50,10 +53,15 @@ try {
 
         const added = [...current.keys()].filter((path) => !helpers.has(path));
         const removed = [...previous.keys()].filter((path) => !current.has(path));
-        const modified = [...current.keys()].filter((path) =>
-            helpers.get(path) && previous.has(path) && previous.get(path) !== current.get(path));
+        const modified = [...current.keys()].filter(
+            (path) => helpers.get(path) && previous.has(path) && previous.get(path) !== current.get(path),
+        );
 
-        for (const [label, paths] of [['Unmapped components', added], ['Removed directories', removed], ['Changed directories with harnesses', modified]]) {
+        for (const [label, paths] of [
+            ['Unmapped components', added],
+            ['Removed directories', removed],
+            ['Changed directories with harnesses', modified],
+        ]) {
             console.log(`- ${label}: ${paths.length}`);
 
             for (const path of paths) {

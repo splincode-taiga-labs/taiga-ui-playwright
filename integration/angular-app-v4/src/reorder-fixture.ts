@@ -7,7 +7,12 @@ import {TuiReorder} from '@taiga-ui/addon-table';
     template: `
         <section>
             <h2>Reorder</h2>
-            <button type="button" (click)="mounted.set(true)">Mount v4 reorder</button>
+            <button
+                type="button"
+                (click)="mounted.set(true)"
+            >
+                Mount v4 reorder
+            </button>
             @if (mounted()) {
                 <tui-reorder
                     data-testid="v4-reorder"
@@ -18,7 +23,9 @@ import {TuiReorder} from '@taiga-ui/addon-table';
                     (enabledChange)="enabled.set($event)"
                 />
                 <output data-testid="v4-reorder-model">{{ items().join(' / ') }}</output>
-                <output data-testid="v4-reorder-enabled">{{ enabled().join(' / ') }}</output>
+                <output data-testid="v4-reorder-enabled">
+                    {{ enabled().join(' / ') }}
+                </output>
             }
         </section>
     `,

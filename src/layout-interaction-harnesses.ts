@@ -3,7 +3,10 @@ import {expect, type Locator} from '@playwright/test';
 export class TuiCellHarness {
     public constructor(public readonly host: Locator) {}
 
-    public async expectLayout(size: string, height: 'compact' | 'normal' | 'spacious'): Promise<void> {
+    public async expectLayout(
+        size: string,
+        height: 'compact' | 'normal' | 'spacious',
+    ): Promise<void> {
         await expect(this.host).toHaveAttribute('tuiCell', '');
         await expect(this.host).toHaveAttribute('data-size', size);
         await expect(this.host).toHaveAttribute('data-height', height);
@@ -13,14 +16,18 @@ export class TuiCellHarness {
 export class TuiLabelHarness {
     public constructor(public readonly host: Locator) {}
 
-    public async expectOrientation(orientation: 'horizontal' | 'vertical'): Promise<void> {
+    public async expectOrientation(
+        orientation: 'horizontal' | 'vertical',
+    ): Promise<void> {
         await expect(this.host).toHaveAttribute('data-orientation', orientation);
     }
 
     public async expectAssociatedInput(): Promise<Locator> {
         const id = await this.host.getAttribute('for');
         if (!id) {
-            throw new Error('TuiLabel lacks a for attribute; it cannot associate with a target input.');
+            throw new Error(
+                'TuiLabel lacks a for attribute; it cannot associate with a target input.',
+            );
         }
         const control = this.host.page().locator('[id=' + JSON.stringify(id) + ']');
         await expect(control).toHaveCount(1);
@@ -48,7 +55,9 @@ export class TuiItemsWithMoreHarness {
     public constructor(public readonly host: Locator) {}
 
     public get shown(): Locator {
-        return this.host.locator(':scope > .t-item:not(.t-item_hidden):not(.t-item_more)');
+        return this.host.locator(
+            ':scope > .t-item:not(.t-item_hidden):not(.t-item_more)',
+        );
     }
 
     public get hidden(): Locator {
@@ -84,8 +93,13 @@ export class TuiTilesHarness {
     }
 
     public async drag(sourceIndex: number, targetIndex: number): Promise<void> {
-        if (!Number.isInteger(sourceIndex) || !Number.isInteger(targetIndex) ||
-            sourceIndex < 0 || targetIndex < 0 || sourceIndex === targetIndex) {
+        if (
+            !Number.isInteger(sourceIndex) ||
+            !Number.isInteger(targetIndex) ||
+            sourceIndex < 0 ||
+            targetIndex < 0 ||
+            sourceIndex === targetIndex
+        ) {
             throw new RangeError('Tile indices must be different non-negative integers.');
         }
         const source = this.tiles.nth(sourceIndex);

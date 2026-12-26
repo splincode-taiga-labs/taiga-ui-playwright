@@ -6,7 +6,12 @@ import {TuiNotificationMiddleService} from '@taiga-ui/kit';
     template: `
         <section>
             <h2>NotificationMiddle</h2>
-            <button type="button" (click)="open()">Show v4 middle notification</button>
+            <button
+                type="button"
+                (click)="open()"
+            >
+                Show v4 middle notification
+            </button>
             <output data-testid="v4-middle-notification-state">{{ state() }}</output>
         </section>
     `,
@@ -17,7 +22,8 @@ export class V4NotificationMiddleFixture {
 
     protected open(): void {
         this.state.set('open');
-        this.notifications.open('Loading v4 report', {closable: true})
+        this.notifications
+            .open('Loading v4 report', {closable: true})
             .subscribe({complete: () => this.state.set('closed')});
     }
 }

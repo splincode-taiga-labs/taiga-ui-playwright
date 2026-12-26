@@ -51,7 +51,8 @@ export class TuiPopupHarness {
 }
 
 export const tuiAlert = (host: Locator): TuiAlertHarness => new TuiAlertHarness(host);
-export const tuiDropdownPortal = (host: Locator): TuiDropdownHarness => new TuiDropdownHarness(host);
+export const tuiDropdownPortal = (host: Locator): TuiDropdownHarness =>
+    new TuiDropdownHarness(host);
 export const tuiHintPortal = (host: Locator): TuiHintHarness => new TuiHintHarness(host);
 export const tuiModal = (host: Locator): TuiModalHarness => new TuiModalHarness(host);
 export const tuiPopup = (host: Locator): TuiPopupHarness => new TuiPopupHarness(host);

@@ -12,14 +12,14 @@ There are **133 mapped Taiga UI components**, but a mapping is not a promise of 
 
 ## Core interaction contracts
 
-| API | Input, behavior and result |
-| --- | --- |
-| `tuiSelect(host, options?)` / `new TuiSelect(host, options?)` | `host` is a component-scoped `Locator` for the enclosing `tui-textfield`. `input` is the `input[tuiSelect]` Locator. `selectOption(label)` selects a single visible enabled exact-label option, returning `Promise<void>`. |
-| `tuiComboBox(host, options?)` / `new TuiComboBox(host, options?)` | Same `tui-textfield` host and overlay behavior. `input` locates `input[tuiComboBox]`; `fill(value)` uses the actual input; `selectOption(label)` selects a mounted option, including when it appears asynchronously. |
-| `TuiOptionsField` inherited methods | `open()` / `close()` return `Promise<void>`; `getOverlay()` returns `Promise<Locator>`; `getOptionLabels()` returns `Promise<string[]>`; `getValue()` returns `Promise<string>`; `options`, `overlay`, and `option(label)` are Playwright Locators. |
-| `TuiOptionsFieldOptions` | Optional `overlay?: Locator` for explicitly scoped custom portals and `optionSelector?: string` for custom option markup. Both are optional; callers supply a correctly scoped locator or selector. |
-| `tuiDialog(host)` / `new TuiDialog(host)` | `host` is the target dialog `Locator`. `title`, `closeButton` and `button(name)` are scoped Locators; `clickButton(name)` clicks a named button, and `close()` clicks the real close control and waits for the dialog to disappear. |
-| `tuiTabs(host)` | `tab(name)` returns a matching tab Locator; `select(name)` requires one enabled match, clicks it and asserts active state. |
+| API                                                               | Input, behavior and result                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tuiSelect(host, options?)` / `new TuiSelect(host, options?)`     | `host` is a component-scoped `Locator` for the enclosing `tui-textfield`. `input` is the `input[tuiSelect]` Locator. `selectOption(label)` selects a single visible enabled exact-label option, returning `Promise<void>`.                          |
+| `tuiComboBox(host, options?)` / `new TuiComboBox(host, options?)` | Same `tui-textfield` host and overlay behavior. `input` locates `input[tuiComboBox]`; `fill(value)` uses the actual input; `selectOption(label)` selects a mounted option, including when it appears asynchronously.                                |
+| `TuiOptionsField` inherited methods                               | `open()` / `close()` return `Promise<void>`; `getOverlay()` returns `Promise<Locator>`; `getOptionLabels()` returns `Promise<string[]>`; `getValue()` returns `Promise<string>`; `options`, `overlay`, and `option(label)` are Playwright Locators. |
+| `TuiOptionsFieldOptions`                                          | Optional `overlay?: Locator` for explicitly scoped custom portals and `optionSelector?: string` for custom option markup. Both are optional; callers supply a correctly scoped locator or selector.                                                 |
+| `tuiDialog(host)` / `new TuiDialog(host)`                         | `host` is the target dialog `Locator`. `title`, `closeButton` and `button(name)` are scoped Locators; `clickButton(name)` clicks a named button, and `close()` clicks the real close control and waits for the dialog to disappear.                 |
+| `tuiTabs(host)`                                                   | `tab(name)` returns a matching tab Locator; `select(name)` requires one enabled match, clicks it and asserts active state.                                                                                                                          |
 
 ### Portal ownership and failures
 
@@ -32,14 +32,14 @@ There are **133 mapped Taiga UI components**, but a mapping is not a promise of 
 
 ## Tested compatibility baseline for 1.0
 
-| Layer | Verified and supportable baseline | Not verified by this release |
-| --- | --- | --- |
-| Angular | **20.3.0**, real fixture and isolated consumer | Other Angular versions |
-| Taiga UI | **5.28.0**, real DOM integration | Other 5.x versions |
-| Playwright | **1.51.0** and **1.64.1** consumer matrix | Every intermediate version accepted by the declared `>=1.51.0 <2` peer range |
-| Node.js | **20.19.0** for ESM consumer; **24** for browser/Angular tests | All other versions allowed by the `>=20` engine range |
-| Browsers | Full Chromium fixture/docs; targeted Firefox, WebKit and mobile Chromium smoke | Full behavior of every helper across every browser |
-| npm package | Verified signed OIDC release path, packed consumer tests and published registry Angular consumer | Untested future versions and unverified tarballs |
+| Layer       | Verified and supportable baseline                                                                | Not verified by this release                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Angular     | **20.3.0**, real fixture and isolated consumer                                                   | Other Angular versions                                                       |
+| Taiga UI    | **5.28.0**, real DOM integration                                                                 | Other 5.x versions                                                           |
+| Playwright  | **1.51.0** and **1.64.1** consumer matrix                                                        | Every intermediate version accepted by the declared `>=1.51.0 <2` peer range |
+| Node.js     | **20.19.0** for ESM consumer; **24** for browser/Angular tests                                   | All other versions allowed by the `>=20` engine range                        |
+| Browsers    | Full Chromium fixture/docs; targeted Firefox, WebKit and mobile Chromium smoke                   | Full behavior of every helper across every browser                           |
+| npm package | Verified signed OIDC release path, packed consumer tests and published registry Angular consumer | Untested future versions and unverified tarballs                             |
 
 This matrix is the **tested support baseline**, not a claim that every other compatible version fails. The broad npm peer/engine ranges indicate installability, not the breadth of integration evidence. Taiga UI DOM changes can affect a helper even in a minor version; assess newly supported versions in CI before documenting them as verified. There is no official upstream endorsement or guaranteed response-time SLA.
 

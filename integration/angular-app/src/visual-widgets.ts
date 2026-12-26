@@ -6,36 +6,102 @@ import {TuiAvatar, TuiBadgeNotification, TuiBreadcrumbs, TuiStatus} from '@taiga
 @Component({
     selector: 'app-visual-widgets',
     imports: [
-        TuiItem, TuiButton, TuiLink, TuiLoader,
-        TuiAvatar, TuiBadgeNotification, TuiBreadcrumbs, TuiStatus,
+        TuiItem,
+        TuiButton,
+        TuiLink,
+        TuiLoader,
+        TuiAvatar,
+        TuiBadgeNotification,
+        TuiBreadcrumbs,
+        TuiStatus,
     ],
     template: `
         <section data-testid="visual-widgets">
             <h2>Display, loading and navigation harnesses</h2>
 
-            <tui-loader data-testid="loader-widget" [loading]="loading()" textContent="Loading details">
+            <tui-loader
+                data-testid="loader-widget"
+                [loading]="loading()"
+                textContent="Loading details"
+            >
                 <span>Ready content</span>
             </tui-loader>
-            <button type="button" tuiButton (click)="loading.set(!loading())">Toggle spinner</button>
+            <button
+                type="button"
+                tuiButton
+                (click)="loading.set(!loading())"
+            >
+                Toggle spinner
+            </button>
             <output data-testid="loader-model">{{ loading() }}</output>
 
-            <span data-testid="avatar-widget" tuiAvatar="AB" size="m" [round]="round()"></span>
-            <button type="button" tuiButton (click)="round.set(!round())">Toggle avatar shape</button>
+            <span
+                data-testid="avatar-widget"
+                tuiAvatar="AB"
+                size="m"
+                [round]="round()"
+            ></span>
+            <button
+                type="button"
+                tuiButton
+                (click)="round.set(!round())"
+            >
+                Toggle avatar shape
+            </button>
 
-            <tui-badge-notification data-testid="notification-badge" [size]="badgeSize()">
+            <tui-badge-notification
+                data-testid="notification-badge"
+                [size]="badgeSize()"
+            >
                 {{ badgeCount() }}
             </tui-badge-notification>
-            <button type="button" tuiButton (click)="badgeCount.set(8); badgeSize.set('m')">
+            <button
+                type="button"
+                tuiButton
+                (click)="badgeCount.set(8); badgeSize.set('m')"
+            >
                 Update badge
             </button>
 
-            <span data-testid="status-widget" [tuiStatus]="status()">Status sample</span>
-            <button type="button" tuiButton (click)="status.set('orange')">Update status</button>
+            <span
+                data-testid="status-widget"
+                [tuiStatus]="status()"
+            >
+                Status sample
+            </span>
+            <button
+                type="button"
+                tuiButton
+                (click)="status.set('orange')"
+            >
+                Update status
+            </button>
 
-            <tui-breadcrumbs data-testid="breadcrumbs-widget" size="m">
-                <a *tuiItem tuiLink href="#visual-home">Home</a>
-                <a *tuiItem tuiLink href="#visual-products">Products</a>
-                <a *tuiItem tuiLink href="#visual-details">Details</a>
+            <tui-breadcrumbs
+                data-testid="breadcrumbs-widget"
+                size="m"
+            >
+                <a
+                    *tuiItem
+                    tuiLink
+                    href="#visual-home"
+                >
+                    Home
+                </a>
+                <a
+                    *tuiItem
+                    tuiLink
+                    href="#visual-products"
+                >
+                    Products
+                </a>
+                <a
+                    *tuiItem
+                    tuiLink
+                    href="#visual-details"
+                >
+                    Details
+                </a>
             </tui-breadcrumbs>
             <div id="visual-products">Product destination</div>
         </section>

@@ -9,36 +9,65 @@ import {TuiToastService} from '@taiga-ui/kit';
     template: `
         <section data-testid="remaining-portals">
             <h2>Portal system fixtures</h2>
-            <button type="button" (click)="showAlert()">Open alert</button>
+            <button
+                type="button"
+                (click)="showAlert()"
+            >
+                Open alert
+            </button>
 
-            <button type="button" [tuiDropdown]="dropdownContent"
-                [tuiDropdownManual]="dropdownOpen()" (click)="toggleDropdown()">
+            <button
+                type="button"
+                [tuiDropdown]="dropdownContent"
+                [tuiDropdownManual]="dropdownOpen()"
+                (click)="toggleDropdown()"
+            >
                 Open dropdown portal
             </button>
             <ng-template #dropdownContent>
                 <tui-data-list>
-                    <button tuiOption type="button" (click)="selectDropdown()">
+                    <button
+                        tuiOption
+                        type="button"
+                        (click)="selectDropdown()"
+                    >
                         Portal option
                     </button>
                 </tui-data-list>
             </ng-template>
-            <output data-testid="portal-dropdown-value">{{dropdownSelection()}}</output>
+            <output data-testid="portal-dropdown-value">{{ dropdownSelection() }}</output>
 
-            <button type="button" tuiHint="Manual hint text"
-                [tuiHintManual]="hintOpen()">
+            <button
+                type="button"
+                tuiHint="Manual hint text"
+                [tuiHintManual]="hintOpen()"
+            >
                 Manual hint trigger
             </button>
-            <button type="button" (click)="hintOpen.set(!hintOpen())">
+            <button
+                type="button"
+                (click)="hintOpen.set(!hintOpen())"
+            >
                 Toggle portal hint
             </button>
 
-            <button type="button" (click)="openModal()">Open modal portal</button>
+            <button
+                type="button"
+                (click)="openModal()"
+            >
+                Open modal portal
+            </button>
 
-            <button type="button" (click)="popupOpen.set(!popupOpen())">
+            <button
+                type="button"
+                (click)="popupOpen.set(!popupOpen())"
+            >
                 Toggle popup template
             </button>
             <ng-template [tuiPopup]="popupOpen()">
-                <div data-testid="portal-popup-content">Projected popup portal content</div>
+                <div data-testid="portal-popup-content">
+                    Projected popup portal content
+                </div>
             </ng-template>
         </section>
     `,
@@ -52,7 +81,9 @@ export class RemainingPortals {
     protected readonly popupOpen = signal(false);
 
     protected showAlert(): void {
-        this.toast.open('Portal alert content', {autoClose: 0, closable: true}).subscribe();
+        this.toast
+            .open('Portal alert content', {autoClose: 0, closable: true})
+            .subscribe();
     }
 
     protected toggleDropdown(): void {

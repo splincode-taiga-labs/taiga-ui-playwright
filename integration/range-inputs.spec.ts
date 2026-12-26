@@ -1,19 +1,28 @@
 import {expect, test} from '@playwright/test';
-import {tuiCalendarRange, tuiInputDateRange, tuiInputDateTime, tuiInputMonth} from '../src/index.js';
+import {
+    tuiCalendarRange,
+    tuiInputDateRange,
+    tuiInputDateTime,
+    tuiInputMonth,
+} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
     await expect(page.getByTestId('range-inputs')).toBeVisible();
 });
 
-test('CalendarRange chooses start/end within its first month and updates TuiDayRange', async ({page}) => {
+test('CalendarRange chooses start/end within its first month and updates TuiDayRange', async ({
+    page,
+}) => {
     const range = tuiCalendarRange(page.getByTestId('standalone-calendar-range'));
     await range.selectRange(18, 20);
     await expect(page.getByTestId('calendar-range-model')).toHaveText('18-20');
     await expect(range.selectRange(21, 20)).rejects.toThrow(/Start day/);
 });
 
-test('InputDateRange resolves its own portal and updates Angular FormControl', async ({page}) => {
+test('InputDateRange resolves its own portal and updates Angular FormControl', async ({
+    page,
+}) => {
     const range = tuiInputDateRange(page.getByTestId('date-range-field'));
     await range.selectRange(18, 20);
     await expect(page.getByTestId('date-range-model')).toHaveText('18-20');
@@ -33,24 +42,32 @@ test('InputMonth chooses a month from its real calendar popup', async ({page}) =
     await expect(month.selectMonth(12)).rejects.toThrow(/0 through 11/);
 });
 
-test('InputDateRange uses its preopened calendar and ignores an unrelated dropdown', async ({page}) => {
+test('InputDateRange uses its preopened calendar and ignores an unrelated dropdown', async ({
+    page,
+}) => {
     const field = tuiInputDateRange(page.getByTestId('date-range-field'));
     await field.input.click();
     await expect(field.input).toHaveAttribute('aria-expanded', 'true');
 
     const id = await field.input.getAttribute('aria-controls');
     expect(id).toBeTruthy();
-    const owned = page.locator('tui-dropdown:visible').and(page.locator('[id=' + JSON.stringify(id) + ']'));
+    const owned = page
+        .locator('tui-dropdown:visible')
+        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
     await expect(owned).toBeVisible();
 
     await page.evaluate(() => {
         const unrelated = document.createElement('tui-dropdown');
         unrelated.dataset.testid = 'unrelated-date-range-popup';
-        unrelated.style.cssText = 'display:block;position:fixed;right:0;bottom:0;z-index:0';
-        unrelated.innerHTML = '<tui-calendar-range><button type="button">18</button><button type="button">20</button></tui-calendar-range>';
-        unrelated.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
-            unrelated.dataset.selected = 'true';
-        }));
+        unrelated.style.cssText =
+            'display:block;position:fixed;right:0;bottom:0;z-index:0';
+        unrelated.innerHTML =
+            '<tui-calendar-range><button type="button">18</button><button type="button">20</button></tui-calendar-range>';
+        unrelated.querySelectorAll('button').forEach((button) =>
+            button.addEventListener('click', () => {
+                unrelated.dataset.selected = 'true';
+            }),
+        );
         document.body.appendChild(unrelated);
     });
     const unrelated = page.getByTestId('unrelated-date-range-popup');

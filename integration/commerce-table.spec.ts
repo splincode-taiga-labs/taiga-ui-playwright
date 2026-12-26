@@ -1,7 +1,11 @@
 import {expect, test} from '@playwright/test';
 import {
-    tuiInputCard, tuiInputCardGroup, tuiThumbnailCard,
-    tuiReorder, tuiTable, tuiTablePagination,
+    tuiInputCard,
+    tuiInputCardGroup,
+    tuiThumbnailCard,
+    tuiReorder,
+    tuiTable,
+    tuiTablePagination,
 } from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
@@ -9,13 +13,17 @@ test.beforeEach(async ({page}) => {
     await expect(page.getByTestId('commerce-table')).toBeVisible();
 });
 
-test('InputCard masks a typed payment card and updates the FormControl', async ({page}) => {
+test('InputCard masks a typed payment card and updates the FormControl', async ({
+    page,
+}) => {
     const input = tuiInputCard(page.getByTestId('input-card-widget'));
     await input.fillCard('4111111111111111');
     await expect(page.getByTestId('card-number-model')).toContainText('4111');
 });
 
-test('InputCardGroup accepts a masked card number and switches layout', async ({page}) => {
+test('InputCardGroup accepts a masked card number and switches layout', async ({
+    page,
+}) => {
     const group = tuiInputCardGroup(page.getByTestId('card-group-widget'));
     await group.fillNumber('4111111111111111');
     await page.getByRole('button', {name: 'Compact payment input'}).click();
@@ -30,7 +38,9 @@ test('ThumbnailCard changes size and projects contents', async ({page}) => {
     await card.expectSize('l');
 });
 
-test('Reorder projects three columns and toggles the first visibility', async ({page}) => {
+test('Reorder projects three columns and toggles the first visibility', async ({
+    page,
+}) => {
     const reorder = tuiReorder(page.getByTestId('reorder-widget'));
     await reorder.expectItems(3);
     await reorder.toggleFirst();

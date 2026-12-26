@@ -1,5 +1,11 @@
 import {expect, test} from '@playwright/test';
-import {tuiCarousel, tuiDataList, tuiError, tuiScrollbar, tuiTextfield} from '../src/index.js';
+import {
+    tuiCarousel,
+    tuiDataList,
+    tuiError,
+    tuiScrollbar,
+    tuiTextfield,
+} from '../src/index.js';
 
 test.beforeEach(async ({page}) => {
     await page.goto('/');
@@ -15,7 +21,9 @@ test('Error displays and clears the live validation message', async ({page}) => 
     await error.expectCleared();
 });
 
-test('DataList moves focus with ArrowDown and selects an enabled option', async ({page}) => {
+test('DataList moves focus with ArrowDown and selects an enabled option', async ({
+    page,
+}) => {
     const list = tuiDataList(page.getByTestId('choice-list'));
     await expect(list.options).toHaveCount(4);
     await list.focusNext('Alpha', 'Beta');
@@ -24,7 +32,9 @@ test('DataList moves focus with ArrowDown and selects an enabled option', async 
     await expect(page.getByTestId('choice-model')).toHaveText('Gamma');
 });
 
-test('Textfield clears its underlying Angular FormControl and detects disabled input', async ({page}) => {
+test('Textfield clears its underlying Angular FormControl and detects disabled input', async ({
+    page,
+}) => {
     const field = tuiTextfield(page.getByTestId('clearable-textfield'));
     await field.focus();
     await expect(field.input).toHaveValue('Initial text');

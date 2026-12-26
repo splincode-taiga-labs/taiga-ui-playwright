@@ -16,7 +16,11 @@ export default defineConfig({
     forbidOnly: Boolean(process.env.CI),
     retries: 0,
     reporter: 'list',
-    use: {...devices['Desktop Chrome'], trace: 'retain-on-failure', screenshot: 'only-on-failure'},
+    use: {
+        ...devices['Desktop Chrome'],
+        trace: 'retain-on-failure',
+        screenshot: 'only-on-failure',
+    },
     projects: scenarios.map(({name, version, url}) => ({
         name,
         testMatch: '**/' + version + '.spec.ts',

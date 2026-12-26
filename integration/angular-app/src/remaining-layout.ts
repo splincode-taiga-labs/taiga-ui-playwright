@@ -2,69 +2,136 @@ import {Component, signal} from '@angular/core';
 import {TuiButton} from '@taiga-ui/core';
 import {TuiComment, TuiDrawer, TuiMessage} from '@taiga-ui/kit';
 import {
-    TuiAppBar, TuiBlockDetails, TuiHeader,
-    TuiProgressiveBlur, TuiSearch, TuiSurface,
+    TuiAppBar,
+    TuiBlockDetails,
+    TuiHeader,
+    TuiProgressiveBlur,
+    TuiSearch,
+    TuiSurface,
 } from '@taiga-ui/layout';
 
 @Component({
     selector: 'app-remaining-layout',
     imports: [
-        TuiButton, TuiComment, TuiDrawer, TuiMessage,
-        TuiAppBar, TuiBlockDetails, TuiHeader,
-        TuiProgressiveBlur, TuiSearch, TuiSurface,
+        TuiButton,
+        TuiComment,
+        TuiDrawer,
+        TuiMessage,
+        TuiAppBar,
+        TuiBlockDetails,
+        TuiHeader,
+        TuiProgressiveBlur,
+        TuiSearch,
+        TuiSurface,
     ],
     template: `
         <section data-testid="remaining-layout">
             <h2>Additional Taiga UI layout integration</h2>
 
-            <div data-testid="comment-widget" [tuiComment]="commentDirection()">
+            <div
+                data-testid="comment-widget"
+                [tuiComment]="commentDirection()"
+            >
                 Example comment
             </div>
-            <button tuiButton type="button" (click)="commentDirection.set('bottom')">
+            <button
+                tuiButton
+                type="button"
+                (click)="commentDirection.set('bottom')"
+            >
                 Flip comment
             </button>
 
-            <div data-testid="message-widget" tuiMessage>
+            <div
+                data-testid="message-widget"
+                tuiMessage
+            >
                 Example validation message
             </div>
-            <tui-drawer data-testid="drawer-widget" [direction]="drawerDirection()"
-                [overlay]="drawerOverlay()">
+            <tui-drawer
+                data-testid="drawer-widget"
+                [direction]="drawerDirection()"
+                [overlay]="drawerOverlay()"
+            >
                 <p>Drawer contents</p>
             </tui-drawer>
-            <button tuiButton type="button" (click)="toggleDrawer()">
+            <button
+                tuiButton
+                type="button"
+                (click)="toggleDrawer()"
+            >
                 Toggle drawer configuration
             </button>
 
-            <header data-testid="header-widget" [tuiHeader]="headerSize()">
+            <header
+                data-testid="header-widget"
+                [tuiHeader]="headerSize()"
+            >
                 Section heading
             </header>
-            <button tuiButton type="button" (click)="headerSize.set('h3')">
+            <button
+                tuiButton
+                type="button"
+                (click)="headerSize.set('h3')"
+            >
                 Promote heading
             </button>
 
-            <div data-testid="block-details-widget" tuiBlockDetails>
+            <div
+                data-testid="block-details-widget"
+                tuiBlockDetails
+            >
                 Account summary details
             </div>
-            <div data-testid="surface-widget" tuiSurface>
+            <div
+                data-testid="surface-widget"
+                tuiSurface
+            >
                 Surface content
             </div>
 
-            <search data-testid="search-widget" tuiSearch>
-                <input type="search" aria-label="Layout search" />
-                <button tuiButton type="button" (click)="recordSearch()">
+            <search
+                data-testid="search-widget"
+                tuiSearch
+            >
+                <input
+                    type="search"
+                    aria-label="Layout search"
+                />
+                <button
+                    tuiButton
+                    type="button"
+                    (click)="recordSearch()"
+                >
                     Search now
                 </button>
             </search>
             <output data-testid="search-clicks">{{ searchClicks() }}</output>
 
-            <tui-app-bar data-testid="app-bar-widget" [size]="appBarSize()">
-                <button tuiSlot="start" type="button">Back</button>
+            <tui-app-bar
+                data-testid="app-bar-widget"
+                [size]="appBarSize()"
+            >
+                <button
+                    tuiSlot="start"
+                    type="button"
+                >
+                    Back
+                </button>
                 App bar title
-                <button tuiSlot="end" type="button" (click)="recordAppAction()">
+                <button
+                    tuiSlot="end"
+                    type="button"
+                    (click)="recordAppAction()"
+                >
                     End action
                 </button>
             </tui-app-bar>
-            <button tuiButton type="button" (click)="appBarSize.set('l')">
+            <button
+                tuiButton
+                type="button"
+                (click)="appBarSize.set('l')"
+            >
                 Large app bar
             </button>
             <output data-testid="app-bar-actions">{{ appActions() }}</output>
