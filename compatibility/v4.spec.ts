@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import {expect, test} from '@playwright/test';
 
 import {packageApi} from './api';
+import {V4_COMPONENTS} from '../integration/angular-app-v4/src/component-inventory';
 
 const {
     tuiButton,
@@ -1547,16 +1548,29 @@ test('Tree exposes nested v4 nodes and updates when Angular removes a node', asy
 test('v4 source inventory and docs matrices agree on browser-verified coverage', () => {
     const read = (path: string): string =>
         readFileSync(new URL(path, import.meta.url), 'utf8');
-    const source = read('../integration/angular-app-v4/src/component-inventory.ts');
     const inventory = read('../docs/taiga-v4-inventory.md');
     const coverage = read('../docs/taiga-v4-coverage.md');
     const readme = read('../README.md');
     const compatibility = read('../docs/api-upstream-compatibility.md');
-    const verified = (source.match(/"verified": true/g) ?? []).length;
-    const total = (source.match(/"name": "/g) ?? []).length;
-    const inventoryVerified = (inventory.match(/\| Verified on 4\.106 \|/g) ?? []).length;
-    const documentedBehaviors = (
-        coverage.match(/^\| [^|\n]+ \| `tui[^`]+` \|.+\|$/gm) ?? []
+    const verified = V4_COMPONENTS.filter(({verified}) => verified).length;
+    const total = V4_COMPONENTS.length;
+    const rows = (doc: string): string[][] =>
+        doc
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter((line) => line.startsWith('|') && line.endsWith('|'))
+            .map((line) =>
+                line
+                    .split('|')
+                    .slice(1, -1)
+                    .map((cell) => cell.trim()),
+            );
+    const inventoryVerified = rows(inventory).filter(
+        (cells) => cells.length === 4 && cells[3] === 'Verified on 4.106',
+    ).length;
+    const documentedBehaviors = rows(coverage).filter(
+        ([, helper = '', description = '', ...extra]) =>
+            !extra.length && /^`tui[^`]+`$/.test(helper) && Boolean(description),
     ).length;
 
     expect(total).toBe(123);
