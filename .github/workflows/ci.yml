@@ -28,6 +28,7 @@ jobs:
       - name: Test release weekday policy
         run: node --test scripts/release-weekday.spec.mjs
       - run: npm ci --no-audit --no-fund
+      - run: npx prettier --check '**/*.md' --ignore-path .gitignore
       - name: Ensure dependency install does not change the lockfile
         run: git diff --exit-code -- package.json package-lock.json
       - run: npm run typecheck
