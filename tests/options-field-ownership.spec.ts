@@ -127,6 +127,54 @@ for (const {name, attribute, create} of [
         await expect(input).toHaveAttribute('aria-expanded', 'false');
     });
 
+    test(`${name} never reopens a closed portal after the option click fails`, async ({
+        page,
+    }) => {
+        await page.setContent(`
+            <tui-textfield>
+                <input ${attribute} aria-expanded="true" aria-controls="original">
+            </tui-textfield>
+            <tui-dropdown id="original"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+        `);
+
+        const input = page.locator('tui-textfield input');
+
+        await input.evaluate((element) => {
+            const original = document.querySelector('#original')!;
+
+            original.querySelector('button')!.addEventListener(
+                'pointerover',
+                () => {
+                    original.remove();
+                    element.removeAttribute('aria-controls');
+                    element.setAttribute('aria-expanded', 'false');
+                },
+                {once: true},
+            );
+
+            element.addEventListener('click', () => {
+                document.body.dataset.reopened = 'true';
+                const replacement = original.cloneNode(true) as HTMLElement;
+
+                replacement.id = 'reopened';
+                document.body.append(replacement);
+                element.setAttribute('aria-controls', 'reopened');
+                element.setAttribute('aria-expanded', 'true');
+                replacement.querySelector('button')!.addEventListener('click', () => {
+                    (element as HTMLInputElement).value = 'Oslo';
+                });
+            });
+        });
+
+        await input.focus();
+        await expect(
+            create(page.locator('tui-textfield')).selectOption('Oslo'),
+        ).rejects.toThrow();
+        await expect(input).toHaveValue('');
+        await expect(input).toHaveAttribute('aria-expanded', 'false');
+        await expect(page.locator('body')).not.toHaveAttribute('data-reopened', 'true');
+    });
+
     test(`${name} recovers from a replacement portal with a new owner ID`, async ({
         page,
     }) => {

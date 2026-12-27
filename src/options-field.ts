@@ -217,9 +217,10 @@ export abstract class TuiOptionsField {
             return overlay;
         };
 
-        // An asynchronous dropdown may close while loading (notably in WebKit).
-        // Recover a focused input with no visible portal, but once linked, never
-        // select from the page-wide fallback after losing the owner ID.
+        // Before attempting a click, an async dropdown may need reopening.
+        // After a failed click, recovery requires a positively linked replacement.
+        let recoveringClick = false;
+
         for (let attempt = 0; attempt < 3; attempt++) {
             await expect
                 .poll(
@@ -227,8 +228,21 @@ export abstract class TuiOptionsField {
                         const overlay = await refreshSelectionOverlay();
 
                         if (!(await overlay.isVisible())) {
+                            if (recoveringClick) {
+                                return 0;
+                            }
+
                             await this.open();
                             await refreshSelectionOverlay();
+                        }
+
+                        if (
+                            recoveringClick &&
+                            (!this.linkedOverlayId ||
+                                (await this.input.getAttribute('aria-expanded')) !==
+                                    'true')
+                        ) {
+                            return 0;
                         }
 
                         return hadLinkedOverlay && !this.linkedOverlayId
@@ -243,7 +257,11 @@ export abstract class TuiOptionsField {
 
             await refreshSelectionOverlay();
 
-            if (hadLinkedOverlay && !this.linkedOverlayId) {
+            if (
+                (hadLinkedOverlay && !this.linkedOverlayId) ||
+                (recoveringClick &&
+                    (await this.input.getAttribute('aria-expanded')) !== 'true')
+            ) {
                 continue;
             }
 
@@ -260,15 +278,33 @@ export abstract class TuiOptionsField {
                 continue;
             }
 
+            const previousId = this.linkedOverlayId;
+            let clickAttempted = false;
+
             try {
                 await expect(
                     option,
                     `Taiga UI option "${label}" must be enabled`,
                 ).toBeEnabled({timeout: 2500});
+                clickAttempted = true;
                 await option.click({timeout: 2500});
                 return;
             } catch (error) {
                 await refreshSelectionOverlay();
+
+                if (clickAttempted) {
+                    if (
+                        this.config.overlay ||
+                        !previousId ||
+                        !this.linkedOverlayId ||
+                        previousId === this.linkedOverlayId ||
+                        (await this.input.getAttribute('aria-expanded')) !== 'true'
+                    ) {
+                        throw error;
+                    }
+
+                    recoveringClick = true;
+                }
 
                 if (hadLinkedOverlay && !this.linkedOverlayId) {
                     if (attempt === 2) {
