@@ -48,6 +48,15 @@ export class TuiMobileDateCalendarHarness {
         await expect(calendar).toBeVisible();
         await expect(calendar).toHaveClass(/(?:^|\s)_initialized(?:\s|$)/);
 
+        if (
+            (await this.input.getAttribute('aria-controls'))?.trim() !== id ||
+            (await this.input.getAttribute('aria-expanded')) !== 'true'
+        ) {
+            throw new Error(
+                'Mobile calendar ownership changed while waiting for initialization.',
+            );
+        }
+
         return portal;
     }
 
