@@ -203,3 +203,55 @@ for (const reassigned of [true, false]) {
         await expect(page.locator('#original')).toBeVisible();
     });
 }
+
+test('InputDateMulti rejects a closed portal that retains its owner ID while waiting', async ({
+    page,
+}) => {
+    await page.setContent(`
+        <tui-textfield>
+            <input tuiInputDateMulti aria-expanded="true" aria-controls="original">
+        </tui-textfield>
+        <tui-dropdown id="original" class="tui-enter">${day}</tui-dropdown>
+        <output id="result">untouched</output>
+    `);
+
+    const input = page.locator('tui-textfield input');
+
+    await input.evaluate((element) => {
+        document.querySelector('#original button')!.addEventListener('click', () => {
+            document.querySelector('#result')!.textContent = 'stale click';
+        });
+        element.addEventListener('click', () => {
+            element.setAttribute('data-reopened', 'true');
+        });
+    });
+
+    const read = input.getAttribute.bind(input);
+    let changed = false;
+
+    input.getAttribute = async (name, options) => {
+        const value = await read(name, options);
+
+        if (name === 'aria-controls' && !changed) {
+            changed = true;
+            await input.evaluate((element) => {
+                element.setAttribute('aria-expanded', 'false');
+                document.querySelector('#original')!.classList.remove('tui-enter');
+            });
+        }
+
+        return value;
+    };
+
+    class FixtureHarness extends TuiInputDateMultiHarness {
+        public override get input() {
+            return input;
+        }
+    }
+
+    const operation = new FixtureHarness(page.locator('tui-textfield')).toggleDay(17);
+
+    await expect.soft(operation).rejects.toThrow(/closed while waiting/);
+    await expect(page.locator('#result')).toHaveText('untouched');
+    await expect(input).not.toHaveAttribute('data-reopened', 'true');
+});
