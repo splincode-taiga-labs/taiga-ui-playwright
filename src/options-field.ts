@@ -113,7 +113,10 @@ export abstract class TuiOptionsField {
 
         // A missing association may be temporary during a remount. A visible
         // page-wide portal is not evidence that the formerly linked field owns it.
-        if (hadLinkedOverlay && (count > 0 || !(await this.isInputFocused()))) {
+        if (
+            (this.hasLinkedOverlay && count > 0) ||
+            (hadLinkedOverlay && !(await this.isInputFocused()))
+        ) {
             throw new Error(LOST_OVERLAY);
         }
 

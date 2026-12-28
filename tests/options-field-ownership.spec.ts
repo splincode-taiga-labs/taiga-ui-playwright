@@ -114,6 +114,64 @@ for (const {name, attribute, create} of [
         );
     });
 
+    test(`${name} does not select from an unrelated portal on a later operation`, async ({
+        page,
+    }) => {
+        await page.setContent(`
+            <tui-textfield><input ${attribute} aria-expanded="true" aria-controls="original"></tui-textfield>
+            <tui-dropdown id="original"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+            <tui-dropdown id="decoy"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+        `);
+
+        const field = create(page.locator('tui-textfield'));
+        await field.open();
+        await field.input.focus();
+        await field.input.evaluate((input) => {
+            document.querySelector('#original')!.remove();
+            input.removeAttribute('aria-controls');
+            document.querySelector('#decoy button')!.addEventListener('click', () => {
+                document.body.dataset.decoyClicked = 'true';
+            });
+        });
+
+        await expect
+            .soft(field.selectOption('Oslo'))
+            .rejects.toThrow(/lost its aria-controls association/);
+        await expect(page.locator('body')).not.toHaveAttribute(
+            'data-decoy-clicked',
+            'true',
+        );
+    });
+
+    test(`${name} can reopen after its known portal closes normally`, async ({page}) => {
+        await page.setContent(`
+            <tui-textfield><input ${attribute} aria-expanded="true" aria-controls="original"></tui-textfield>
+            <tui-dropdown id="original"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+            <input id="other">
+        `);
+
+        const field = create(page.locator('tui-textfield'));
+        await field.open();
+        await field.input.evaluate((input) => {
+            const portal = document.querySelector('#original')!;
+            portal.remove();
+            input.removeAttribute('aria-controls');
+            input.setAttribute('aria-expanded', 'false');
+            input.addEventListener('click', () => {
+                portal.id = 'replacement';
+                document.body.append(portal);
+                input.setAttribute('aria-controls', 'replacement');
+                input.setAttribute('aria-expanded', 'true');
+                portal.querySelector('button')!.addEventListener('click', () => {
+                    (input as HTMLInputElement).value = 'Oslo';
+                });
+            });
+        });
+        await page.locator('#other').focus();
+        await field.selectOption('Oslo');
+        await expect(field.input).toHaveValue('Oslo');
+    });
+
     test(`${name} close is a no-op when its known portal has already disappeared`, async ({
         page,
     }) => {
