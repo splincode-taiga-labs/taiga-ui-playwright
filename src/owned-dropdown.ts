@@ -45,6 +45,10 @@ async function waitForOwnedDropdown(input: Locator, id: string): Promise<OwnedDr
         );
     }
 
+    if ((await input.getAttribute('aria-expanded')) === 'false') {
+        throw new Error('Taiga UI dropdown closed while waiting for the portal.');
+    }
+
     return {id, portal};
 }
 
