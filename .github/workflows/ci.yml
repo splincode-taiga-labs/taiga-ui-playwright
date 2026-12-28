@@ -18,6 +18,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -61,7 +64,6 @@ jobs:
           else
             npm publish ./dist/package --dry-run --ignore-scripts --access public --tag "$DIST_TAG"
           fi
-      - run: npx playwright install --with-deps chromium
       - name: Smoke test Angular fixture bootstrap
         run: npx playwright test integration/bootstrap.spec.ts --project=integration --reporter=list
       - name: Stress nested MultiSelect overlays and focus restoration without retries
