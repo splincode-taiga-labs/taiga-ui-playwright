@@ -140,3 +140,66 @@ test('InputDateMulti never reopens a replacement that closes after its ownership
     await expect(input).not.toHaveAttribute('data-reopened', 'true');
     await expect(input).toHaveAttribute('aria-expanded', 'false');
 });
+
+for (const reassigned of [true, false]) {
+    test(`InputDateMulti rejects a visible stale dropdown after ownership is ${reassigned ? 'reassigned' : 'cleared'} while waiting`, async ({
+        page,
+    }) => {
+        await page.setContent(`
+            <tui-textfield>
+                <input tuiInputDateMulti aria-expanded="true" aria-controls="original">
+            </tui-textfield>
+            <tui-dropdown id="original" class="tui-enter">${day}</tui-dropdown>
+            <output id="result">untouched</output>
+        `);
+
+        const input = page.locator('tui-textfield input');
+
+        await page.locator('#original button').evaluate((button) => {
+            button.addEventListener('click', () => {
+                document.querySelector('#result')!.textContent = 'stale click';
+            });
+        });
+
+        const read = input.getAttribute.bind(input);
+        let changed = false;
+
+        input.getAttribute = async (name, options) => {
+            const value = await read(name, options);
+
+            if (name === 'aria-controls' && value === 'original' && !changed) {
+                changed = true;
+                await input.evaluate((element, replace) => {
+                    const original = document.querySelector('#original')!;
+
+                    if (replace) {
+                        const replacement = original.cloneNode(true) as HTMLElement;
+                        replacement.id = 'replacement';
+                        replacement.classList.remove('tui-enter');
+                        document.body.append(replacement);
+                        element.setAttribute('aria-controls', 'replacement');
+                    } else {
+                        element.removeAttribute('aria-controls');
+                        element.setAttribute('aria-expanded', 'false');
+                    }
+
+                    original.classList.remove('tui-enter');
+                }, reassigned);
+            }
+
+            return value;
+        };
+
+        class FixtureHarness extends TuiInputDateMultiHarness {
+            public override get input() {
+                return input;
+            }
+        }
+
+        const operation = new FixtureHarness(page.locator('tui-textfield')).toggleDay(17);
+
+        await expect.soft(operation).rejects.toThrow(/ownership changed while waiting/);
+        await expect(page.locator('#result')).toHaveText('untouched');
+        await expect(page.locator('#original')).toBeVisible();
+    });
+}

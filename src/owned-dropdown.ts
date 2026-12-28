@@ -39,6 +39,12 @@ async function waitForOwnedDropdown(input: Locator, id: string): Promise<OwnedDr
     await expect(portal).toBeVisible();
     await expect(portal).not.toHaveClass(/(?:^|\s)tui-enter(?:\s|$)/);
 
+    if ((await getOwnerId(input)) !== id) {
+        throw new Error(
+            'Taiga UI dropdown ownership changed while waiting for the portal.',
+        );
+    }
+
     return {id, portal};
 }
 
