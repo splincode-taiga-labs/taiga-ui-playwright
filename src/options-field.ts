@@ -286,6 +286,9 @@ export abstract class TuiOptionsField {
                     option,
                     `Taiga UI option "${label}" must be enabled`,
                 ).toBeEnabled({timeout: 2500});
+                // An async dropdown can detach during actionability checks, before
+                // Playwright dispatches any pointer input. Retry that phase safely.
+                await option.scrollIntoViewIfNeeded({timeout: 2500});
                 clickAttempted = true;
                 await option.click({timeout: 2500});
                 return;
