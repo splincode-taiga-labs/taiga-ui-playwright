@@ -36,6 +36,7 @@ function idSelector(id: string): string {
 
 export abstract class TuiOptionsField {
     private linkedOverlayId: string | null = null;
+    private hasLinkedOverlay = false;
 
     protected constructor(
         public readonly host: Locator,
@@ -89,6 +90,7 @@ export abstract class TuiOptionsField {
         }
 
         this.linkedOverlayId = ids?.[0] || null;
+        this.hasLinkedOverlay ||= Boolean(this.linkedOverlayId);
 
         return this.overlay;
     }
@@ -178,6 +180,10 @@ export abstract class TuiOptionsField {
 
         if (!this.config.overlay && !this.linkedOverlayId) {
             const visibleCount = await overlay.count();
+
+            if (visibleCount > 0 && this.hasLinkedOverlay) {
+                throw new Error(LOST_OVERLAY);
+            }
 
             if (visibleCount > 1) {
                 throw new Error(AMBIGUOUS_OVERLAY);

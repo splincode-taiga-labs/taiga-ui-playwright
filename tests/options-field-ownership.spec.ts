@@ -79,6 +79,62 @@ for (const {name, attribute, create} of [
         await expect(input).toHaveValue('Oslo');
     });
 
+    test(`${name} does not close an unrelated portal after losing its known owner`, async ({
+        page,
+    }) => {
+        await page.setContent(`
+            <tui-textfield><input ${attribute} aria-expanded="true" aria-controls="original"></tui-textfield>
+            <tui-dropdown id="original"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+            <tui-dropdown id="decoy"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+        `);
+
+        const field = create(page.locator('tui-textfield'));
+        await field.open();
+        await field.input.focus();
+        await field.input.evaluate((element) => {
+            document.querySelector('#original')!.remove();
+            element.removeAttribute('aria-controls');
+            element.addEventListener('keydown', (event) => {
+                if ((event as KeyboardEvent).key === 'Escape') {
+                    document.body.dataset.escapeSent = 'true';
+                    document.querySelector('#decoy')!.remove();
+                }
+            });
+        });
+
+        await expect
+            .soft(field.close())
+            .rejects.toThrow(/lost its aria-controls association/);
+        await field.getOverlay();
+        await expect(field.close()).rejects.toThrow(/lost its aria-controls association/);
+        await expect(page.locator('#decoy')).toBeVisible();
+        await expect(page.locator('body')).not.toHaveAttribute(
+            'data-escape-sent',
+            'true',
+        );
+    });
+
+    test(`${name} close is a no-op when its known portal has already disappeared`, async ({
+        page,
+    }) => {
+        await page.setContent(`
+            <tui-textfield><input ${attribute} aria-expanded="true" aria-controls="original"></tui-textfield>
+            <tui-dropdown id="original"><tui-data-list><button tuiOption>Oslo</button></tui-data-list></tui-dropdown>
+            <input id="other">
+        `);
+
+        const field = create(page.locator('tui-textfield'));
+        await field.open();
+        await field.input.evaluate((element) => {
+            document.querySelector('#original')!.remove();
+            element.removeAttribute('aria-controls');
+            element.setAttribute('aria-expanded', 'false');
+        });
+        await page.locator('#other').focus();
+        await field.close();
+        await expect(page.locator('#other')).toBeFocused();
+    });
+
     test(`${name} never selects from an unrelated portal after losing aria-controls`, async ({
         page,
     }) => {
