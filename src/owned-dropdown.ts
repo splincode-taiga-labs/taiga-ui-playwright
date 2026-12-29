@@ -29,11 +29,14 @@ export async function openOwnedDropdown(
 }
 
 async function waitForOwnedDropdown(input: Locator, id: string): Promise<OwnedDropdown> {
-    const page = input.page();
+    const inMainFrame = await input.evaluate(
+        (node) => node.ownerDocument.defaultView === node.ownerDocument.defaultView?.top,
+    );
+    const root = inMainFrame ? input.page() : input.locator('xpath=ancestor::html');
     // Exit animations can briefly leave two portals under the same ID.
-    const portal = page
+    const portal = root
         .locator('tui-dropdown:visible:not(.tui-leave)')
-        .and(page.locator('[id=' + JSON.stringify(id) + ']'));
+        .and(root.locator('[id=' + JSON.stringify(id) + ']'));
 
     await expect(portal).toHaveCount(1);
     await expect(portal).toBeVisible();
