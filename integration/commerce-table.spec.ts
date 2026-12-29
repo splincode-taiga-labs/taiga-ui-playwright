@@ -64,3 +64,12 @@ test('TablePagination follows a real click into the next page', async ({page}) =
     await expect(page.getByTestId('pagination-page')).toHaveText('1');
     await pagination.expectRange(6, 10);
 });
+
+test('TablePagination rejects a partial displayed range', async ({page}) => {
+    const pagination = tuiTablePagination(page.getByTestId('pagination-widget'));
+    await pagination.nextPage();
+    await pagination.nextPage();
+    await expect(page.getByTestId('pagination-page')).toHaveText('2');
+    await pagination.expectRange(11, 15);
+    await expect(pagination.expectRange(1, 15)).rejects.toThrow();
+});
