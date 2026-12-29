@@ -26,7 +26,6 @@ export class TuiThumbnailCardHarness {
     public constructor(public readonly host: Locator) {}
     public async expectSize(size: string): Promise<void> {
         await expect(this.host).toHaveAttribute('data-size', size);
-        await expect(this.host.locator('.t-content')).toContainText(/\S/);
     }
 }
 

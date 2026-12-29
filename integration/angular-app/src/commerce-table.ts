@@ -51,6 +51,11 @@ import {TuiTextfield} from '@taiga-ui/core';
             >
                 Card thumbnail
             </tui-thumbnail-card>
+            <tui-thumbnail-card
+                data-testid="thumbnail-icon-only"
+                [size]="thumbnailSize()"
+                paymentSystem="visa"
+            />
             <button
                 type="button"
                 (click)="thumbnailSize.set('l')"

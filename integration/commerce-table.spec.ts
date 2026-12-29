@@ -38,6 +38,15 @@ test('ThumbnailCard changes size and projects contents', async ({page}) => {
     await card.expectSize('l');
 });
 
+test('ThumbnailCard checks size without projected text', async ({page}) => {
+    const card = tuiThumbnailCard(page.getByTestId('thumbnail-icon-only'));
+    await expect(card.host.locator('.t-content')).toHaveText('');
+    await card.expectSize('s');
+    await page.getByRole('button', {name: 'Large thumbnail'}).click();
+    await card.expectSize('l');
+    await expect(card.expectSize('s')).rejects.toThrow();
+});
+
 test('Reorder projects three columns and toggles the first visibility', async ({
     page,
 }) => {
