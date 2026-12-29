@@ -27,6 +27,13 @@ export async function clickOwnedCalendarCell(
             await expect(cell).toHaveCount(1);
             await expect(cell).toBeVisible();
             await expect(cell).not.toHaveClass(/t-cell_disabled/);
+            if (
+                (await input.getAttribute('aria-controls'))?.trim() !== id ||
+                (await input.getAttribute('aria-expanded')) === 'false'
+            ) {
+                throw new Error('Calendar ownership changed while waiting for a cell.');
+            }
+
             await cell.click({timeout: 3000});
 
             return;
