@@ -20,6 +20,22 @@ test('Icon follows its Taiga SVG resolver and serves both assets', async ({page}
     expect(await response.text()).toContain('<svg');
 });
 
+test('Icon resolves relative SVG URLs against the document base', async ({page}) => {
+    const icon = tuiIcon(page.getByTestId('icon-widget'));
+    await icon.host.evaluate((node) => {
+        const base = document.createElement('base');
+        base.href = '/assets/taiga-ui/icons/';
+        document.head.prepend(base);
+        (node as HTMLElement).style.setProperty('--t-icon', 'url(search.svg)');
+    });
+
+    const url = await icon.iconUrl();
+    expect(url).toBe(new URL('/assets/taiga-ui/icons/search.svg', page.url()).href);
+    const response = await page.request.get(url);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain('<svg');
+});
+
 test('Filter updates a real Angular control when checkboxes are toggled', async ({
     page,
 }) => {
