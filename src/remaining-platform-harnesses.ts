@@ -4,7 +4,6 @@ export class TuiFullscreenHarness {
     public constructor(public readonly host: Locator) {}
     public async expectRoot(): Promise<void> {
         await expect(this.host.locator('tui-root')).toBeVisible();
-        await expect(this.host).toContainText('Fullscreen sample');
     }
 }
 

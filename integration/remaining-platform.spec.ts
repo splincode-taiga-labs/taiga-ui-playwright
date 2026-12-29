@@ -13,7 +13,16 @@ test.beforeEach(async ({page}) => {
 });
 
 test('Fullscreen hosts an independent nested Taiga root', async ({page}) => {
-    await tuiFullscreen(page.getByTestId('fullscreen-widget')).expectRoot();
+    const fullscreen = tuiFullscreen(page.getByTestId('fullscreen-widget'));
+    await fullscreen.expectRoot();
+    await expect(
+        fullscreen.host.getByText('Fullscreen dashboard', {exact: true}),
+    ).toBeVisible();
+});
+
+test('Fullscreen rejects a host without a nested Taiga root', async ({page}) => {
+    const host = page.getByRole('button', {name: 'Open routable dialog'});
+    await expect(tuiFullscreen(host).expectRoot()).rejects.toThrow();
 });
 
 test('RoutableDialog opens from an Angular Router route', async ({page}) => {
