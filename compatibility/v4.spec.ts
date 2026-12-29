@@ -793,6 +793,9 @@ test('Fullscreen enters and exits the native browser fullscreen state', async ({
     await page.getByRole('button', {name: 'Mount v4 fullscreen'}).click();
     const fullscreen = tuiFullscreen(page.getByTestId('v4-fullscreen'));
     await fullscreen.expectRoot();
+    await expect(
+        fullscreen.host.getByText('Fullscreen sample', {exact: true}),
+    ).toBeVisible();
     await fullscreen.host.getByRole('button', {name: 'Enter v4 fullscreen'}).click();
     await expect
         .poll(() =>

@@ -24,7 +24,7 @@ import {TuiDynamicHeader, TuiNavigation, TuiPdfViewer} from '@taiga-ui/layout';
                 data-testid="fullscreen-widget"
                 [tuiFullscreen]="false"
             >
-                Fullscreen sample
+                Fullscreen dashboard
             </div>
 
             <button
