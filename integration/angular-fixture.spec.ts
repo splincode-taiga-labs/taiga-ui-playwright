@@ -330,3 +330,18 @@ test('Dialog Escape restores focus to its original trigger', async ({page}) => {
 
     await expect(button).toBeFocused();
 });
+
+test('Select chooses the field-owned option inside an iframe', async ({page}) => {
+    await page.evaluate(() => {
+        const frame = document.createElement('iframe');
+        frame.src = location.href;
+        frame.title = 'Embedded select fixture';
+        frame.style.cssText = 'height:600px;width:100%;';
+        document.body.prepend(frame);
+    });
+    const frame = page.frameLocator('iframe[title="Embedded select fixture"]');
+    const select = tuiSelect(frame.getByTestId('country-field'));
+    await select.selectOption('Estonia');
+    await expect(frame.getByTestId('country-model')).toHaveText('Estonia');
+    await expect(page.getByTestId('country-model')).toHaveText('null');
+});
