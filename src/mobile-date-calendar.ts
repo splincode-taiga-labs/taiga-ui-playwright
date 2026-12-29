@@ -38,10 +38,16 @@ export class TuiMobileDateCalendarHarness {
             );
         }
 
-        const page = this.host.page();
-        const portal = page
+        const inMainFrame = await this.input.evaluate(
+            (node) =>
+                node.ownerDocument.defaultView === node.ownerDocument.defaultView?.top,
+        );
+        const root = inMainFrame
+            ? this.input.page()
+            : this.input.locator('xpath=ancestor::html');
+        const portal = root
             .locator('tui-mobile-calendar-dropdown:visible')
-            .and(page.locator('[id=' + JSON.stringify(id) + ']'));
+            .and(root.locator('[id=' + JSON.stringify(id) + ']'));
 
         await expect(portal).toHaveCount(1);
         const calendar = portal.locator('tui-mobile-calendar');
