@@ -58,7 +58,9 @@ export class TuiTablePaginationHarness {
     public constructor(public readonly host: Locator) {}
     public async expectRange(from: number, to: number): Promise<void> {
         await expect(
-            this.host.locator('strong').filter({hasText: from + '–' + to}),
+            this.host
+                .locator('strong')
+                .and(this.host.getByText(`${from}–${to}`, {exact: true})),
         ).toHaveCount(1);
     }
     public async nextPage(): Promise<void> {
