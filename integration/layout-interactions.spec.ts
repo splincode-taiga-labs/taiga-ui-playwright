@@ -49,6 +49,25 @@ test('Label resolves the native nested control without a for attribute', async (
     await expect(associated).toBeFocused();
 });
 
+test('Label resolves the control in its own iframe instead of the parent page', async ({
+    page,
+}) => {
+    await page.evaluate(() => {
+        const iframe = document.createElement('iframe');
+        iframe.title = 'Embedded fixture';
+        iframe.src = location.href;
+        document.body.prepend(iframe);
+    });
+
+    const frame = page.frameLocator('iframe[title="Embedded fixture"]');
+    const label = tuiLabel(frame.getByTestId('plain-label'));
+    await expect(label.host).toBeVisible();
+    const associated = await label.expectAssociatedInput();
+    await associated.fill('Embedded');
+    await expect(frame.getByLabel('Contact name')).toHaveValue('Embedded');
+    await expect(page.getByLabel('Contact name')).toHaveValue('');
+});
+
 test('Title changes its Taiga typography variant dynamically', async ({page}) => {
     const title = tuiTitle(page.getByTestId('title-widget'));
     await title.expectSize('l');
