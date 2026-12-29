@@ -21,16 +21,17 @@ export class TuiIconHarness {
     }
 
     public async iconUrl(): Promise<string> {
-        const value = await this.host.evaluate(
-            (node) =>
+        const {value, baseURI} = await this.host.evaluate((node) => ({
+            value:
                 getComputedStyle(node).getPropertyValue('--t-icon').trim() ||
                 getComputedStyle(node).getPropertyValue('--t-icon-start').trim(),
-        );
+            baseURI: node.baseURI,
+        }));
         const match = value.match(/^url\(["']?([^"')]+)["']?\)$/);
         if (!match?.[1]) {
             throw new Error('Taiga icon resolver did not provide a CSS mask URL.');
         }
-        return new URL(match[1], this.host.page().url()).href;
+        return new URL(match[1], baseURI).href;
     }
 }
 
