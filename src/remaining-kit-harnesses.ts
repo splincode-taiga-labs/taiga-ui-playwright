@@ -14,7 +14,9 @@ export class TuiFilesHarness {
         await expect(panel).toHaveClass(/(?:^|\s)_expanded(?:\s|$)/);
     }
     public async expectFile(name: string): Promise<void> {
-        await expect(this.host).toContainText(name);
+        await expect(
+            this.host.getByText(name, {exact: true}).filter({visible: true}).first(),
+        ).toBeVisible();
     }
 }
 

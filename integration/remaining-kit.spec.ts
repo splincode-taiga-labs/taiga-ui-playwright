@@ -26,6 +26,12 @@ test('Files expands hidden document items from a real TuiFiles template', async 
     await files.expectFile('File gamma.txt');
 });
 
+test('Files does not accept a partial document name', async ({page}) => {
+    const files = tuiFiles(page.getByTestId('files-widget'));
+    await files.expectFile('File alpha.txt');
+    await expect(files.expectFile('File alpha')).rejects.toThrow();
+});
+
 test('Tree updates its rendered root when the bound value changes', async ({page}) => {
     const tree = tuiTree(page.getByTestId('tree-widget'));
     await tree.expectNode('Initial tree node');
