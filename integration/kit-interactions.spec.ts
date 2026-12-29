@@ -120,3 +120,13 @@ test('InputMonthRange selects only from its aria-controls portal with another dr
     await expect(unrelated).toBeVisible();
     await expect(unrelated).not.toHaveAttribute('data-selected', 'true');
 });
+
+test('Timeline moves interval forward in RTL without reversing the model', async ({
+    page,
+}) => {
+    await page.locator('html').evaluate((element) => element.setAttribute('dir', 'rtl'));
+    const timeline = tuiTimeline(page.getByTestId('kit-timeline'));
+    await expect(page.getByTestId('timeline-model')).toHaveText('10-30');
+    await timeline.moveStartOneStepRight();
+    await expect(page.getByTestId('timeline-model')).toHaveText('11-31');
+});
