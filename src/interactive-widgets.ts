@@ -20,7 +20,7 @@ export class TuiRatingHarness {
         await this.input.press('Home');
 
         for (let current = 1; current < value; current++) {
-            await this.input.press('ArrowRight');
+            await this.input.press('ArrowUp');
         }
 
         await expect(this.input).toHaveValue(String(value));

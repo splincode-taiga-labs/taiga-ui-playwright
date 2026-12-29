@@ -84,3 +84,11 @@ test('Progress reads the native value and reacts to Angular updates', async ({pa
     await progress.expectValue(75);
     await expect(page.getByTestId('progress-model')).toHaveText('75');
 });
+
+test('Rating chooses the desired value in RTL', async ({page}) => {
+    await page
+        .getByTestId('rating-widget')
+        .evaluate((node) => node.setAttribute('dir', 'rtl'));
+    await tuiRating(page.getByTestId('rating-widget')).rate(4);
+    await expect(page.getByTestId('rating-model')).toHaveText('4');
+});
