@@ -55,6 +55,14 @@ import {TuiItemsWithMore, TuiTiles} from '@taiga-ui/kit';
                 aria-label="Contact name"
                 [formControl]="contact"
             />
+            <label
+                tuiLabel
+                for="not-a-control"
+                data-testid="invalid-label"
+            >
+                Invalid target
+            </label>
+            <div id="not-a-control">Not a form control</div>
             <tui-textfield data-testid="floating-field">
                 <label
                     tuiLabel

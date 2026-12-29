@@ -31,6 +31,11 @@ export class TuiLabelHarness {
         }
         const control = this.host.page().locator('[id=' + JSON.stringify(id) + ']');
         await expect(control).toHaveCount(1);
+        await expect
+            .poll(() =>
+                this.host.evaluate((node) => (node as HTMLLabelElement).control?.id),
+            )
+            .toBe(id);
         await expect(control).toBeVisible();
         return control;
     }
