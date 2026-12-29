@@ -24,10 +24,13 @@ export class TuiTreeHarness {
     public constructor(public readonly host: Locator) {}
     public async expectNode(text: string): Promise<void> {
         await expect(this.host).toHaveRole('tree');
-        // A real tree can contain multiple items. Assert against matching nodes only.
         await expect(
-            this.host.locator('tui-tree-item').filter({hasText: text}).first(),
-        ).toContainText(text);
+            this.host
+                .locator('tui-tree-item')
+                .getByText(text, {exact: true})
+                .filter({visible: true})
+                .first(),
+        ).toBeVisible();
     }
 }
 

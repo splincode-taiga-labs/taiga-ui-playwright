@@ -39,6 +39,12 @@ test('Tree updates its rendered root when the bound value changes', async ({page
     await tree.expectNode('Updated tree node');
 });
 
+test('Tree rejects a partial node label', async ({page}) => {
+    const tree = tuiTree(page.getByTestId('tree-widget'));
+    await tree.expectNode('Initial tree node');
+    await expect(tree.expectNode('Initial tree')).rejects.toThrow();
+});
+
 test('Tree finds a matching node when multiple sibling items exist', async ({page}) => {
     await page.setContent(`
         <tui-tree role="tree">
