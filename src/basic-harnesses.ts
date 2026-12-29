@@ -88,7 +88,7 @@ export class TuiTabsHarness {
         await expect(tab).toHaveCount(1);
         await expect(tab).toBeEnabled();
         await tab.click();
-        await expect(tab).toHaveClass(/(?:^|\\s)_active(?:\\s|$)/);
+        await expect(tab).toHaveClass(/(?:^|\s)_active(?:\s|$)/);
     }
 }
 
@@ -103,7 +103,7 @@ export class TuiSegmentedHarness {
         const option = this.option(name);
         await expect(option).toBeEnabled();
         await option.click();
-        await expect(option).toHaveClass(/(?:^|\\s)tui-segmented_active(?:\\s|$)/);
+        await expect(option).toHaveClass(/(?:^|\s)tui-segmented_active(?:\s|$)/);
     }
 }
 
@@ -175,7 +175,7 @@ export class TuiStepperHarness {
         await expect(step).toHaveCount(1);
         await expect(step).toBeEnabled();
         await step.click();
-        await expect(step).toHaveClass(/(?:^|\\s)_active(?:\\s|$)/);
+        await expect(step).toHaveClass(/(?:^|\s)_active(?:\s|$)/);
     }
 }
 

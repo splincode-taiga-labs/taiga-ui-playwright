@@ -126,6 +126,7 @@ import {
                 </button>
                 <button
                     tuiTab
+                    class="app-tab"
                     type="button"
                 >
                     <span>Details</span>
@@ -157,7 +158,12 @@ import {
                 [(activeItemIndex)]="segmentIndex"
             >
                 <button type="button">Day</button>
-                <button type="button">Week</button>
+                <button
+                    class="app-segment"
+                    type="button"
+                >
+                    Week
+                </button>
                 <button type="button">Month</button>
             </tui-segmented>
             <output data-testid="basic-segmented-model">{{ segmentIndex }}</output>
@@ -190,6 +196,7 @@ import {
                 </button>
                 <button
                     tuiStep
+                    class="app-step"
                     type="button"
                 >
                     Shipping
