@@ -70,7 +70,9 @@ export class TuiSwipeActionsHarness {
         await this.host.evaluate((element) => {
             element.scrollLeft = element.scrollWidth;
         });
-        const button = this.host.locator('.t-actions').getByRole('button', {name: label});
+        const button = this.host
+            .locator('.t-actions')
+            .getByRole('button', {name: label, exact: true});
         await expect(button).toBeVisible();
         await button.click();
     }
