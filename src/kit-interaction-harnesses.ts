@@ -99,7 +99,7 @@ export class TuiTimelineHarness {
         await expect(this.dragHandle).toHaveCount(1);
         await this.dragHandle.focus();
         const before = Number(await this.dragHandle.inputValue());
-        await this.dragHandle.press('ArrowRight');
+        await this.dragHandle.press('ArrowUp');
         await expect(this.dragHandle).toHaveValue(String(before + 1));
     }
 
