@@ -69,3 +69,21 @@ test('InputDate selects from an already-expanded owned calendar', async ({page})
     await expect(page.getByTestId('date-model')).toHaveText('2026-0-22');
     await expect(owned).toBeHidden();
 });
+
+test('InputDate selects its own calendar inside an iframe', async ({page}) => {
+    await page.evaluate(() => {
+        const frame = document.createElement('iframe');
+
+        frame.src = location.href;
+        frame.title = 'Embedded fixture';
+        frame.style.cssText = 'height:600px;width:100%;';
+        document.body.prepend(frame);
+    });
+    const frame = page.frameLocator('iframe[title="Embedded fixture"]');
+    const field = tuiInputDate(frame.getByTestId('date-input-field'));
+    const original = await page.getByTestId('date-model').textContent();
+
+    await field.selectDay(22);
+    await expect(frame.getByTestId('date-model')).toHaveText('2026-0-22');
+    await expect(page.getByTestId('date-model')).toHaveText(original ?? '');
+});
