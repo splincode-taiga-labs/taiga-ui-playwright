@@ -57,6 +57,15 @@ test.describe('SwipeActions on touch devices', () => {
         await swipe.clickAction('Archive');
         await expect(page.getByTestId('archive-count')).toHaveText('1');
     });
+
+    test('does not trigger an action by a partial label', async ({page}) => {
+        const swipe = tuiSwipeActions(page.getByTestId('swipe-actions-widget'));
+
+        await expect(swipe.clickAction('Arch')).rejects.toThrow();
+        await expect(page.getByTestId('archive-count')).toHaveText('0');
+        await swipe.clickAction('Archive');
+        await expect(page.getByTestId('archive-count')).toHaveText('1');
+    });
 });
 
 test('TabBar changes active tab and skeleton count', async ({page}) => {
