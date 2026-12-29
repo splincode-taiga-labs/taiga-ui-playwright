@@ -38,6 +38,17 @@ test('Label rejects a visible target that is not a native labelable control', as
     await expect(label.expectAssociatedInput()).rejects.toThrow();
 });
 
+test('Label resolves the native nested control without a for attribute', async ({
+    page,
+}) => {
+    const label = tuiLabel(page.getByTestId('implicit-label'));
+    await expect(label.host).not.toHaveAttribute('for');
+    const associated = await label.expectAssociatedInput();
+    await expect(associated).toHaveAttribute('aria-label', 'Implicit contact');
+    await label.focusInput();
+    await expect(associated).toBeFocused();
+});
+
 test('Title changes its Taiga typography variant dynamically', async ({page}) => {
     const title = tuiTitle(page.getByTestId('title-widget'));
     await title.expectSize('l');
