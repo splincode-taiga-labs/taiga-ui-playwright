@@ -37,6 +37,7 @@ function idSelector(id: string): string {
 export abstract class TuiOptionsField {
     private linkedOverlayId: string | null = null;
     private hasLinkedOverlay = false;
+    private overlayRoot: Locator | null = null;
 
     protected constructor(
         public readonly host: Locator,
@@ -57,10 +58,11 @@ export abstract class TuiOptionsField {
             return this.config.overlay;
         }
 
-        const portals = this.host.page().locator(OVERLAY_SELECTOR);
+        const root = this.overlayRoot ?? this.host.page();
+        const portals = root.locator(OVERLAY_SELECTOR);
 
         return this.linkedOverlayId
-            ? portals.and(this.host.page().locator(idSelector(this.linkedOverlayId)))
+            ? portals.and(root.locator(idSelector(this.linkedOverlayId)))
             : portals;
     }
 
@@ -81,6 +83,13 @@ export abstract class TuiOptionsField {
             return this.config.overlay;
         }
 
+        const inMainFrame = await this.input.evaluate(
+            (node) =>
+                node.ownerDocument.defaultView === node.ownerDocument.defaultView?.top,
+        );
+        this.overlayRoot = inMainFrame
+            ? null
+            : this.input.locator('xpath=ancestor::html');
         const ids = (await this.input.getAttribute('aria-controls'))?.trim().split(/\s+/);
 
         if (ids && ids.length > 1) {
