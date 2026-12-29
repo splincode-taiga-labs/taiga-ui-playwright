@@ -63,6 +63,14 @@ import {TuiItemsWithMore, TuiTiles} from '@taiga-ui/kit';
                 Invalid target
             </label>
             <div id="not-a-control">Not a form control</div>
+            <label
+                tuiLabel
+                data-testid="implicit-label"
+            >
+                Implicit contact
+                <input type="hidden" />
+                <input aria-label="Implicit contact" />
+            </label>
             <tui-textfield data-testid="floating-field">
                 <label
                     tuiLabel

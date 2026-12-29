@@ -24,6 +24,25 @@ export class TuiLabelHarness {
 
     public async expectAssociatedInput(): Promise<Locator> {
         const id = await this.host.getAttribute('for');
+        if (id === null) {
+            const index = await this.host.evaluate((node) => {
+                const control = (node as HTMLLabelElement).control;
+
+                return control
+                    ? Array.from(node.querySelectorAll('*')).indexOf(control)
+                    : -1;
+            });
+
+            if (index < 0) {
+                throw new Error('TuiLabel has no associated control.');
+            }
+
+            const control = this.host.locator('xpath=.//*').nth(index);
+            await expect(control).toBeVisible();
+
+            return control;
+        }
+
         if (!id) {
             throw new Error(
                 'TuiLabel lacks a for attribute; it cannot associate with a target input.',
