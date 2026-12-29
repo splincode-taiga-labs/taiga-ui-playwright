@@ -415,3 +415,23 @@ test('Mobile InputDateRange replaces a saved cross-year range after reopening', 
     );
     await expect(field.input).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('Mobile InputDate selects only inside its own iframe', async ({page, isMobile}) => {
+    test.skip(!isMobile, 'This is the mobile-only Taiga UI date picker.');
+
+    await page.goto('/?fixture=remaining-mobile-overlays');
+    await page.evaluate(() => {
+        const frame = document.createElement('iframe');
+        frame.src = location.href;
+        frame.title = 'Embedded mobile calendar';
+        frame.style.cssText = 'height:750px;width:100%;';
+        document.body.prepend(frame);
+    });
+
+    const frame = page.frameLocator('iframe[title="Embedded mobile calendar"]');
+    const field = tuiMobileDateCalendar(frame.getByTestId('calendar-dropdown-field'));
+    await frame.getByRole('button', {name: 'Open mobile calendar dropdown'}).click();
+    await field.selectDay(20);
+    await expect(frame.getByTestId('mobile-date-model')).toHaveText('2026-9-20');
+    await expect(page.getByTestId('mobile-date-model')).not.toHaveText('2026-9-20');
+});
