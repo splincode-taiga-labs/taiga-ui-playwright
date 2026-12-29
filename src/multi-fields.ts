@@ -94,7 +94,7 @@ export class TuiMultiSelectHarness {
 
     /** Select the enabled options in an exact, uniquely named group (Taiga UI 5.36+). */
     public async selectGroup(label: string): Promise<void> {
-        const {portal} = await ownedPortal(this.input);
+        const {id, portal} = await ownedPortal(this.input);
         const header = '.t-label:text-is(' + JSON.stringify(label) + ')';
         const group = portal
             .locator(GROUP_SELECTOR)
@@ -123,6 +123,15 @@ export class TuiMultiSelectHarness {
                 (await option.isEnabled()) &&
                 (await option.getAttribute('aria-selected')) !== 'true'
             ) {
+                if (
+                    (await this.input.getAttribute('aria-controls'))?.trim() !== id ||
+                    (await this.input.getAttribute('aria-expanded')) === 'false'
+                ) {
+                    throw new Error(
+                        'MultiSelect group ownership changed during selection.',
+                    );
+                }
+
                 await option.click();
                 await expect(option).toHaveAttribute('aria-selected', 'true');
             }
