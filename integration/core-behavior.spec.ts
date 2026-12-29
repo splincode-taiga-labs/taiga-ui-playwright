@@ -63,3 +63,9 @@ test('Carousel changes the Angular index using scroll snapping', async ({page}) 
     await carousel.movePrevious();
     await expect(page.getByTestId('carousel-model')).toHaveText('0');
 });
+
+test('Carousel does not resolve a partial slide label', async ({page}) => {
+    const carousel = tuiCarousel(page.getByTestId('carousel-widget'));
+    await expect(carousel.slide('Slide 1')).toBeVisible();
+    await expect(carousel.slide('Slide')).toHaveCount(0, {timeout: 1000});
+});

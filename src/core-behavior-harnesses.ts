@@ -1,5 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
+import {exactText} from './locator-text.js';
+
 export class TuiErrorHarness {
     public constructor(public readonly host: Locator) {}
 
@@ -113,7 +115,7 @@ export class TuiCarouselHarness {
     public constructor(public readonly host: Locator) {}
 
     public slide(label: string): Locator {
-        return this.host.locator('.t-item').filter({hasText: label});
+        return this.host.locator('.t-item').filter({hasText: exactText(label)});
     }
 
     /** v4 throttles horizontal wheel by 500ms; retry only until the active slide changes. */
