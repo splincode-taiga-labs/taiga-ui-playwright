@@ -1,6 +1,7 @@
 import {expect, test} from '@playwright/test';
 import {
     tuiFullscreen,
+    tuiRoot,
     tuiRoutableDialog,
     tuiDynamicHeader,
     tuiNavigation,
@@ -18,6 +19,24 @@ test('Fullscreen hosts an independent nested Taiga root', async ({page}) => {
     await expect(
         fullscreen.host.getByText('Fullscreen dashboard', {exact: true}),
     ).toBeVisible();
+});
+
+test('Root does not count the nested fullscreen popup system as its own', async ({
+    page,
+}) => {
+    const outer = page.locator('tui-root').first();
+    const inner = page.getByTestId('fullscreen-widget').locator('tui-root');
+    await tuiRoot(outer).expectBootstrapped();
+    await inner.getByRole('button', {name: 'Enter fullscreen'}).click();
+    await expect
+        .poll(() => page.evaluate(() => document.fullscreenElement?.tagName))
+        .toBe('TUI-ROOT');
+    await expect(outer.locator(':scope > tui-popups')).toHaveCount(0);
+    await tuiRoot(inner).expectBootstrapped();
+    await expect(tuiRoot(outer).expectBootstrapped()).rejects.toThrow();
+    await inner.getByRole('button', {name: 'Exit fullscreen'}).click();
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
+    await tuiRoot(outer).expectBootstrapped();
 });
 
 test('Fullscreen rejects a host without a nested Taiga root', async ({page}) => {

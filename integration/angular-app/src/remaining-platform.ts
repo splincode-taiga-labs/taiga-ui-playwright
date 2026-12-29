@@ -22,9 +22,21 @@ import {TuiDynamicHeader, TuiNavigation, TuiPdfViewer} from '@taiga-ui/layout';
 
             <div
                 data-testid="fullscreen-widget"
-                [tuiFullscreen]="false"
+                [(tuiFullscreen)]="fullscreenOpen"
             >
-                Fullscreen dashboard
+                <span>Fullscreen dashboard</span>
+                <button
+                    type="button"
+                    (click)="fullscreenOpen.set(true)"
+                >
+                    Enter fullscreen
+                </button>
+                <button
+                    type="button"
+                    (click)="fullscreenOpen.set(false)"
+                >
+                    Exit fullscreen
+                </button>
             </div>
 
             <button
@@ -92,6 +104,7 @@ import {TuiDynamicHeader, TuiNavigation, TuiPdfViewer} from '@taiga-ui/layout';
 })
 export class RemainingPlatform {
     private readonly router = inject(Router);
+    protected readonly fullscreenOpen = signal(false);
     protected readonly navigationExpanded = signal(false);
     protected readonly pdfOpen = signal(false);
 

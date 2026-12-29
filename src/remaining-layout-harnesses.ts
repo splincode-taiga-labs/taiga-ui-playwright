@@ -5,7 +5,7 @@ export class TuiRootHarness {
     public async expectBootstrapped(): Promise<void> {
         await expect(this.host).toHaveAttribute('data-tui-version', /^\d+\./);
         await expect(this.host.locator(':scope > .t-root-content')).toBeVisible();
-        await expect(this.host.locator('tui-popups')).toHaveCount(1);
+        await expect(this.host.locator(':scope > tui-popups')).toHaveCount(1);
     }
 }
 
