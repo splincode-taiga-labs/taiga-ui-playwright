@@ -48,7 +48,14 @@ export class TuiLabelHarness {
                 'TuiLabel lacks a for attribute; it cannot associate with a target input.',
             );
         }
-        const control = this.host.page().locator('[id=' + JSON.stringify(id) + ']');
+        const inMainFrame = await this.host.evaluate(
+            (node) =>
+                node.ownerDocument.defaultView === node.ownerDocument.defaultView?.top,
+        );
+        const root = inMainFrame
+            ? this.host.page()
+            : this.host.locator('xpath=ancestor::html');
+        const control = root.locator('[id=' + JSON.stringify(id) + ']');
         await expect(control).toHaveCount(1);
         await expect
             .poll(() =>
