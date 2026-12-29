@@ -27,6 +27,17 @@ test('Label focuses its associated native and Taiga textfield inputs', async ({p
     await expect(associatedInput).toBeVisible();
 });
 
+test('Label rejects a visible target that is not a native labelable control', async ({
+    page,
+}) => {
+    const label = tuiLabel(page.getByTestId('invalid-label'));
+    await expect(page.locator('#not-a-control')).toBeVisible();
+    expect(
+        await label.host.evaluate((node) => (node as HTMLLabelElement).control),
+    ).toBeNull();
+    await expect(label.expectAssociatedInput()).rejects.toThrow();
+});
+
 test('Title changes its Taiga typography variant dynamically', async ({page}) => {
     const title = tuiTitle(page.getByTestId('title-widget'));
     await title.expectSize('l');
