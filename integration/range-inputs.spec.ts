@@ -20,6 +20,12 @@ test('CalendarRange chooses start/end within its first month and updates TuiDayR
     await expect(range.selectRange(21, 20)).rejects.toThrow(/Start day/);
 });
 
+test('CalendarRange accepts a range of one day', async ({page}) => {
+    const range = tuiCalendarRange(page.getByTestId('standalone-calendar-range'));
+    await range.selectRange(18, 18);
+    await expect(page.getByTestId('calendar-range-model')).toHaveText('18-18');
+});
+
 test('InputDateRange resolves its own portal and updates Angular FormControl', async ({
     page,
 }) => {
