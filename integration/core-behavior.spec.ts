@@ -69,3 +69,14 @@ test('Carousel does not resolve a partial slide label', async ({page}) => {
     await expect(carousel.slide('Slide 1')).toBeVisible();
     await expect(carousel.slide('Slide')).toHaveCount(0, {timeout: 1000});
 });
+
+test('Carousel advances and recenters in RTL', async ({page}) => {
+    await page.locator('html').evaluate((element) => element.setAttribute('dir', 'rtl'));
+    const carousel = tuiCarousel(page.getByTestId('carousel-widget'));
+    await expect(page.getByTestId('carousel-model')).toHaveText('0');
+    await carousel.moveNext();
+    await expect(page.getByTestId('carousel-model')).toHaveText('1');
+    await carousel.expectCenteredSlide();
+    await carousel.movePrevious();
+    await expect(page.getByTestId('carousel-model')).toHaveText('0');
+});

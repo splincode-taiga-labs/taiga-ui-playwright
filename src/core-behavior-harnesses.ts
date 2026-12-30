@@ -158,7 +158,13 @@ export class TuiCarouselHarness {
             return;
         }
         await this.host.evaluate((element) =>
-            element.scrollTo({left: element.scrollWidth, behavior: 'instant'}),
+            element.scrollTo({
+                left:
+                    getComputedStyle(element).direction === 'rtl'
+                        ? -element.scrollWidth
+                        : element.scrollWidth,
+                behavior: 'instant',
+            }),
         );
     }
 
@@ -171,7 +177,7 @@ export class TuiCarouselHarness {
                     return (
                         overflow === 'scroll' &&
                         element.clientWidth > 0 &&
-                        Math.abs(element.scrollLeft - element.clientWidth) <= 1
+                        Math.abs(Math.abs(element.scrollLeft) - element.clientWidth) <= 1
                     );
                 }),
             )
