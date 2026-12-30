@@ -28,6 +28,11 @@ export class TuiCalendarRangeHarness {
         }
         await this.day(startDay).click();
         await this.day(endDay).click();
+        if (startDay === endDay) {
+            await expect(this.day(startDay)).toHaveAttribute('data-range', 'active');
+            return;
+        }
+
         await expect(this.day(startDay)).toHaveAttribute('data-range', 'start');
         await expect(this.day(endDay)).toHaveAttribute('data-range', 'end');
     }
