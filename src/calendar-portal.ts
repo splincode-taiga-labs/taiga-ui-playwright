@@ -27,10 +27,23 @@ export async function clickOwnedCalendarCell(
             await expect(cell).toHaveCount(1);
             await expect(cell).toBeVisible();
             await expect(cell).not.toHaveClass(/t-cell_disabled/);
-            if (
-                (await input.getAttribute('aria-controls'))?.trim() !== id ||
-                (await input.getAttribute('aria-expanded')) === 'false'
-            ) {
+            await cell.scrollIntoViewIfNeeded({timeout: 3000});
+            // Scroll events are dispatched before the next animation frame.
+            // Recheck ownership after those handlers, not before they run.
+            const {currentId, expanded} = await input.evaluate(async (node) => {
+                await new Promise<void>((resolve) =>
+                    node.ownerDocument.defaultView!.requestAnimationFrame(() =>
+                        resolve(),
+                    ),
+                );
+
+                return {
+                    currentId: node.getAttribute('aria-controls')?.trim(),
+                    expanded: node.getAttribute('aria-expanded'),
+                };
+            });
+
+            if (currentId !== id || expanded === 'false') {
                 throw new Error('Calendar ownership changed while waiting for a cell.');
             }
 
