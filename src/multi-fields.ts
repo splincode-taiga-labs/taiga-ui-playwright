@@ -44,6 +44,16 @@ async function clickOwnedOption(
         try {
             await expect(option).toHaveCount(1);
             await expect(option).toBeEnabled();
+
+            if (
+                (await input.getAttribute('aria-controls'))?.trim() !== id ||
+                (await input.getAttribute('aria-expanded')) === 'false'
+            ) {
+                throw new Error(
+                    'Dropdown ownership changed while waiting for an option.',
+                );
+            }
+
             await option.click({timeout: 3000});
             return;
         } catch (error) {
