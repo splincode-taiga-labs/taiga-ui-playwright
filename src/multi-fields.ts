@@ -21,6 +21,30 @@ function ownedPortal(input: Locator) {
     );
 }
 
+async function assertOwnedAfterScroll(
+    input: Locator,
+    option: Locator,
+    id: string,
+    message: string,
+): Promise<void> {
+    await option.scrollIntoViewIfNeeded({timeout: 3000});
+    // Scroll handlers can close or reassign an outgoing portal before the click.
+    const {currentId, expanded} = await input.evaluate(async (node) => {
+        await new Promise<void>((resolve) =>
+            node.ownerDocument.defaultView!.requestAnimationFrame(() => resolve()),
+        );
+
+        return {
+            currentId: node.getAttribute('aria-controls')?.trim(),
+            expanded: node.getAttribute('aria-expanded'),
+        };
+    });
+
+    if (currentId !== id || expanded === 'false') {
+        throw new Error(message);
+    }
+}
+
 /** Recover only when the owning input points to a newly mounted portal. */
 async function clickOwnedOption(
     input: Locator,
@@ -45,14 +69,12 @@ async function clickOwnedOption(
             await expect(option).toHaveCount(1);
             await expect(option).toBeEnabled();
 
-            if (
-                (await input.getAttribute('aria-controls'))?.trim() !== id ||
-                (await input.getAttribute('aria-expanded')) === 'false'
-            ) {
-                throw new Error(
-                    'Dropdown ownership changed while waiting for an option.',
-                );
-            }
+            await assertOwnedAfterScroll(
+                input,
+                option,
+                id,
+                'Dropdown ownership changed while waiting for an option.',
+            );
 
             await option.click({timeout: 3000});
             return;
@@ -133,14 +155,12 @@ export class TuiMultiSelectHarness {
                 (await option.isEnabled()) &&
                 (await option.getAttribute('aria-selected')) !== 'true'
             ) {
-                if (
-                    (await this.input.getAttribute('aria-controls'))?.trim() !== id ||
-                    (await this.input.getAttribute('aria-expanded')) === 'false'
-                ) {
-                    throw new Error(
-                        'MultiSelect group ownership changed during selection.',
-                    );
-                }
+                await assertOwnedAfterScroll(
+                    this.input,
+                    option,
+                    id,
+                    'MultiSelect group ownership changed during selection.',
+                );
 
                 await option.click();
                 await expect(option).toHaveAttribute('aria-selected', 'true');
@@ -183,14 +203,12 @@ export class TuiMultiSelectHarness {
         const {id, option} = await this.getOwnedSelectAllOption();
 
         if ((await option.getAttribute('aria-checked')) !== 'true') {
-            if (
-                (await this.input.getAttribute('aria-controls'))?.trim() !== id ||
-                (await this.input.getAttribute('aria-expanded')) === 'false'
-            ) {
-                throw new Error(
-                    'MultiSelect select-all ownership changed before clicking.',
-                );
-            }
+            await assertOwnedAfterScroll(
+                this.input,
+                option,
+                id,
+                'MultiSelect select-all ownership changed before clicking.',
+            );
 
             await option.click();
         }
