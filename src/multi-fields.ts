@@ -163,7 +163,11 @@ export class TuiMultiSelectHarness {
 
     /** The unlabeled group's select-all checkbox (Taiga UI 5.36+). */
     public async getSelectAllOption(): Promise<Locator> {
-        const {portal} = await ownedPortal(this.input);
+        return (await this.getOwnedSelectAllOption()).option;
+    }
+
+    private async getOwnedSelectAllOption(): Promise<{id: string; option: Locator}> {
+        const {id, portal} = await ownedPortal(this.input);
         const option = portal.locator(SELECT_ALL_SELECTOR).filter({visible: true});
 
         await expect(
@@ -171,14 +175,23 @@ export class TuiMultiSelectHarness {
             'Expected exactly one select-all option in the owned dropdown',
         ).toHaveCount(1);
         await expect(option).toBeVisible();
-        return option;
+        return {id, option};
     }
 
     /** Select all options without clearing an already fully selected group. */
     public async selectAll(): Promise<void> {
-        const option = await this.getSelectAllOption();
+        const {id, option} = await this.getOwnedSelectAllOption();
 
         if ((await option.getAttribute('aria-checked')) !== 'true') {
+            if (
+                (await this.input.getAttribute('aria-controls'))?.trim() !== id ||
+                (await this.input.getAttribute('aria-expanded')) === 'false'
+            ) {
+                throw new Error(
+                    'MultiSelect select-all ownership changed before clicking.',
+                );
+            }
+
             await option.click();
         }
     }
