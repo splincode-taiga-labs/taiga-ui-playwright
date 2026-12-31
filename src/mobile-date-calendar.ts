@@ -100,6 +100,29 @@ export class TuiMobileDateCalendarHarness {
         return selected;
     }
 
+    private async clickOwned(portal: Locator, target: Locator): Promise<void> {
+        const id = await portal.getAttribute('id');
+
+        await target.scrollIntoViewIfNeeded();
+        const {currentId, expanded} = await this.input.evaluate(async (node) => {
+            // Scroll events can close or reassign a calendar before the next frame.
+            await new Promise<void>((resolve) =>
+                node.ownerDocument.defaultView!.requestAnimationFrame(() => resolve()),
+            );
+
+            return {
+                currentId: node.getAttribute('aria-controls')?.trim(),
+                expanded: node.getAttribute('aria-expanded'),
+            };
+        });
+
+        if (!id || currentId !== id || expanded !== 'true') {
+            throw new Error('Mobile calendar ownership changed before clicking.');
+        }
+
+        await target.click();
+    }
+
     private async chooseDay(portal: Locator, day: number): Promise<void> {
         validDay(day);
 
@@ -111,7 +134,7 @@ export class TuiMobileDateCalendarHarness {
         await expect(cell).toHaveCount(1);
         await expect(cell).toBeVisible();
         await expect(cell).not.toHaveClass(/t-cell_disabled/);
-        await cell.click();
+        await this.clickOwned(portal, cell);
     }
 
     /** Select a date in the adjacent virtual-scroll month of the unique current selection. */
@@ -144,13 +167,13 @@ export class TuiMobileDateCalendarHarness {
         await expect(cell).toHaveCount(1);
         await expect(cell).toBeVisible();
         await expect(cell).not.toHaveClass(/t-cell_disabled/);
-        await cell.click();
+        await this.clickOwned(portal, cell);
     }
 
     private async confirm(portal: Locator): Promise<void> {
         const confirm = portal.locator('[automation-id="tui-mobile-calendar__confirm"]');
         await expect(confirm).toBeEnabled();
-        await confirm.click();
+        await this.clickOwned(portal, confirm);
         await expect(portal).toBeHidden();
     }
 
