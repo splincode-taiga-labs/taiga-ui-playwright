@@ -298,6 +298,7 @@ export abstract class TuiOptionsField {
 
             const previousId = this.linkedOverlayId;
             let clickAttempted = false;
+            let checkingOwnership = false;
 
             try {
                 await expect(
@@ -307,10 +308,43 @@ export abstract class TuiOptionsField {
                 // An async dropdown can detach during actionability checks, before
                 // Playwright dispatches any pointer input. Retry that phase safely.
                 await option.scrollIntoViewIfNeeded({timeout: 2500});
+
+                // A visible portal may outlive its input's association during an
+                // animation. Recheck after actionability, before sending a click.
+                if (!this.config.overlay && previousId) {
+                    checkingOwnership = true;
+                    const {currentId, expanded} = await this.input.evaluate((node) => ({
+                        currentId: node.getAttribute('aria-controls')?.trim(),
+                        expanded: node.getAttribute('aria-expanded'),
+                    }));
+
+                    if (currentId !== previousId || expanded === 'false') {
+                        if (
+                            currentId &&
+                            !/\s/.test(currentId) &&
+                            currentId !== previousId &&
+                            expanded === 'true'
+                        ) {
+                            recoveringClick = true;
+                            continue;
+                        }
+
+                        throw new Error(
+                            'Taiga UI dropdown ownership changed before clicking.',
+                        );
+                    }
+
+                    checkingOwnership = false;
+                }
+
                 clickAttempted = true;
                 await option.click({timeout: 2500});
                 return;
             } catch (error) {
+                if (checkingOwnership) {
+                    throw error;
+                }
+
                 await refreshSelectionOverlay();
 
                 if (clickAttempted) {
