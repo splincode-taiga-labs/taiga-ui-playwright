@@ -141,7 +141,7 @@ export class TuiTilesHarness {
         const handle = source.locator('[tuiTileHandle]');
         await expect(handle).toBeVisible();
         await expect(target).toBeVisible();
-        await handle.dragTo(target, {targetPosition: {x: 25, y: 25}, steps: 12});
+        await handle.dragTo(target, {steps: 12});
         await expect(this.host).not.toHaveClass(/(?:^|\s)_dragged(?:\s|$)/);
     }
 
