@@ -6,13 +6,28 @@ import {exactText} from './locator-text';
 const DAY_CELL =
     '[automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
+function validateDay(day: number): void {
+    if (!Number.isInteger(day) || day < 1 || day > 31) {
+        throw new RangeError('Range day must be an integer from 1 through 31.');
+    }
+}
+
+function validateRange(startDay: number, endDay: number): void {
+    if (startDay > endDay) {
+        throw new RangeError(
+            'Start day must be no later than end day within the same month.',
+        );
+    }
+
+    validateDay(startDay);
+    validateDay(endDay);
+}
+
 export class TuiCalendarRangeHarness {
     public constructor(public readonly host: Locator) {}
 
     public day(day: number): Locator {
-        if (!Number.isInteger(day) || day < 1 || day > 31) {
-            throw new RangeError('Range day must be an integer from 1 through 31.');
-        }
+        validateDay(day);
         return this.host
             .locator('tui-calendar')
             .first()
@@ -21,11 +36,7 @@ export class TuiCalendarRangeHarness {
     }
 
     public async selectRange(startDay: number, endDay: number): Promise<void> {
-        if (startDay > endDay) {
-            throw new RangeError(
-                'Start day must be no later than end day within the same month.',
-            );
-        }
+        validateRange(startDay, endDay);
         await this.day(startDay).click();
         await this.day(endDay).click();
         if (startDay === endDay) {
@@ -46,11 +57,7 @@ export class TuiInputDateRangeHarness {
     }
 
     public async selectRange(startDay: number, endDay: number): Promise<void> {
-        if (startDay > endDay) {
-            throw new RangeError(
-                'Start day must be no later than end day within the same month.',
-            );
-        }
+        validateRange(startDay, endDay);
         await clickOwnedCalendarCell(this.input, 'InputDateRange', (portal) =>
             new TuiCalendarRangeHarness(portal.locator('tui-calendar-range')).day(
                 startDay,
