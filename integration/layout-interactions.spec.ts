@@ -68,6 +68,46 @@ test('Label resolves the control in its own iframe instead of the parent page', 
     await expect(page.getByLabel('Contact name')).toHaveValue('');
 });
 
+test('Label ignores a duplicate ID in an unrelated shadow tree', async ({page}) => {
+    const label = tuiLabel(page.getByTestId('plain-label'));
+
+    await page.evaluate(() => {
+        const shadowHost = document.createElement('div');
+
+        shadowHost.attachShadow({mode: 'open'}).innerHTML =
+            '<input id="contact-name" aria-label="Unrelated contact">';
+        document.body.prepend(shadowHost);
+    });
+
+    expect(
+        await label.host.evaluate((node) =>
+            (node as HTMLLabelElement).control?.getAttribute('aria-label'),
+        ),
+    ).toBe('Contact name');
+    const associated = await label.expectAssociatedInput();
+
+    await associated.fill('Ada');
+    await expect(
+        page.getByRole('textbox', {name: 'Contact name', exact: true}),
+    ).toHaveValue('Ada');
+    await expect(
+        page.getByRole('textbox', {name: 'Unrelated contact', exact: true}),
+    ).toHaveValue('');
+});
+
+test('Label still rejects duplicate IDs in its own document', async ({page}) => {
+    const label = tuiLabel(page.getByTestId('plain-label'));
+
+    await page.evaluate(() => {
+        const duplicate = document.createElement('input');
+
+        duplicate.id = 'contact-name';
+        document.body.append(duplicate);
+    });
+
+    await expect(label.expectAssociatedInput()).rejects.toThrow();
+});
+
 test('Title changes its Taiga typography variant dynamically', async ({page}) => {
     const title = tuiTitle(page.getByTestId('title-widget'));
     await title.expectSize('l');
