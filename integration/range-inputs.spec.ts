@@ -36,6 +36,44 @@ test('InputDateRange resolves its own portal and updates Angular FormControl', a
     await expect(range.input).not.toHaveValue('');
 });
 
+test('CalendarRange rejects an invalid end before selecting the start', async ({
+    page,
+}) => {
+    const range = tuiCalendarRange(page.getByTestId('standalone-calendar-range'));
+    const before = await page.getByTestId('calendar-range-model').innerText();
+    await range.day(18).evaluate((cell) => {
+        cell.addEventListener('click', () =>
+            cell.setAttribute('data-test-clicked', 'true'),
+        );
+    });
+
+    await expect(range.selectRange(18, 32)).rejects.toThrow(/1 through 31/);
+    await expect(page.getByTestId('calendar-range-model')).toHaveText(before);
+    await expect(range.day(18)).not.toHaveAttribute('data-test-clicked', 'true');
+
+    await range.selectRange(18, 20);
+    await expect(page.getByTestId('calendar-range-model')).toHaveText('18-20');
+});
+
+test('InputDateRange rejects invalid days before opening its portal', async ({page}) => {
+    const range = tuiInputDateRange(page.getByTestId('date-range-field'));
+    const before = await range.input.inputValue();
+    const expanded = await range.input.getAttribute('aria-expanded');
+
+    for (const [start, end] of [
+        [0, 20],
+        [18, 32],
+        [18, 20.5],
+    ] as const) {
+        await expect(range.selectRange(start, end)).rejects.toThrow(/1 through 31/);
+        expect(await range.input.getAttribute('aria-expanded')).toBe(expanded);
+        await expect(range.input).toHaveValue(before);
+    }
+
+    await range.selectRange(18, 20);
+    await expect(page.getByTestId('date-range-model')).toHaveText('18-20');
+});
+
 test('InputDateTime changes the date while preserving the time', async ({page}) => {
     const dateTime = tuiInputDateTime(page.getByTestId('datetime-field'));
     await dateTime.selectDay(22);
