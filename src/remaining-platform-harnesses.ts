@@ -14,6 +14,7 @@ export class TuiRoutableDialogHarness {
         await expect(this.host).toContainText(text);
     }
     public async close(): Promise<void> {
+        await expect(this.host).toBeVisible();
         await this.host.page().keyboard.press('Escape');
         await expect(this.host).toBeHidden();
     }
