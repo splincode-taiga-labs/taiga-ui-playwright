@@ -48,14 +48,17 @@ export class TuiLabelHarness {
                 'TuiLabel lacks a for attribute; it cannot associate with a target input.',
             );
         }
-        const inMainFrame = await this.host.evaluate(
-            (node) =>
+        const {inMainFrame, inDocument} = await this.host.evaluate((node) => ({
+            inMainFrame:
                 node.ownerDocument.defaultView === node.ownerDocument.defaultView?.top,
-        );
+            inDocument: node.getRootNode() === node.ownerDocument,
+        }));
         const root = inMainFrame
             ? this.host.page()
             : this.host.locator('xpath=ancestor::html');
-        const control = root.locator('[id=' + JSON.stringify(id) + ']');
+        // Native label association does not cross shadow-root boundaries.
+        const selector = '[id=' + JSON.stringify(id) + ']';
+        const control = root.locator(inDocument ? 'css:light=' + selector : selector);
         await expect(control).toHaveCount(1);
         await expect
             .poll(() =>
