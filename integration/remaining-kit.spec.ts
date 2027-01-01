@@ -75,6 +75,20 @@ test('NotificationMiddle is a real closable portal and responds to Escape', asyn
     await expect(page.getByTestId('middle-open')).toHaveText('false');
 });
 
+test('NotificationMiddle does not dismiss a different notification when its host is absent', async ({
+    page,
+}) => {
+    await page.getByRole('button', {name: 'Open middle notification'}).click();
+    const host = page.locator('tui-notification-middle');
+    const notice = tuiNotificationMiddle(host);
+    await notice.expectOpen('Loading account information');
+
+    const missing = tuiNotificationMiddle(host.filter({hasText: 'Other notification'}));
+    await expect(missing.dismiss()).rejects.toThrow();
+    await expect(page.getByTestId('middle-open')).toHaveText('true');
+    await notice.expectOpen('Loading account information');
+});
+
 test('Preview rotates its actual transformed image surface', async ({page}) => {
     await tuiPreview(page.getByTestId('preview-widget')).rotate();
 });
