@@ -313,10 +313,21 @@ export abstract class TuiOptionsField {
                 // animation. Recheck after actionability, before sending a click.
                 if (!this.config.overlay && previousId) {
                     checkingOwnership = true;
-                    const {currentId, expanded} = await this.input.evaluate((node) => ({
-                        currentId: node.getAttribute('aria-controls')?.trim(),
-                        expanded: node.getAttribute('aria-expanded'),
-                    }));
+                    const {currentId, expanded} = await this.input.evaluate(
+                        async (node) => {
+                            // The scroll event can run after scrollIntoViewIfNeeded resolves.
+                            await new Promise<void>((resolve) =>
+                                node.ownerDocument.defaultView!.requestAnimationFrame(
+                                    () => resolve(),
+                                ),
+                            );
+
+                            return {
+                                currentId: node.getAttribute('aria-controls')?.trim(),
+                                expanded: node.getAttribute('aria-expanded'),
+                            };
+                        },
+                    );
 
                     if (currentId !== previousId || expanded === 'false') {
                         if (
