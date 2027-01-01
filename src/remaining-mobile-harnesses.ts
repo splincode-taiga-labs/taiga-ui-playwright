@@ -67,12 +67,14 @@ export class TuiSwipeActionsHarness {
         await expect(this.host.locator('.t-content')).toBeVisible();
     }
     public async clickAction(label: string): Promise<void> {
-        await this.host.evaluate((element) => {
-            element.scrollLeft = element.scrollWidth;
-        });
         const button = this.host
             .locator('.t-actions')
             .getByRole('button', {name: label, exact: true});
+        await expect(button).toHaveCount(1);
+        await expect(button).toBeEnabled();
+        await this.host.evaluate((element) => {
+            element.scrollLeft = element.scrollWidth;
+        });
         await expect(button).toBeVisible();
         await button.click();
     }

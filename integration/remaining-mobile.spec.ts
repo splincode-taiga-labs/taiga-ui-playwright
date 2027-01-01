@@ -58,13 +58,25 @@ test.describe('SwipeActions on touch devices', () => {
         await expect(page.getByTestId('archive-count')).toHaveText('1');
     });
 
-    test('does not trigger an action by a partial label', async ({page}) => {
+    test('does not reveal or trigger an action by a partial label', async ({page}) => {
         const swipe = tuiSwipeActions(page.getByTestId('swipe-actions-widget'));
 
+        const before = await swipe.host.evaluate((el) => el.scrollLeft);
         await expect(swipe.clickAction('Arch')).rejects.toThrow();
         await expect(page.getByTestId('archive-count')).toHaveText('0');
+        expect(await swipe.host.evaluate((el) => el.scrollLeft)).toBe(before);
         await swipe.clickAction('Archive');
         await expect(page.getByTestId('archive-count')).toHaveText('1');
+    });
+
+    test('does not reveal a disabled action', async ({page}) => {
+        const swipe = tuiSwipeActions(page.getByTestId('swipe-actions-widget'));
+        const button = swipe.host.getByRole('button', {name: 'Archive', exact: true});
+        await button.evaluate((el: HTMLButtonElement) => (el.disabled = true));
+        const before = await swipe.host.evaluate((el) => el.scrollLeft);
+        await expect(swipe.clickAction('Archive')).rejects.toThrow();
+        expect(await swipe.host.evaluate((el) => el.scrollLeft)).toBe(before);
+        await expect(page.getByTestId('archive-count')).toHaveText('0');
     });
 });
 
