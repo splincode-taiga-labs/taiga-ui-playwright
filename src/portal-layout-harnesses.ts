@@ -83,11 +83,14 @@ export class TuiItemGroupHarness {
     public async clickLastAndExpectScroll(): Promise<void> {
         await this.expectOrientation(true);
         await this.host.evaluate((element) => {
-            element.scrollLeft = 0;
             const item = element.querySelector('button:last-child');
             if (!(item instanceof HTMLButtonElement)) {
                 throw new Error('ItemGroup has no final button');
             }
+            if (item.matches(':disabled') || item.closest('[aria-disabled="true" i]')) {
+                throw new Error('ItemGroup final button is disabled');
+            }
+            element.scrollLeft = 0;
             item.click();
         });
         await expect
