@@ -140,3 +140,18 @@ test('Tiles reorder through a drag handle and update the bound order Map', async
     await tiles.expectOrder(0, 1);
     await tiles.expectOrder(1, 0);
 });
+
+test('Tiles drag targets the inside of a compact 24px tile', async ({page}) => {
+    const tiles = tuiTiles(page.getByTestId('tiles-widget'));
+
+    await tiles.host.evaluate((element) => {
+        (element as HTMLElement).style.gridAutoRows = '24px';
+        for (const tile of Array.from(element.children)) {
+            (tile as HTMLElement).style.height = '24px';
+        }
+    });
+
+    await expect(tiles.tiles.nth(1)).toHaveCSS('height', '24px');
+    await tiles.drag(0, 1);
+    await expect(page.getByTestId('tile-order')).toHaveText('1,0,2', {timeout: 3000});
+});
