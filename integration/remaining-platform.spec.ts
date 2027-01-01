@@ -51,6 +51,23 @@ test('RoutableDialog opens from an Angular Router route', async ({page}) => {
     await dialog.close();
 });
 
+test('RoutableDialog does not dismiss an unrelated dialog when its host is absent', async ({
+    page,
+}) => {
+    await page.getByRole('button', {name: 'Open PDF viewer'}).click();
+    const pdf = page.getByTestId('pdf-viewer-widget');
+    await expect(pdf).toBeVisible();
+
+    const routed = tuiRoutableDialog(
+        page
+            .locator('tui-dialog')
+            .filter({has: page.getByTestId('routable-dialog-content')}),
+    );
+
+    await expect(routed.close()).rejects.toThrow();
+    await expect(pdf).toBeVisible();
+});
+
 test('DynamicHeader projects content inside its scroll container', async ({page}) => {
     await tuiDynamicHeader(page.getByTestId('dynamic-header-widget')).expectTitle(
         'Dynamic header content',
