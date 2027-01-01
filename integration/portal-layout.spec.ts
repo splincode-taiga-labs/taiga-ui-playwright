@@ -118,3 +118,29 @@ test('ItemGroup scrolls a horizontal RTL list to the clicked last item', async (
     await expect(page.getByTestId('item-group-result')).toHaveText('true');
     expect(await host.evaluate((element) => element.scrollLeft)).toBeLessThan(0);
 });
+
+for (const disabled of ['native', 'aria'] as const) {
+    test(`ItemGroup rejects a ${disabled}-disabled last item before changing scroll`, async ({
+        page,
+    }) => {
+        const host = page.getByTestId('item-group-widget');
+        const group = tuiItemGroup(host);
+        await host.evaluate((element) =>
+            element.scrollTo({left: element.scrollWidth, behavior: 'instant'}),
+        );
+        const before = await host.evaluate((element) => element.scrollLeft);
+        expect(before).toBeGreaterThan(0);
+        await host.locator('button:last-child').evaluate((element, mode) => {
+            if (mode === 'native') {
+                (element as HTMLButtonElement).disabled = true;
+            } else {
+                element.setAttribute('aria-disabled', 'true');
+            }
+        }, disabled);
+        await expect(group.clickLastAndExpectScroll()).rejects.toThrow(
+            'ItemGroup final button is disabled',
+        );
+        expect(await host.evaluate((element) => element.scrollLeft)).toBe(before);
+        await expect(page.getByTestId('item-group-result')).toHaveText('false');
+    });
+}
