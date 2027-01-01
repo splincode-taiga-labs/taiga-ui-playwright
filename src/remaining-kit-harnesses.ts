@@ -55,6 +55,7 @@ export class TuiNotificationMiddleHarness {
         await expect(this.host.locator('tui-loader')).toBeVisible();
     }
     public async dismiss(): Promise<void> {
+        await expect(this.host).toBeVisible();
         await this.host.page().keyboard.press('Escape');
         await expect(this.host).toBeHidden();
     }
