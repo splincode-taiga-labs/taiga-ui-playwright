@@ -6,13 +6,17 @@ import {exactText} from './locator-text';
 const DAY_SELECTOR =
     'tui-calendar-sheet [automation-id="tui-calendar-sheet__cell"]:not(.t-cell_unavailable):not(.t-cell_disabled)';
 
+function validateDay(day: number): void {
+    if (!Number.isInteger(day) || day < 1 || day > 31) {
+        throw new RangeError('Calendar day must be an integer from 1 through 31.');
+    }
+}
+
 export class TuiCalendarHarness {
     public constructor(public readonly host: Locator) {}
 
     public day(day: number): Locator {
-        if (!Number.isInteger(day) || day < 1 || day > 31) {
-            throw new RangeError('Calendar day must be an integer from 1 through 31.');
-        }
+        validateDay(day);
         return this.host.locator(DAY_SELECTOR).filter({hasText: exactText(String(day))});
     }
 
@@ -59,6 +63,7 @@ export class TuiInputDateHarness {
     }
 
     public async selectDay(day: number): Promise<void> {
+        validateDay(day);
         await clickOwnedCalendarCell(this.input, 'InputDate', (portal) =>
             new TuiCalendarHarness(portal.locator('tui-calendar')).day(day),
         );

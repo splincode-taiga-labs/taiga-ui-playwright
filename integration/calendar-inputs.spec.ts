@@ -38,6 +38,21 @@ test('InputDate opens its own portaled calendar and updates FormControl', async 
     await expect(field.input).not.toHaveValue('');
 });
 
+test('InputDate rejects invalid days without opening the calendar', async ({page}) => {
+    const field = tuiInputDate(page.getByTestId('date-input-field'));
+    const before = await field.input.inputValue();
+    const expanded = await field.input.getAttribute('aria-expanded');
+
+    for (const day of [0, 32, 20.5, NaN]) {
+        await expect(field.selectDay(day)).rejects.toThrow(/1 through 31/);
+        expect(await field.input.getAttribute('aria-expanded')).toBe(expanded);
+        await expect(field.input).toHaveValue(before);
+    }
+
+    await field.selectDay(22);
+    await expect(page.getByTestId('date-model')).toHaveText('2026-0-22');
+});
+
 test('InputYear accepts a four-digit year into a numeric FormControl', async ({page}) => {
     const field = tuiInputYear(page.getByTestId('year-input-field'));
     await field.fillYear(2031);
