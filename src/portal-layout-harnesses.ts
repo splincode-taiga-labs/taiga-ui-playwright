@@ -91,7 +91,7 @@ export class TuiItemGroupHarness {
             item.click();
         });
         await expect
-            .poll(() => this.host.evaluate((element) => element.scrollLeft))
+            .poll(() => this.host.evaluate((element) => Math.abs(element.scrollLeft)))
             .toBeGreaterThan(0);
     }
 }

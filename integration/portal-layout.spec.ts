@@ -107,3 +107,14 @@ test('ShrinkWrap updates computed maximum width from its Angular input', async (
     await page.getByRole('button', {name: 'Narrow shrink wrap'}).click();
     await shrink.expectMaxInlineSize(100);
 });
+
+test('ItemGroup scrolls a horizontal RTL list to the clicked last item', async ({
+    page,
+}) => {
+    const host = page.getByTestId('item-group-widget');
+    await host.evaluate((element) => element.setAttribute('dir', 'rtl'));
+    const group = tuiItemGroup(host);
+    await group.clickLastAndExpectScroll();
+    await expect(page.getByTestId('item-group-result')).toHaveText('true');
+    expect(await host.evaluate((element) => element.scrollLeft)).toBeLessThan(0);
+});
