@@ -35,6 +35,10 @@ export class TuiDrawerHarness {
         if ((await this.host.getAttribute('data-direction')) !== null) {
             await expect(this.host).toHaveAttribute('data-direction', direction);
         } else {
+            if (direction !== 'left' && direction !== 'right') {
+                throw new Error('Taiga UI v4 Drawer direction must be left or right');
+            }
+
             const offset =
                 direction === 'left' ? 'translateX(-100%)' : 'translateX(100%)';
             await expect
