@@ -84,6 +84,11 @@ import {
 
             <tui-textfield data-testid="clearable-textfield">
                 <input
+                    type="hidden"
+                    name="recordId"
+                    value="42"
+                />
+                <input
                     tuiInput
                     aria-label="Clearable text"
                     [formControl]="textValue"
