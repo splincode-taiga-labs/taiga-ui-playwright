@@ -88,3 +88,27 @@ test('Popup adds and removes embedded content through the TuiPopupService', asyn
     await page.getByRole('button', {name: 'Toggle popup template'}).click();
     await expect(popup.host).toHaveCount(0);
 });
+
+test('Hint does not report a hidden tooltip as open', async ({page}) => {
+    await page.getByRole('button', {name: 'Toggle portal hint'}).click();
+    const host = page.locator('tui-hint');
+    const hint = tuiHintPortal(host);
+    await hint.expectHint('Manual hint text');
+    await host.evaluate((element) => {
+        (element as HTMLElement).style.display = 'none';
+    });
+    await expect(host).toBeHidden();
+    await expect(hint.expectHint('Manual hint text')).rejects.toThrow();
+});
+
+test('Modal does not report a hidden dialog as open', async ({page}) => {
+    await page.getByRole('button', {name: 'Open modal portal'}).click();
+    const host = page.locator('tui-modal');
+    const modal = tuiModal(host);
+    await modal.expectDialog('The modal portal content');
+    await host.evaluate((element) => {
+        (element as HTMLElement).style.display = 'none';
+    });
+    await expect(host).toBeHidden();
+    await expect(modal.expectDialog('The modal portal content')).rejects.toThrow();
+});
