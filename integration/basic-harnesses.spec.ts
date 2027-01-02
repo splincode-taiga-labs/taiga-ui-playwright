@@ -161,6 +161,9 @@ test('Pagination clicks 1-based page labels and updates the Angular index', asyn
     await pagination.goTo(3);
     await expect(page.getByTestId('basic-pagination-model')).toHaveText('2');
     await expect(pagination.goTo(0)).rejects.toThrow(/positive integers/);
+    await expect(pagination.page(1.5)).toHaveCount(0, {timeout: 1000});
+    await pagination.goTo(105);
+    await expect(page.getByTestId('basic-pagination-model')).toHaveText('104');
 });
 
 test('Stepper resolves an exact name when another step shares its prefix', async ({
