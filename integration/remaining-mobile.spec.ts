@@ -88,3 +88,12 @@ test('TabBar changes active tab and skeleton count', async ({page}) => {
     await page.getByRole('button', {name: 'Use two tabs'}).click();
     await bar.expectSkeletons(2);
 });
+
+test('TabBar selects a native link item as well as a button', async ({page}) => {
+    const bar = tuiTabBar(page.getByTestId('tab-bar-widget'));
+    await bar.selectTab('Profile');
+    await expect(page.getByTestId('active-tab')).toHaveText('1');
+    await bar.selectTab('Home');
+    await expect(page.getByTestId('active-tab')).toHaveText('0');
+    await expect(page).toHaveURL(/#home$/);
+});
