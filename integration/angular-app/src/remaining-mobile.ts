@@ -111,12 +111,12 @@ import {TuiDay} from '@taiga-ui/cdk';
                 [quantity]="tabQuantity()"
                 [(activeItemIndex)]="activeTab"
             >
-                <button
+                <a
                     tuiTabBarItem
-                    type="button"
+                    href="#home"
                 >
                     Home
-                </button>
+                </a>
                 <button
                     tuiTabBarItem
                     type="button"

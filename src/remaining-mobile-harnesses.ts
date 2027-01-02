@@ -86,7 +86,12 @@ export class TuiTabBarHarness {
         return this.host.locator('[tuiTabBarItem]');
     }
     public async selectTab(label: string): Promise<void> {
-        await this.host.getByRole('button', {name: label, exact: true}).click();
+        const name = {name: label, exact: true};
+        await this.items
+            .and(
+                this.host.getByRole('button', name).or(this.host.getByRole('link', name)),
+            )
+            .click();
     }
     public async expectSkeletons(quantity: number): Promise<void> {
         await expect(this.host.locator('.t-skeleton')).toHaveCount(quantity);
