@@ -147,9 +147,7 @@ export class TuiPaginationHarness {
     public page(number: number): Locator {
         return this.host
             .locator('button[automation-id="tui-pagination__element"]')
-            .filter({
-                hasText: new RegExp('^\\s*' + number + '\\s*$'),
-            });
+            .filter({hasText: exactText(String(number))});
     }
 
     public async goTo(number: number): Promise<void> {

@@ -179,7 +179,7 @@ import {
 
             <tui-pagination
                 data-testid="basic-pagination"
-                [length]="3"
+                [length]="105"
                 [(index)]="paginationIndex"
             />
             <output data-testid="basic-pagination-model">{{ paginationIndex }}</output>
