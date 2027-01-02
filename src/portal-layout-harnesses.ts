@@ -27,7 +27,14 @@ export class TuiToastHarness {
     public constructor(public readonly host: Locator) {}
 
     public get closeButton(): Locator {
-        return this.host.locator('button[tuiButtonX], button[tuiIconButton]');
+        // v4 uses a plain icon button labeled Close; v5 has a dedicated close directive.
+        return this.host
+            .locator('button[tuiButtonX]')
+            .or(
+                this.host
+                    .locator('button[tuiIconButton][tuiIconButtonV^="4."]')
+                    .and(this.host.getByRole('button', {name: 'Close', exact: true})),
+            );
     }
 
     public async expectState(message: string, appearance: string): Promise<void> {
