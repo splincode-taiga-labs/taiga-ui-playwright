@@ -4,8 +4,8 @@ import {tuiDialog} from '../src/index.js';
 
 test('scopes actions to the dialog and closes via tuiButtonX', async ({page}) => {
     await page.setContent(
-        '<tui-dialog><header><hgroup><h2>Review changes</h2></hgroup></header>' +
-            '<button tuiButtonX onclick="this.closest(\'tui-dialog\').hidden=true">Close</button>' +
+        '<tui-dialog class="_closable"><button tuiButtonX onclick="this.closest(\'tui-dialog\').hidden=true">Close</button>' +
+            '<header><hgroup><h2>Review changes</h2></hgroup></header>' +
             '<button onclick="document.body.dataset.saved=\'yes\'">Save</button></tui-dialog>' +
             '<button>Save</button>',
     );

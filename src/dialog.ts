@@ -8,7 +8,8 @@ export class TuiDialog {
     }
 
     public get closeButton(): Locator {
-        return this.host.locator('button[tuiButtonX]');
+        // Taiga UI v5 renders the native close button before projected content.
+        return this.host.locator(':scope._closable > button[tuiButtonX]:first-child');
     }
 
     public button(name: string): Locator {
