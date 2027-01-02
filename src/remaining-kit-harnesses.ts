@@ -82,7 +82,9 @@ export class TuiPreviewHarness {
 export class TuiPushHarness {
     public constructor(public readonly host: Locator) {}
     public async expectHeading(text: string): Promise<void> {
-        await expect(this.host.locator('.t-heading')).toHaveText(text);
+        const heading = this.host.locator('.t-heading');
+        await expect(heading).toBeVisible();
+        await expect(heading).toHaveText(text);
     }
     public async close(): Promise<void> {
         await this.host.locator('.t-close').click();

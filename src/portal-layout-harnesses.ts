@@ -19,7 +19,9 @@ export class TuiConfirmHarness {
     }
 
     public async expectContent(content: string): Promise<void> {
-        await expect(this.dialog.locator('.t-content')).toContainText(content);
+        const body = this.dialog.locator('.t-content');
+        await expect(body).toBeVisible();
+        await expect(body).toContainText(content);
     }
 }
 

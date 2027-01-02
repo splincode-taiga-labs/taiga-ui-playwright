@@ -100,3 +100,15 @@ test('Push exposes heading and emits the close action', async ({page}) => {
     await page.getByRole('button', {name: 'Show push'}).click();
     await push.expectHeading('Account update');
 });
+
+test('Push rejects a hidden heading', async ({page}) => {
+    const host = page.getByTestId('push-widget');
+    const push = tuiPush(host);
+    await push.expectHeading('Account update');
+    const heading = host.locator('.t-heading');
+    await heading.evaluate((element) => {
+        (element as HTMLElement).style.display = 'none';
+    });
+    await expect(heading).toBeHidden();
+    await expect(push.expectHeading('Account update')).rejects.toThrow();
+});
