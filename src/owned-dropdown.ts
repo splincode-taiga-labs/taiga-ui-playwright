@@ -5,6 +5,22 @@ export interface OwnedDropdown {
     readonly portal: Locator;
 }
 
+/** Scroll events can close or reassign a portal before the next animation frame. */
+export async function readOwnershipAfterScroll(
+    input: Locator,
+): Promise<{currentId: string | undefined; expanded: string | null}> {
+    return input.evaluate(async (node) => {
+        await new Promise<void>((resolve) =>
+            node.ownerDocument.defaultView!.requestAnimationFrame(() => resolve()),
+        );
+
+        return {
+            currentId: node.getAttribute('aria-controls')?.trim(),
+            expanded: node.getAttribute('aria-expanded'),
+        };
+    });
+}
+
 async function getOwnerId(input: Locator): Promise<string | null> {
     const id = (await input.getAttribute('aria-controls'))?.trim();
 

@@ -1,6 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
 import {exactText} from './locator-text';
+import {readOwnershipAfterScroll} from './owned-dropdown';
 
 /**
  * Taiga UI renders dropdowns in a portal, outside the field's DOM subtree.
@@ -313,20 +314,8 @@ export abstract class TuiOptionsField {
                 // animation. Recheck after actionability, before sending a click.
                 if (!this.config.overlay && previousId) {
                     checkingOwnership = true;
-                    const {currentId, expanded} = await this.input.evaluate(
-                        async (node) => {
-                            // The scroll event can run after scrollIntoViewIfNeeded resolves.
-                            await new Promise<void>((resolve) =>
-                                node.ownerDocument.defaultView!.requestAnimationFrame(
-                                    () => resolve(),
-                                ),
-                            );
-
-                            return {
-                                currentId: node.getAttribute('aria-controls')?.trim(),
-                                expanded: node.getAttribute('aria-expanded'),
-                            };
-                        },
+                    const {currentId, expanded} = await readOwnershipAfterScroll(
+                        this.input,
                     );
 
                     if (currentId !== previousId || expanded === 'false') {
