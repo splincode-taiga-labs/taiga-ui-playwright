@@ -1,7 +1,7 @@
 import {JsonPipe} from '@angular/common';
 import {Component, signal} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {TuiButton} from '@taiga-ui/core';
+import {TuiButton, tuiItemsHandlersProvider} from '@taiga-ui/core';
 import {TuiCopy, TuiInputChip, TuiLike, TuiProgressBar, TuiRating} from '@taiga-ui/kit';
 
 @Component({
@@ -15,6 +15,11 @@ import {TuiCopy, TuiInputChip, TuiLike, TuiProgressBar, TuiRating} from '@taiga-
         TuiLike,
         TuiProgressBar,
         TuiRating,
+    ],
+    providers: [
+        tuiItemsHandlersProvider({
+            disabledItemHandler: signal((value: unknown) => value === 'Locked'),
+        }),
     ],
     template: `
         <section data-testid="interactive-widgets">
@@ -55,6 +60,12 @@ import {TuiCopy, TuiInputChip, TuiLike, TuiProgressBar, TuiRating} from '@taiga-
                 <tui-input-chip *tuiItem />
             </tui-textfield>
             <output data-testid="chip-model">{{ chips.value | json }}</output>
+            <button
+                type="button"
+                (click)="chips.setValue(['Locked', 'Editable'])"
+            >
+                Load locked tag
+            </button>
 
             <progress
                 data-testid="progress-widget"
