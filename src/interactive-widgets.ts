@@ -92,7 +92,9 @@ export class TuiInputChipHarness {
     public async remove(text: string): Promise<void> {
         const chip = this.chip(text);
         await expect(chip).toHaveCount(1);
-        await chip.press('Backspace');
+        const remove = chip.getByRole('button');
+        await expect(remove).toBeVisible();
+        await remove.click();
         await expect(chip).toHaveCount(0);
     }
 }

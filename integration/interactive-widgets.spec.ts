@@ -92,3 +92,21 @@ test('Rating chooses the desired value in RTL', async ({page}) => {
     await tuiRating(page.getByTestId('rating-widget')).rate(4);
     await expect(page.getByTestId('rating-model')).toHaveText('4');
 });
+
+test('InputChip cannot remove a disabled tag or the focused neighboring tag', async ({
+    page,
+}) => {
+    const chips = tuiInputChip(page.getByTestId('chip-widget'));
+    await page.getByRole('button', {name: 'Load locked tag'}).click();
+    await expect(chips.chip('Locked')).toHaveCount(1);
+    await expect(chips.chip('Editable')).toHaveCount(1);
+    await chips.chip('Editable').focus();
+    await expect(chips.chip('Editable')).toBeFocused();
+    await expect(chips.remove('Locked')).rejects.toThrow();
+    await expect(chips.chip('Locked')).toHaveCount(1);
+    await expect(chips.chip('Editable')).toHaveCount(1);
+    await expect(page.getByTestId('chip-model')).toHaveText('[ "Locked", "Editable" ]');
+    await chips.remove('Editable');
+    await expect(chips.chip('Editable')).toHaveCount(0);
+    await expect(chips.chip('Locked')).toHaveCount(1);
+});
