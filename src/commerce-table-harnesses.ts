@@ -1,13 +1,25 @@
 import {expect, type Locator} from '@playwright/test';
 
+async function fillCardDigits(input: Locator, number: string): Promise<void> {
+    const digits = number.replace(/\D/g, '');
+
+    if (!digits) {
+        throw new Error('Expected at least one card digit');
+    }
+
+    await input.fill(number);
+    await expect
+        .poll(async () => (await input.inputValue()).replace(/\D/g, '') === digits)
+        .toBe(true);
+}
+
 export class TuiInputCardHarness {
     public constructor(public readonly host: Locator) {}
     public get input(): Locator {
         return this.host.locator('input[tuiInputCard]');
     }
     public async fillCard(number: string): Promise<void> {
-        await this.input.fill(number);
-        await expect(this.input).toHaveValue(/\d/);
+        await fillCardDigits(this.input, number);
     }
 }
 
@@ -17,8 +29,7 @@ export class TuiInputCardGroupHarness {
         return this.host.locator('input[autocomplete="cc-number"]');
     }
     public async fillNumber(number: string): Promise<void> {
-        await this.number.fill(number);
-        await expect(this.number).toHaveValue(/\d/);
+        await fillCardDigits(this.number, number);
     }
 }
 

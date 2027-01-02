@@ -82,3 +82,25 @@ test('TablePagination rejects a partial displayed range', async ({page}) => {
     await pagination.expectRange(11, 15);
     await expect(pagination.expectRange(1, 15)).rejects.toThrow();
 });
+
+test('InputCard rejects a truncated number rather than reporting any digit as success', async ({
+    page,
+}) => {
+    const card = tuiInputCard(page.getByTestId('input-card-widget'));
+    const number = '411111111111111111111111111111';
+    await expect(card.fillCard(number)).rejects.toThrow();
+    expect((await card.input.inputValue()).replace(/\D/g, '')).not.toBe(number);
+    await card.fillCard('4111 1111 1111 1111');
+    expect((await card.input.inputValue()).replace(/\D/g, '')).toBe('4111111111111111');
+});
+
+test('InputCardGroup rejects a truncated number but accepts formatting spaces', async ({
+    page,
+}) => {
+    const group = tuiInputCardGroup(page.getByTestId('card-group-widget'));
+    const number = '411111111111111111111111111111';
+    await expect(group.fillNumber(number)).rejects.toThrow();
+    expect((await group.number.inputValue()).replace(/\D/g, '')).not.toBe(number);
+    await group.fillNumber('4111 1111 1111 1111');
+    expect((await group.number.inputValue()).replace(/\D/g, '')).toBe('4111111111111111');
+});
