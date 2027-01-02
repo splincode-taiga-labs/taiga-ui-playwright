@@ -42,8 +42,22 @@ export class TuiInternationalPhoneHarness {
         );
     }
     public async fill(value: string): Promise<void> {
+        const digits = value.replace(/\D/g, '');
+
+        if (!digits) {
+            throw new Error('Expected at least one phone digit');
+        }
+
         await this.input.fill(value);
-        await expect(this.input).toHaveValue(/\d/);
+        await expect
+            .poll(async () => {
+                const actual = (await this.input.inputValue()).replace(/\D/g, '');
+
+                return value.trimStart().startsWith('+')
+                    ? actual === digits
+                    : actual.endsWith(digits);
+            })
+            .toBe(true);
     }
 }
 
