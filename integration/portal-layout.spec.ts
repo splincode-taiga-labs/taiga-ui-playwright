@@ -169,3 +169,16 @@ test('Toast closes with a custom icon action and a native close button', async (
     await expect(host).toBeHidden();
     await expect(page.getByTestId('toast-action-result')).toHaveText('false');
 });
+
+test('Confirm rejects hidden confirmation content', async ({page}) => {
+    await page.getByRole('button', {name: 'Request confirmation'}).click();
+    const host = page.locator('tui-dialog');
+    const confirm = tuiConfirm(host);
+    await confirm.expectContent('Are you sure?');
+    const content = host.locator('.t-content');
+    await content.evaluate((element) => {
+        (element as HTMLElement).style.display = 'none';
+    });
+    await expect(content).toBeHidden();
+    await expect(confirm.expectContent('Are you sure?')).rejects.toThrow();
+});
