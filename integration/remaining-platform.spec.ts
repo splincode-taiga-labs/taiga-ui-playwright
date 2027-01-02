@@ -1,6 +1,7 @@
 import {expect, test} from '@playwright/test';
 import {
     tuiFullscreen,
+    tuiDialog,
     tuiRoot,
     tuiRoutableDialog,
     tuiDynamicHeader,
@@ -109,4 +110,25 @@ test('PdfViewer renders a fullscreen dialog with projected title and actions', a
     await pdf.expectPdf('Sample.pdf');
     await page.getByRole('button', {name: 'Close PDF viewer'}).click();
     await expect(pdf.host).toBeHidden();
+});
+
+test('Dialog close never clicks a projected X button in a locked dialog', async ({
+    page,
+}) => {
+    await page.getByRole('button', {name: 'Open locked content dialog'}).click();
+    const dialog = tuiDialog(page.locator('tui-dialog'));
+    await expect(dialog.button('Remove preview')).toBeVisible();
+    await expect(dialog.close()).rejects.toThrow(/closable: false/);
+    await expect(page.getByTestId('content-dialog-actions')).toHaveText('0');
+    await expect(dialog.host).toBeVisible();
+});
+
+test('Dialog close chooses its own button when a projected X button is also present', async ({
+    page,
+}) => {
+    await page.getByRole('button', {name: 'Open closable content dialog'}).click();
+    const dialog = tuiDialog(page.locator('tui-dialog'));
+    await expect(dialog.button('Remove preview')).toBeVisible();
+    await dialog.close();
+    await expect(page.getByTestId('content-dialog-total')).toHaveText('0');
 });

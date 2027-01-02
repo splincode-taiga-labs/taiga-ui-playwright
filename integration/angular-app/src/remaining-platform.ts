@@ -1,6 +1,6 @@
 import {Component, inject, signal} from '@angular/core';
 import {Router, RouterOutlet} from '@angular/router';
-import {TuiDialog, TuiTextfield, TuiTitle} from '@taiga-ui/core';
+import {TuiButtonX, TuiDialog, TuiTextfield, TuiTitle} from '@taiga-ui/core';
 import {TuiFullscreen} from '@taiga-ui/kit';
 import {TuiDynamicHeader, TuiNavigation, TuiPdfViewer} from '@taiga-ui/layout';
 
@@ -9,6 +9,7 @@ import {TuiDynamicHeader, TuiNavigation, TuiPdfViewer} from '@taiga-ui/layout';
     imports: [
         RouterOutlet,
         TuiDialog,
+        TuiButtonX,
         TuiTextfield,
         TuiTitle,
         TuiFullscreen,
@@ -79,6 +80,40 @@ import {TuiDynamicHeader, TuiNavigation, TuiPdfViewer} from '@taiga-ui/layout';
 
             <button
                 type="button"
+                (click)="openContentDialog(false)"
+            >
+                Open locked content dialog
+            </button>
+            <button
+                type="button"
+                (click)="openContentDialog(true)"
+            >
+                Open closable content dialog
+            </button>
+            <ng-template
+                [(tuiDialog)]="contentDialogOpen"
+                [tuiDialogOptions]="{
+                    label: 'Preview',
+                    closable: contentDialogClosable(),
+                    dismissible: false,
+                }"
+            >
+                <button
+                    tuiButtonX
+                    tabindex="0"
+                    style="position: static"
+                    (click)="recordContentAction()"
+                >
+                    Remove preview
+                </button>
+                <output data-testid="content-dialog-actions">
+                    {{ contentActions() }}
+                </output>
+            </ng-template>
+            <output data-testid="content-dialog-total">{{ contentActions() }}</output>
+
+            <button
+                type="button"
                 (click)="pdfOpen.set(true)"
             >
                 Open PDF viewer
@@ -107,6 +142,18 @@ export class RemainingPlatform {
     protected readonly fullscreenOpen = signal(false);
     protected readonly navigationExpanded = signal(false);
     protected readonly pdfOpen = signal(false);
+    protected readonly contentDialogOpen = signal(false);
+    protected readonly contentDialogClosable = signal(false);
+    protected readonly contentActions = signal(0);
+
+    protected openContentDialog(closable: boolean): void {
+        this.contentDialogClosable.set(closable);
+        this.contentDialogOpen.set(true);
+    }
+
+    protected recordContentAction(): void {
+        this.contentActions.update((n) => n + 1);
+    }
 
     protected openRoute(): void {
         void this.router.navigateByUrl('/routable-fixture');
