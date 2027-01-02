@@ -1,11 +1,11 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, inject, signal, TemplateRef, viewChild} from '@angular/core';
 import {TuiButton} from '@taiga-ui/core';
-import {TuiConfirmService, TuiShrinkWrap, TuiToastService} from '@taiga-ui/kit';
+import {TuiConfirmService, TuiShrinkWrap, TuiToast, TuiToastService} from '@taiga-ui/kit';
 import {TuiForm, TuiItemGroup} from '@taiga-ui/layout';
 
 @Component({
     selector: 'app-portal-layout',
-    imports: [TuiButton, TuiForm, TuiItemGroup, TuiShrinkWrap],
+    imports: [TuiButton, TuiForm, TuiItemGroup, TuiShrinkWrap, TuiToast],
     providers: [TuiConfirmService],
     template: `
         <section data-testid="portal-layout">
@@ -35,6 +35,33 @@ import {TuiForm, TuiItemGroup} from '@taiga-ui/layout';
                 Show toast
             </button>
             <output data-testid="toast-result">{{ toastResult() }}</output>
+            <button
+                type="button"
+                (click)="showActionToast(false)"
+            >
+                Show action toast
+            </button>
+            <button
+                type="button"
+                (click)="showActionToast(true)"
+            >
+                Show closable action toast
+            </button>
+            <output data-testid="toast-action-result">{{ toastAction() }}</output>
+            <ng-template #action>
+                <div tuiToast>
+                    Custom toast
+                    <button
+                        tuiIconButton
+                        type="button"
+                        iconStart="@tui.info"
+                        aria-label="Inspect details"
+                        (click)="toastAction.set(true)"
+                    >
+                        Inspect details
+                    </button>
+                </div>
+            </ng-template>
 
             <form
                 data-testid="form-widget"
@@ -121,6 +148,8 @@ export class PortalLayout {
     private readonly toasts = inject(TuiToastService);
     protected readonly confirmResult = signal('pending');
     protected readonly toastResult = signal('closed');
+    protected readonly toastAction = signal(false);
+    private readonly action = viewChild.required<TemplateRef<unknown>>('action');
     protected readonly formSize = signal<'l' | 's'>('l');
     protected readonly savedCount = signal(0);
     protected readonly horizontal = signal(true);
@@ -155,6 +184,10 @@ export class PortalLayout {
                 closable: true,
             })
             .subscribe({complete: () => this.toastResult.set('closed')});
+    }
+
+    protected showActionToast(closable: boolean): void {
+        this.toasts.open(this.action(), {autoClose: 0, closable}).subscribe();
     }
 
     protected submit(event: Event): void {

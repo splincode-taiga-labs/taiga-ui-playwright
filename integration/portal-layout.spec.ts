@@ -144,3 +144,28 @@ for (const disabled of ['native', 'aria'] as const) {
         await expect(page.getByTestId('item-group-result')).toHaveText('false');
     });
 }
+
+test('Toast close must not activate a custom icon action when no close button exists', async ({
+    page,
+}) => {
+    await page.getByRole('button', {name: 'Show action toast'}).click();
+    const host = page.locator('tui-toast').filter({hasText: 'Custom toast'});
+    await expect(host).toBeVisible();
+    const toast = tuiToast(host);
+    await expect(toast.close()).rejects.toThrow();
+    await expect(page.getByTestId('toast-action-result')).toHaveText('false');
+    await expect(host).toBeVisible();
+    await host.getByRole('button', {name: 'Inspect details'}).click();
+    await expect(page.getByTestId('toast-action-result')).toHaveText('true');
+});
+
+test('Toast closes with a custom icon action and a native close button', async ({
+    page,
+}) => {
+    await page.getByRole('button', {name: 'Show closable action toast'}).click();
+    const host = page.locator('tui-toast').filter({hasText: 'Custom toast'});
+    await expect(host.getByRole('button', {name: 'Inspect details'})).toBeVisible();
+    await tuiToast(host).close();
+    await expect(host).toBeHidden();
+    await expect(page.getByTestId('toast-action-result')).toHaveText('false');
+});
