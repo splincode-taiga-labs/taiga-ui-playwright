@@ -1431,6 +1431,8 @@ test('Drawer changes its v4 direction and overlay state', async ({page}) => {
     await page.getByRole('button', {name: 'Open v4 drawer'}).click();
     const drawer = tuiDrawer(page.getByTestId('v4-drawer'));
     await drawer.expectState('right', false);
+    await expect(drawer.expectState('start', false)).rejects.toThrow(/left or right/);
+    await expect(drawer.expectState('invalid', false)).rejects.toThrow(/left or right/);
     await drawer.host.getByRole('button', {name: 'Move v4 drawer left'}).click();
     await drawer.expectState('left', true);
     await expect(page.getByTestId('v4-drawer-model')).toHaveText('left / true');
