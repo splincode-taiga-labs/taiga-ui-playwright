@@ -101,7 +101,14 @@ export class TuiAppBarHarness {
         await expect(this.host.locator('.t-content')).toBeVisible();
     }
     public async clickEndAction(name: string): Promise<void> {
-        await this.host.getByRole('button', {name, exact: true}).click();
+        const sides = this.host.locator(':scope > .t-side');
+
+        await expect(sides).toHaveCount(2);
+
+        const action = sides.last().getByRole('button', {name, exact: true});
+
+        await expect(action).toBeVisible();
+        await action.click();
     }
 }
 

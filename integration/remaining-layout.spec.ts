@@ -82,3 +82,12 @@ test('ProgressiveBlur projects twenty gradient steps with distinct values', asyn
 }) => {
     await tuiProgressiveBlur(page.getByTestId('blur-widget')).expectGradientSteps();
 });
+
+test('AppBar end actions do not match a start-slot button', async ({page}) => {
+    const bar = tuiAppBar(page.getByTestId('app-bar-widget'));
+    await expect(bar.clickEndAction('Back')).rejects.toThrow();
+    const start = bar.host.getByRole('button', {name: 'Back'});
+    await start.evaluate((button) => button.setAttribute('aria-label', 'End action'));
+    await bar.clickEndAction('End action');
+    await expect(page.getByTestId('app-bar-actions')).toHaveText('1');
+});

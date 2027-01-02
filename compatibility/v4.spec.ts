@@ -1724,3 +1724,14 @@ test('InternationalPhone rejects an overlong international number in v4', async 
         '+12025550183',
     );
 });
+
+test('AppBar end actions do not match a left-slot button in v4', async ({page}) => {
+    await page.getByRole('button', {name: 'Mount v4 layout fixtures'}).click();
+    const bar = tuiAppBar(page.getByTestId('v4-app-bar'));
+    await expect(bar.clickEndAction('Back')).rejects.toThrow();
+    await bar.host
+        .getByRole('button', {name: 'Back'})
+        .evaluate((button) => button.setAttribute('aria-label', 'Save account'));
+    await bar.clickEndAction('Save account');
+    await expect(page.getByTestId('v4-app-bar-model')).toHaveText('1');
+});
