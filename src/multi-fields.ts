@@ -4,6 +4,7 @@ import {exactText, normalizeLabel} from './locator-text';
 import {
     getReplacementDropdown,
     openOwnedDropdown,
+    readOwnershipAfterScroll,
     type OwnedDropdown,
 } from './owned-dropdown';
 
@@ -28,17 +29,7 @@ async function assertOwnedAfterScroll(
     message: string,
 ): Promise<void> {
     await option.scrollIntoViewIfNeeded({timeout: 3000});
-    // Scroll handlers can close or reassign an outgoing portal before the click.
-    const {currentId, expanded} = await input.evaluate(async (node) => {
-        await new Promise<void>((resolve) =>
-            node.ownerDocument.defaultView!.requestAnimationFrame(() => resolve()),
-        );
-
-        return {
-            currentId: node.getAttribute('aria-controls')?.trim(),
-            expanded: node.getAttribute('aria-expanded'),
-        };
-    });
+    const {currentId, expanded} = await readOwnershipAfterScroll(input);
 
     if (currentId !== id || expanded === 'false') {
         throw new Error(message);

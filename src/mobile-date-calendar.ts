@@ -1,6 +1,7 @@
 import {expect, type Locator} from '@playwright/test';
 
 import {exactText} from './locator-text';
+import {readOwnershipAfterScroll} from './owned-dropdown';
 
 const ACTIVE_DAY = '.t-cell[data-range="active"], .t-cell[data-range="start"]';
 const DAY_CELL = '[automation-id="tui-primitive-calendar-mobile__cell"]';
@@ -104,17 +105,7 @@ export class TuiMobileDateCalendarHarness {
         const id = await portal.getAttribute('id');
 
         await target.scrollIntoViewIfNeeded();
-        const {currentId, expanded} = await this.input.evaluate(async (node) => {
-            // Scroll events can close or reassign a calendar before the next frame.
-            await new Promise<void>((resolve) =>
-                node.ownerDocument.defaultView!.requestAnimationFrame(() => resolve()),
-            );
-
-            return {
-                currentId: node.getAttribute('aria-controls')?.trim(),
-                expanded: node.getAttribute('aria-expanded'),
-            };
-        });
+        const {currentId, expanded} = await readOwnershipAfterScroll(this.input);
 
         if (!id || currentId !== id || expanded !== 'true') {
             throw new Error('Mobile calendar ownership changed before clicking.');
