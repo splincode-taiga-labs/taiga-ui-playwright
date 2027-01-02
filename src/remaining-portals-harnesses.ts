@@ -28,6 +28,7 @@ export class TuiDropdownHarness {
 export class TuiHintHarness {
     public constructor(public readonly host: Locator) {}
     public async expectHint(text: string): Promise<void> {
+        await expect(this.host).toBeVisible();
         await expect(this.host).toHaveRole('tooltip');
         await expect(this.host).toContainText(text);
     }
@@ -36,6 +37,7 @@ export class TuiHintHarness {
 export class TuiModalHarness {
     public constructor(public readonly host: Locator) {}
     public async expectDialog(text: string): Promise<void> {
+        await expect(this.host).toBeVisible();
         await expect(this.host).toHaveRole('dialog');
         await expect(this.host).toHaveAttribute('aria-modal', 'true');
         await expect(this.host).toContainText(text);
