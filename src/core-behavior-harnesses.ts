@@ -52,7 +52,9 @@ export class TuiTextfieldHarness {
 
     public get input(): Locator {
         return this.host
-            .locator('input:not([aria-hidden="true"]), textarea, select')
+            .locator(
+                'input:not([type="hidden"]):not([aria-hidden="true"]), textarea, select',
+            )
             .first();
     }
 

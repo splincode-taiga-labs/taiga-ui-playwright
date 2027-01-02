@@ -36,10 +36,12 @@ test('Textfield clears its underlying Angular FormControl and detects disabled i
     page,
 }) => {
     const field = tuiTextfield(page.getByTestId('clearable-textfield'));
+    await expect(field.host.locator('input[type="hidden"]')).toHaveValue('42');
+    await expect(field.input).toHaveValue('Initial text', {timeout: 1000});
     await field.focus();
-    await expect(field.input).toHaveValue('Initial text');
     await field.clear();
     await expect(page.getByTestId('textfield-model')).toHaveText('');
+    await expect(field.host.locator('input[type="hidden"]')).toHaveValue('42');
     await tuiTextfield(page.getByTestId('disabled-textfield')).expectDisabled();
 });
 
