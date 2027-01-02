@@ -1703,3 +1703,24 @@ test('the same v4 demo documents its verified scope and versioned import', async
         page.getByRole('link', {name: /Back to Taiga UI 5 docs/}),
     ).toHaveAttribute('href', '../');
 });
+
+test('InternationalPhone rejects an overlong international number in v4', async ({
+    page,
+}) => {
+    await page.getByRole('button', {name: 'Mount v4 international phone'}).click();
+    const phone = tuiInternationalPhone(page.getByTestId('v4-international-phone'));
+    await expect(phone.fill('+120255501831234567890')).rejects.toThrow();
+    await expect(phone.fill('20255501831234567890')).rejects.toThrow();
+    await page.reload();
+    await page.getByRole('button', {name: 'Mount v4 international phone'}).click();
+    await phone.fill('2025550183');
+    await expect(page.getByTestId('v4-international-phone-model')).toHaveText(
+        '+12025550183',
+    );
+    await page.reload();
+    await page.getByRole('button', {name: 'Mount v4 international phone'}).click();
+    await phone.fill('+1 (202) 555-0183');
+    await expect(page.getByTestId('v4-international-phone-model')).toHaveText(
+        '+12025550183',
+    );
+});

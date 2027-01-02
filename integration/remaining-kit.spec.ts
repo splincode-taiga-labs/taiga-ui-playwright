@@ -112,3 +112,17 @@ test('Push rejects a hidden heading', async ({page}) => {
     await expect(heading).toBeHidden();
     await expect(push.expectHeading('Account update')).rejects.toThrow();
 });
+
+test('InternationalPhone rejects an international number changed by the selected country mask', async ({
+    page,
+}) => {
+    const phone = tuiInternationalPhone(page.getByTestId('international-phone-widget'));
+    await expect(phone.fill('+1 (202) 555-0123')).rejects.toThrow();
+    await expect(phone.fill('91103301021234567890')).rejects.toThrow();
+    await page.reload();
+    await phone.fill('9110330102');
+    await expect(page.getByTestId('phone-value')).toHaveText('+79110330102');
+    await page.reload();
+    await phone.fill('+7 (911) 033-01-02');
+    await expect(page.getByTestId('phone-value')).toHaveText('+79110330102');
+});
